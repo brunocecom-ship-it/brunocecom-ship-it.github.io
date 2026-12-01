@@ -43,6 +43,8 @@ input,select{font:inherit;color:inherit}
 .blk:last-child{border-bottom:0}
 .blk .hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
 .blk .hd a{font-size:12px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.chips button{font:inherit;font-size:12px;font-weight:600;padding:5px 10px;border-radius:99px;border:1px solid var(--line2);background:#fff;color:var(--ink2,#33435c);cursor:pointer}.chips button:hover{border-color:var(--brand);color:var(--brand)}
+select:disabled{opacity:.45}
 .chips-in{display:flex;flex-wrap:wrap;gap:6px;padding:8px;border:1px solid var(--line2);border-radius:10px;background:#fbfcfe;min-height:44px;cursor:text}
 .chips-in:focus-within{border-color:var(--brand);box-shadow:0 0 0 3px var(--brand-soft)}
 .chips-in input{border:0;outline:0;background:none;flex:1;min-width:120px;padding:4px}
@@ -157,6 +159,14 @@ tr.hit td{background:#fffbea}
 .modal.show{display:flex}
 .modal .box{background:#fff;border-radius:14px;padding:20px;width:100%;max-width:380px;box-shadow:0 20px 60px rgba(0,0,0,.25)}
 .modal h4{margin:0 0 10px}
+.btnResumo{font:inherit;font-size:13px;font-weight:700;padding:7px 12px;border-radius:9px;border:1px solid var(--brand);background:#fff;color:var(--brand);cursor:pointer;margin-left:6px}.btnResumo:hover{background:var(--brand-soft)}
+.modal .box.resumo{max-width:720px;max-height:88vh;overflow:auto}
+.rsAviso{background:#fff5e0;border:1px solid #ffd98a;color:#6b4700;border-radius:10px;padding:10px 12px;font-size:13px;margin:10px 0}
+.rsTab{width:100%;border-collapse:collapse;font-size:13px;margin:8px 0}.rsTab td{padding:6px 8px;border-bottom:1px solid #eef1f6;vertical-align:top}.rsTab td:first-child{font-weight:700;width:34%;color:#33435c}
+.rsAl{border-left:4px solid #cbd5e1;background:#f8fafc;border-radius:8px;padding:7px 10px;margin:6px 0;font-size:13px}.rsAl.alta{border-color:#b4232f;background:#fdecee}.rsAl.média{border-color:#e89a00;background:#fff5e0}
+.rsAl b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.03em}.rsAl small{color:#5b6b82}
+.rsAcoes{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;margin-top:14px}
+.rsCct{border:1px dashed #b9c6da;border-radius:10px;padding:10px 12px;margin:10px 0;font-size:13px}
 .modal input{width:100%;border:1px solid var(--line2);border-radius:8px;padding:9px 11px;margin-bottom:12px}
 .modal .r{display:flex;gap:8px;justify-content:flex-end}
 .conta{display:flex;align-items:center;gap:8px;margin-left:14px}
@@ -255,6 +265,13 @@ footer{max-width:1400px;margin:0 auto;padding:0 20px 30px;color:var(--mut);font-
       <label class="fld">Encerra em pelo menos<select id="dmin"><option value="0">qualquer</option><option value="1" selected>1 dia</option><option value="3">3 dias</option><option value="5">5 dias</option></select></label>
       <label class="fld">Encerra em no máximo<select id="dmax"><option value="0">qualquer</option><option value="7">7 dias</option><option value="15">15 dias</option><option value="30">30 dias</option></select></label>
     </div>
+    <div class="hd" style="margin-top:14px"><h3>Sessão pública</h3><a href="#" id="sLimpar">limpar</a></div>
+    <div class="row2">
+      <label class="fld">Sessões na data de<input type="date" id="sDe"></label>
+      <label class="fld">até<input type="date" id="sAte"></label>
+    </div>
+    <div class="chips" id="sAtalhos"><button type="button" data-s="0">Hoje</button><button type="button" data-s="1">Amanhã</button><button type="button" data-s="7">Próximos 7 dias</button><button type="button" data-s="sem">Próxima semana</button></div>
+    <div class="hint" id="sHint">Deixe “até” em branco para buscar só o dia escolhido.</div>
   </div>
   <div class="blk">
     <div class="hd"><h3>Buscas salvas neste navegador</h3></div>
@@ -296,6 +313,7 @@ footer{max-width:1400px;margin:0 auto;padding:0 20px 30px;color:var(--mut);font-
 <div class="modal" id="modal"><div class="box"><h4>Nome da busca</h4><input id="mNome" placeholder="ex.: Toner – Sul">
 <label class="tog" id="mAlertaBox" style="display:none;margin:-4px 0 14px"><input type="checkbox" id="mAlerta" checked> 🔔 Receber novidades por e-mail (7h, 12h e 17h)</label><div class="r"><button class="btn sec sm" id="mCanc">Cancelar</button><button class="btn pri sm" id="mOk">Salvar</button></div></div></div>
 <div class="toast" id="toast"></div>
+<div class="modal" id="mResumo"><div class="box resumo" id="rsBox"></div></div>
 <div class="modal" id="mAuth"><div class="box auth">
   <div class="tabs" id="authTabs"><button data-t="entrar" class="on">Entrar</button><button data-t="criar">Criar conta</button></div>
   <form id="fAuth">
@@ -470,9 +488,24 @@ async function* varrer(filtros,q,rotulo,fatiado){
 /* ===================== BUSCA ===================== */
 function filtrosAtuais(){
   return {kw:[...S.kw],ex:[...S.ex],portais:[...S.portais],provavel:$("#provavel").checked,ufs:[...S.ufs],mods:[...S.mods],
-    vmin:num($("#vmin").value),vmax:num($("#vmax").value),sig:$("#sigiloso").checked,dmin:+$("#dmin").value,dmax:+$("#dmax").value};
+    vmin:num($("#vmin").value),vmax:num($("#vmax").value),sig:$("#sigiloso").checked,dmin:+$("#dmin").value,dmax:+$("#dmax").value,...periodoSessao()};
 }
-function chaveBusca(f){const j=JSON.stringify([[...f.kw].sort(),[...f.ex].sort(),[...f.portais].sort(),[...f.ufs].sort(),[...f.mods].sort(),f.provavel,f.vmin,f.vmax,f.sig,f.dmin,f.dmax]);let h=2166136261;for(let i=0;i<j.length;i++){h^=j.charCodeAt(i);h=Math.imul(h,16777619)}return "v2_"+(h>>>0).toString(36)+"_"+j.length}
+// período da sessão pública (data em que as propostas se encerram e a disputa começa)
+function periodoSessao(){const de=$("#sDe").value||"",ate=$("#sAte").value||"";if(!de&&!ate)return{};return{sDe:de||ate,sAte:ate||de}}
+const hojeISO=(d=0)=>new Date(Date.now()+d*864e5).toLocaleDateString("sv-SE",{timeZone:"America/Sao_Paulo"});
+$("#sAtalhos").onclick=ev=>{const k=ev.target.dataset.s;if(k===undefined)return;
+  if(k==="sem"){const dow=new Date(hojeISO()+"T12:00").getDay(),ate=((8-dow)%7)||7;$("#sDe").value=hojeISO(ate);$("#sAte").value=hojeISO(ate+4)}
+  else if(k==="7"){$("#sDe").value=hojeISO(0);$("#sAte").value=hojeISO(7)}
+  else{$("#sDe").value=hojeISO(+k);$("#sAte").value=""}
+  ajustarSessao()};
+$("#sLimpar").onclick=ev=>{ev.preventDefault();$("#sDe").value=$("#sAte").value="";ajustarSessao()};
+["#sDe","#sAte"].forEach(x=>$(x).addEventListener("change",ajustarSessao));
+function ajustarSessao(){const p=periodoSessao(),ativo=!!p.sDe;
+  if(ativo&&p.sDe<hojeISO()){toast("A busca traz licitações com propostas abertas: escolha a partir de hoje.");$("#sDe").value=hojeISO();return ajustarSessao()}
+  if(ativo&&p.sAte<p.sDe){$("#sAte").value=p.sDe}
+  $("#dmin").disabled=$("#dmax").disabled=ativo;
+  $("#sHint").textContent=ativo?(p.sDe===p.sAte?`Só licitações com sessão em ${p.sDe.split("-").reverse().join("/")}.`:`Sessões entre ${p.sDe.split("-").reverse().join("/")} e ${p.sAte.split("-").reverse().join("/")}.`)+" O filtro “Encerra em” fica desligado.":"Deixe “até” em branco para buscar só o dia escolhido."}
+function chaveBusca(f){const j=JSON.stringify([[...f.kw].sort(),[...f.ex].sort(),[...f.portais].sort(),[...f.ufs].sort(),[...f.mods].sort(),f.provavel,f.vmin,f.vmax,f.sig,f.dmin,f.dmax,f.sDe||"",f.sAte||""]);let h=2166136261;for(let i=0;i<j.length;i++){h^=j.charCodeAt(i);h=Math.imul(h,16777619)}return "v2_"+(h>>>0).toString(36)+"_"+j.length}
 
 async function buscar(){
   if(S.buscando){S.abortar=true;return}
@@ -501,7 +534,8 @@ async function buscar(){
             if(exRx.some(r=>r.test(txt)))continue;
             if(e.valor>0){if(f.vmin&&e.valor<f.vmin)continue;if(f.vmax&&e.valor>f.vmax)continue}
             else if(!f.sig&&(f.vmin||f.vmax))continue;
-            const d=dias(e.encerramento); if(d!==null&&f.dmin&&d<f.dmin)continue; if(f.dmax&&(d===null||d>f.dmax))continue;
+            if(f.sDe){const ds=(e.encerramento||"").slice(0,10);if(!ds||ds<f.sDe||ds>f.sAte)continue}
+            else{const d=dias(e.encerramento); if(d!==null&&f.dmin&&d<f.dmin)continue; if(f.dmax&&(d===null||d>f.dmax))continue;}
             e.txt=txt; mapa.set(e.id,e);
           }
           if(termo){ const r=termoRegex(termo); if(r&&r.test(e.txt))e.kwObj.add(termo); else e.kwPncp.add(termo); }
@@ -576,7 +610,7 @@ function card(e){
     <span title="Fim do recebimento de propostas / abertura da sessão pública">⏰ Sessão <b>${dt(e.encerramento)}</b> ${cd}</span>
     ${(()=>{if(![6,4,7,5,1,13].includes(e.modId))return"";const p=prazoImpug(e.encerramento);if(!p)return"";const venc=p<new Date();return`<span title="Até 3 dias úteis antes da sessão (art. 164 da Lei 14.133). Feriados não considerados; confira no edital.">⚖️ Impugnação até <b style="${venc?"color:var(--mut);text-decoration:line-through":""}">${p.toLocaleDateString("pt-BR")}</b></span>`})()}
     <span style="color:var(--mut)">Publicado ${dt(e.publicacao).slice(0,10)}</span>
-    <span class="links">${e.linkOrigem?`<a class="pri" href="${esc(e.linkOrigem)}" target="_blank" rel="noopener">Abrir no portal ↗</a>`:""}<a href="${esc(e.linkPncp)}" target="_blank" rel="noopener">PNCP ↗</a></span>
+    <span class="links">${e.linkOrigem?`<a class="pri" href="${esc(e.linkOrigem)}" target="_blank" rel="noopener">Abrir no portal ↗</a>`:""}<a href="${esc(e.linkPncp)}" target="_blank" rel="noopener">PNCP ↗</a><button type="button" class="btnResumo" data-resumo="${esc(e.id)}">📄 Resumo do edital</button></span>
    </div></div>
    <details class="det"><summary>Itens, edital e anexos</summary><div class="body">Carregando…</div></details>
   </article>`;
@@ -642,7 +676,7 @@ function aplicar(f){
   S.kw.splice(0,S.kw.length,...(f.kw||[]));S.ex.splice(0,S.ex.length,...(f.ex||[]));
   S.portais=new Set(portaisDe(f.portais));S.ufs=new Set(f.ufs||[]);S.mods=new Set(f.mods||[]);
   $("#provavel").checked=f.provavel!==false;$("#vmin").value=f.vmin||"";$("#vmax").value=f.vmax||"";$("#sigiloso").checked=f.sig!==false;
-  $("#dmin").value=String(f.dmin??1);$("#dmax").value=String(f.dmax??0);
+  $("#dmin").value=String(f.dmin??1);$("#dmax").value=String(f.dmax??0);$("#sDe").value=f.sDe||"";$("#sAte").value=f.sAte||"";ajustarSessao();
   drawKw();drawEx();drawPortais();drawUfs();drawMods();
 }
 
@@ -668,6 +702,62 @@ function lerHash(){const h=location.hash.slice(1);if(!h.startsWith("b-"))return 
 /* resultados: ações */
 $("#lista").addEventListener("click",ev=>{const b=ev.target.closest(".acts button");if(!b)return;const id=b.closest(".card").dataset.id,m=b.dataset.m;
   marcas[id]===m?delete marcas[id]:marcas[id]=m;store.set("radar_marcas",marcas);render()});
+/* ===================== RESUMO DO EDITAL ===================== */
+const TERC_RX=/dedica[cç][aã]o exclusiva|m[aã]o de obra|terceiriza|postos? de trabalho|limpeza e conserva|vigil[aâ]ncia|portaria|recep[cç][aã]o|copeiragem|apoio administrativo/i;
+let RS={edital:null,timer:null};
+$("#lista").addEventListener("click",ev=>{const b=ev.target.closest("[data-resumo]");if(!b)return;ev.preventDefault();abrirResumo(S.res.find(x=>x.id===b.dataset.resumo))});
+$("#mResumo").addEventListener("click",ev=>{if(ev.target.id==="mResumo"||ev.target.dataset.fechar!==undefined)fecharResumo()});
+function fecharResumo(){clearTimeout(RS.timer);$("#mResumo").style.display="none"}
+async function apiResumo(caminho,corpo){const r=await fetch(caminho,{method:corpo?"POST":"GET",credentials:"same-origin",headers:corpo?{"Content-Type":"application/json"}:{},body:corpo?JSON.stringify(corpo):undefined});const j=await r.json().catch(()=>null);if(!r.ok||!j){const e=new Error(j?.erro||"Erro "+r.status);e.status=r.status;throw e}return j}
+async function abrirResumo(e){
+  if(!e)return; RS.edital=e; $("#mResumo").style.display="flex";
+  let cfg=null; try{cfg=await apiResumo("/api/resumos/config")}catch(x){}
+  const terc=TERC_RX.test((e.objeto||"")+" "+(e.info||""));
+  $("#rsBox").innerHTML=`<h4>📄 Resumo do edital</h4><div class="hint"><b>${esc(e.orgao)}</b> · ${esc(e.numero||"")}</div>
+    <p style="font-size:14px;margin:10px 0">O LicitaHelp lê os arquivos do edital no PNCP e monta uma planilha com as condições (entrega, pagamento, amostra, habilitação, garantia, prazos), a lista de itens com as contas conferidas e os alertas de inconsistência.${terc?" Como este edital parece ser de <b>terceirização</b>, a planilha traz também postos, escala, CCT, benefícios e custos.":""}</p>
+    ${terc?`<div class="rsCct"><b>CCT (opcional):</b> anexe o PDF da convenção coletiva para o sistema comparar pisos e benefícios com o edital.<br><input type="file" id="rsCct" accept="application/pdf" style="margin-top:6px"></div>`:""}
+    ${cfg&&cfg.ativo?`<div class="hint">Seu plano: ${cfg.usados} de ${cfg.limite} resumos usados este mês. Se o resumo deste edital já existir, ele não conta.</div>`:`<div class="rsAviso">A análise automática de editais <b>ainda não está ativada</b>. Por enquanto, veja como fica a planilha com um <b>exemplo</b> de edital de terceirização (dados fictícios).</div>`}
+    <div class="rsAcoes"><button class="btn ghost" data-fechar>Fechar</button><button class="btn" id="rsGerar">${cfg&&cfg.ativo?"Gerar resumo":"Ver o exemplo"}</button></div><div id="rsOut"></div>`;
+  $("#rsGerar").onclick=()=>cfg&&cfg.ativo?gerarResumo(e):mostrarExemplo();
+}
+async function mostrarExemplo(){
+  let r; try{r=await (await fetch("/exemplos/resumo-exemplo.json")).json()}catch(x){$("#rsOut").innerHTML=`<div class="rsAviso">Não consegui abrir o exemplo.</div>`;return}
+  desenharResumo(r,"/exemplos/LicitaHelp_resumo_EXEMPLO.xlsx");
+}
+async function gerarResumo(e){
+  const b=$("#rsGerar"); b.disabled=true; b.textContent="Enviando…";
+  let cct=null; const f=$("#rsCct")?.files?.[0];
+  if(f){if(f.size>15e6){toast("A CCT precisa ter até 15 MB.");b.disabled=false;b.textContent="Gerar resumo";return}
+    cct=await new Promise(ok=>{const fr=new FileReader();fr.onload=()=>ok(String(fr.result).split(",")[1]);fr.readAsDataURL(f)})}
+  try{
+    const r=await apiResumo("/api/resumos",{edital:{id:e.id,cnpj:e.cnpj,ano:e.ano,seq:e.seq,orgao:e.orgao,objeto:e.objeto,encerramento:e.encerramento,linkPncp:e.linkPncp,portalNome:PORTAIS[e.portal]?.nome||""},cct});
+    if(r.status==="exemplo")return mostrarExemplo();
+    acompanhar(r.id);
+  }catch(x){$("#rsOut").innerHTML=`<div class="rsAviso">${x.status===401?"Entre na sua conta para gerar o resumo.":esc(x.message)}</div>`;b.disabled=false;b.textContent="Gerar resumo"}
+}
+async function acompanhar(id,t0=Date.now()){
+  $("#rsGerar").textContent="Lendo o edital…";
+  $("#rsOut").innerHTML=`<div class="hint" style="margin-top:12px">⏳ Lendo os arquivos e conferindo os itens. Costuma levar de 1 a 3 minutos. Pode fechar esta janela: o resumo fica guardado e aparece na hora quando você clicar de novo.</div>`;
+  try{const r=await apiResumo("/api/resumos/"+encodeURIComponent(id));
+    if(r.status==="pronto")return desenharResumo(r,"/api/resumos/"+encodeURIComponent(id)+"/planilha");
+    if(r.status==="erro"){$("#rsOut").innerHTML=`<div class="rsAviso">Não consegui gerar o resumo: ${esc(r.erro||"erro")}.</div>`;$("#rsGerar").disabled=false;$("#rsGerar").textContent="Tentar de novo";return}
+  }catch(x){}
+  if(Date.now()-t0<15*60e3&&$("#mResumo").style.display!=="none")RS.timer=setTimeout(()=>acompanhar(id,t0),5000);
+}
+function desenharResumo(r,link){
+  const id=r.identificacao||{}, al=r.alertas||[], altas=al.filter(a=>a.gravidade==="alta").length;
+  const linhas=[["Edital",id.numero],["Objeto",id.objeto],["Sessão",id.data_sessao?id.data_sessao.slice(0,16).replace(/(\d{4})-(\d\d)-(\d\d)T?/,"$3/$2/$1 "):""],["Critério",[id.criterio_julgamento,id.modo_disputa].filter(Boolean).join(" · ")],
+    ["Valor estimado",id.orcamento_sigiloso?"Sigiloso":(id.valor_estimado_global?id.valor_estimado_global.toLocaleString("pt-BR",{style:"currency",currency:"BRL"}):"")],["Itens",r.itens?r.itens+" itens":""],["Terceirização",r.terceirizacao?`Sim · ${r.postos} tipos de posto · aba “Terceirização e CCT”`:""]].filter(x=>x[1]);
+  const cond=(r.condicoes||[]).slice(0,6);
+  $("#rsGerar").parentElement.style.display="none";
+  $("#rsOut").innerHTML=`${r.exemplo?'<div class="rsAviso"><b>EXEMPLO</b> com dados fictícios. A análise de editais reais será ativada em breve.</div>':""}
+    <table class="rsTab">${linhas.map(([k,v])=>`<tr><td>${k}</td><td>${esc(v)}</td></tr>`).join("")}</table>
+    <h4 style="margin-top:14px">⚠ ${al.length} alertas${altas?` (${altas} graves)`:""}</h4>
+    ${al.slice(0,6).map(a=>`<div class="rsAl ${a.gravidade}"><b>${esc(a.gravidade)} · ${esc(a.tipo)}</b>${esc(a.descricao)}${a.referencia?`<br><small>${esc(a.referencia)}</small>`:""}</div>`).join("")}${al.length>6?`<div class="hint">+ ${al.length-6} alertas na planilha.</div>`:""}
+    ${cond.length?`<h4 style="margin-top:14px">Principais condições</h4><table class="rsTab">${cond.map(c=>`<tr><td>${esc(c.topico)}</td><td>${esc(c.informacao)}${c.referencia?`<br><small class="hint">${esc(c.referencia)}</small>`:""}</td></tr>`).join("")}</table>`:""}
+    <div class="rsAcoes"><button class="btn ghost" data-fechar>Fechar</button><a class="btn" href="${link}" download>⬇ Baixar planilha completa</a></div>`;
+}
+
 $("#lista").addEventListener("toggle",ev=>{if(ev.target.open&&ev.target.classList.contains("det"))carregarDetalhe(ev.target.closest(".card"))},true);
 $("#mais").addEventListener("click",ev=>{if(ev.target.id==="verMais"){S.mostrar+=50;render()}});
 $("#seg").addEventListener("click",ev=>{const v=ev.target.dataset.v;if(!v)return;S.seg=v;$$("#seg button").forEach(b=>b.classList.toggle("on",b.dataset.v===v));S.mostrar=50;render()});
