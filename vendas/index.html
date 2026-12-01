@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LicitaHelp · Encontre, dispute e acompanhe suas licitações</title>
+<meta name="description" content="Radar de licitações do PNCP, boletim por e-mail, licitações estratégicas, robô de lances e relatórios por CNPJ. Feito por quem opera licitações desde 2009. Planos mensais, sem fidelidade.">
+<meta property="og:title" content="LicitaHelp · Encontre, dispute e acompanhe suas licitações">
+<meta property="og:description" content="Radar do PNCP, boletim por e-mail, robô de lances e relatórios por CNPJ. todos os portais publicados no PNCP.">
+<meta property="og:image" content="img/poster.webp">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0b1424;--navy2:#111d33;--ln:#22324d;--tx:#0f1b2d;--mu:#5b6b82;--bg:#f5f7fb;--card:#fff;--bd:#e3e8f0;--ac:#ffb020;--ac2:#e89a00;--bl:#1f6feb;--ok:#14a36b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font:16px/1.6 Inter,system-ui,sans-serif;color:var(--tx);background:var(--bg)}
+a{color:inherit}img{max-width:100%;height:auto;display:block}
+.w{max-width:1180px;margin:0 auto;padding:0 24px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 22px;border-radius:12px;font-weight:700;text-decoration:none;border:2px solid transparent;cursor:pointer;font-size:16px;font-family:inherit;transition:transform .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn.pri{background:var(--ac);color:#1c1300}.btn.pri:hover{background:#ffbd3f}
+.btn.out{border-color:#3a4d6e;color:#e7edf6}.btn.out.dk{border-color:var(--bd);color:var(--tx);background:#fff}
+.tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ac2)}
+h1,h2,h3{line-height:1.15;margin:0;letter-spacing:-.02em}
+h2{font-size:38px;font-weight:800}@media(max-width:760px){h2{font-size:29px}}
+.sub{color:var(--mu);font-size:18px;max-width:720px}
+section{padding:88px 0}@media(max-width:760px){section{padding:60px 0}}
+
+/* topo */
+.top{position:sticky;top:0;z-index:20;background:rgba(11,20,36,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--ln)}
+.top .w{display:flex;align-items:center;gap:26px;height:66px}
+.logo{font-weight:800;font-size:21px;color:#fff;text-decoration:none;display:flex;gap:8px;align-items:center}.logo b{color:var(--ac)}
+.top nav{display:flex;gap:22px;margin-left:auto}.top nav a{color:#b9c6da;text-decoration:none;font-weight:500;font-size:15px}.top nav a:hover{color:#fff}
+.top .btn{padding:10px 16px;font-size:14.5px}
+@media(max-width:900px){.top nav{display:none}.top .entrar{margin-left:auto}}
+@media(max-width:560px){.top .entrar{display:none}.top .btn.pri{margin-left:auto;padding:9px 13px;font-size:14px}}
+.top .btn,.logo{white-space:nowrap}
+
+/* hero */
+.hero{background:radial-gradient(1000px 520px at 78% 0%,#1b3566 0,transparent 60%),var(--navy);color:#e7edf6;padding:76px 0 0;overflow:hidden}
+.hero .w{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center}
+@media(max-width:980px){.hero .w{grid-template-columns:1fr}}
+.hero h1{font-size:52px;font-weight:800;color:#fff}.hero h1 em{font-style:normal;color:var(--ac)}
+@media(max-width:760px){.hero h1{font-size:36px}}
+.hero p.lead{font-size:19px;color:#b9c6da;margin:20px 0 28px;max-width:560px}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap}
+.hero .mini{margin-top:18px;font-size:14px;color:#8fa0b8}
+.shot{border-radius:14px;overflow:hidden;border:1px solid #2b3d5c;box-shadow:0 30px 80px #000a,0 0 0 6px #ffffff08}
+.shot .bar{display:flex;gap:6px;align-items:center;padding:9px 12px;background:#0d1729;border-bottom:1px solid #22324d}.shot .bar i{width:10px;height:10px;border-radius:50%;background:#2c3d5b}
+.shot .bar span{margin-left:10px;font-size:12px;color:#7d8ea8;font-family:ui-monospace,monospace}
+.hero .shot{transform:perspective(1600px) rotateY(-7deg) rotateX(2deg);margin-bottom:-40px}
+@media(max-width:980px){.hero .shot{transform:none;margin-bottom:-20px}}
+.portais{background:var(--navy2);border-top:1px solid var(--ln);color:#8fa0b8;font-size:14.5px;padding:26px 0;margin-top:64px}
+.portais .w{display:flex;gap:28px;align-items:center;flex-wrap:wrap;justify-content:center}.portais b{color:#e7edf6;font-weight:600}
+
+/* dor */
+.dores{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px}@media(max-width:860px){.dores{grid-template-columns:1fr}}
+.dor{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:26px}
+.dor .ic{font-size:28px}.dor h3{font-size:19px;margin:12px 0 8px}.dor p{margin:0;color:var(--mu)}
+
+/* recursos */
+.rec{display:grid;grid-template-columns:1fr 1.25fr;gap:56px;align-items:center;margin-top:72px}
+.rec.inv{grid-template-columns:1.25fr 1fr}.rec.inv .txt{order:2}
+@media(max-width:920px){.rec,.rec.inv{grid-template-columns:1fr;gap:26px}.rec.inv .txt{order:0}}
+.rec h3{font-size:30px;font-weight:800;margin:8px 0 14px}
+.rec ul{padding:0;margin:18px 0 0;list-style:none}.rec li{padding:7px 0 7px 30px;position:relative;color:#2b3a52}
+.rec li:before{content:"";position:absolute;left:2px;top:13px;width:16px;height:16px;border-radius:50%;background:#e8f7f0 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.3l2.6 2.5L12 5.6' fill='none' stroke='%2314a36b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.rec .shot{box-shadow:0 24px 60px #0f1b2d33}
+.breve{display:inline-block;margin-left:8px;vertical-align:middle;font-size:11.5px;font-weight:800;letter-spacing:.05em;background:#fff4dc;color:#8a5a00;border:1px solid #ffd98a;padding:3px 9px;border-radius:99px}
+.ok{display:inline-block;margin-left:8px;vertical-align:middle;font-size:11.5px;font-weight:800;letter-spacing:.05em;background:#e8f7f0;color:#0b7a50;border:1px solid #b5e6d1;padding:3px 9px;border-radius:99px}
+
+/* video */
+.video{background:var(--navy);color:#e7edf6}.video h2{color:#fff}.video .sub{color:#b9c6da}
+.video .vbox{margin-top:36px;border-radius:16px;overflow:hidden;border:1px solid #2b3d5c;box-shadow:0 30px 80px #0008;background:#000;aspect-ratio:16/9}
+.video video{width:100%;height:100%;display:block}
+
+/* consultor */
+.cons{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:36px}@media(max-width:860px){.cons{grid-template-columns:1fr}}
+.cons .c{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:24px}
+.cons .c h3{font-size:18px;margin-bottom:6px}.cons .c p{margin:0;color:var(--mu)}
+
+/* fundador */
+.fund{background:var(--card);border:1px solid var(--bd);border-radius:20px;padding:40px;display:grid;grid-template-columns:auto 1fr;gap:32px;align-items:center}
+@media(max-width:760px){.fund{grid-template-columns:1fr;padding:28px}}
+.av{width:110px;height:110px;border-radius:50%;background:linear-gradient(135deg,#1f6feb,#0b1424);color:#fff;display:grid;place-items:center;font-size:42px;font-weight:800;border:4px solid #ffb020}
+.fund blockquote{margin:0;font-size:21px;line-height:1.5;font-weight:500;color:#1c2a40}.fund cite{display:block;margin-top:14px;font-style:normal;color:var(--mu);font-size:15px}
+
+/* planos */
+.planos{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:40px;align-items:stretch}@media(max-width:1060px){.planos{grid-template-columns:1fr 1fr}}@media(max-width:620px){.planos{grid-template-columns:1fr}}
+.pl{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:26px 22px;display:flex;flex-direction:column}
+.pl.dest{border:2px solid var(--ac);box-shadow:0 20px 50px #ffb02026;position:relative}
+.pl.dest:before{content:"Recomendado";position:absolute;top:-13px;left:22px;background:var(--ac);color:#1c1300;font-size:12px;font-weight:800;padding:4px 10px;border-radius:99px}
+.pl h3{font-size:19px}.pl .para{color:var(--mu);font-size:14px;margin:4px 0 16px;min-height:42px}
+.pl .preco{font-size:38px;font-weight:800;letter-spacing:-.03em}.pl .preco small{font-size:15px;font-weight:500;color:var(--mu);letter-spacing:0}
+.pl .obs{font-size:13px;color:var(--mu);min-height:20px;margin-bottom:16px}
+.pl ul{list-style:none;padding:0;margin:0 0 22px;flex:1}.pl li{font-size:14.5px;padding:6px 0 6px 24px;position:relative;color:#2b3a52;border-top:1px solid #eef1f6}
+.pl li:before{content:"✓";position:absolute;left:2px;color:var(--ok);font-weight:800}.pl li.nao{color:#9aa7ba}.pl li.nao:before{content:"–";color:#c3ccd9}
+.pl li .breve{margin-left:4px;font-size:10px;padding:1px 6px}
+.pl .btn{justify-content:center;width:100%}
+.fundador{margin-top:22px;background:#fff8e8;border:1px solid #ffe0a3;border-radius:14px;padding:16px 20px;display:flex;gap:14px;align-items:center;color:#6b4700}
+.fundador b{color:#3d2900}
+.comp{margin-top:56px;background:var(--card);border:1px solid var(--bd);border-radius:16px;overflow:hidden}
+.comp table{width:100%;border-collapse:collapse;font-size:15px}.comp th,.comp td{padding:14px 18px;border-bottom:1px solid #eef1f6;text-align:left}
+.comp th{background:#f8fafc;font-size:13px;color:var(--mu);font-weight:600}.comp td.s{color:var(--ok);font-weight:700}.comp td.n{color:#9aa7ba}
+.comp tr:last-child td{border-bottom:0}
+
+/* beta */
+.beta{background:radial-gradient(900px 500px at 15% 0,#1b3566 0,transparent 60%),var(--navy);color:#e7edf6}
+.beta .w{display:grid;grid-template-columns:1fr 1.05fr;gap:48px;align-items:start}@media(max-width:920px){.beta .w{grid-template-columns:1fr}}
+.beta h2{color:#fff}.beta .sub{color:#b9c6da}
+.beta ol{padding-left:20px;color:#c9d4e4}.beta li{margin:10px 0}
+form.fb{background:#fff;color:var(--tx);border-radius:18px;padding:28px;box-shadow:0 30px 80px #0008}
+.fb .g{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:560px){.fb .g{grid-template-columns:1fr}}
+.fb label{display:flex;flex-direction:column;gap:6px;font-size:13.5px;font-weight:600;color:#33435c;margin-bottom:14px}
+.fb input,.fb select,.fb textarea{font:inherit;font-weight:400;padding:12px 13px;border:1px solid #cfd8e4;border-radius:10px;background:#fbfcfe;color:var(--tx)}
+.fb input:focus,.fb select:focus,.fb textarea:focus{outline:2px solid var(--ac);border-color:var(--ac)}
+.fb .chk{flex-direction:row;align-items:flex-start;gap:10px;font-weight:500}.fb .chk input{margin-top:4px}
+.fb .btn{width:100%;justify-content:center;margin-top:4px}
+.fb .lgpd{font-size:12.5px;color:var(--mu);margin:12px 0 0;text-align:center}
+.fb .resp{display:none;padding:14px;border-radius:12px;margin-top:14px;font-weight:600}.fb .resp.on{display:block}.fb .resp.okk{background:#e8f7f0;color:#0b6b46}.fb .resp.err{background:#fdecee;color:#9b1c2c}
+.hp{position:absolute;left:-9999px}
+
+/* faq */
+.faq{max-width:860px;margin:36px auto 0}
+.faq details{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:0 22px;margin-bottom:10px}
+.faq summary{cursor:pointer;padding:18px 0;font-weight:700;font-size:17px;list-style:none;display:flex;justify-content:space-between;gap:20px}
+.faq summary::-webkit-details-marker{display:none}.faq summary:after{content:"+";color:var(--ac2);font-size:22px;line-height:1}.faq details[open] summary:after{content:"–"}
+.faq details p{margin:0 0 18px;color:#3b4b63}
+footer{background:var(--navy);color:#8fa0b8;padding:40px 0;font-size:14px}
+footer .w{display:flex;gap:20px;justify-content:space-between;flex-wrap:wrap;align-items:center}
+.center{text-align:center}.center .sub{margin:14px auto 0}
+</style>
+</head>
+<body>
+
+<header class="top"><div class="w">
+  <a class="logo" href="#">🔎 Licita<b>Help</b></a>
+  <nav><a href="#recursos">Recursos</a><a href="#video">Vídeo</a><a href="#consultores">Para consultores</a><a href="#planos">Planos</a><a href="#faq">Dúvidas</a></nav>
+  <a class="btn out entrar" href="../" style="padding:10px 16px">Entrar no radar</a>
+  <a class="btn pri" href="#beta">Quero testar grátis</a>
+</div></header>
+
+<section class="hero" style="padding-bottom:0">
+  <div class="w">
+    <div>
+      <span class="tag">Compras públicas sem planilha e sem susto</span>
+      <h1 style="margin-top:12px">Ache a licitação certa, <em>dispute melhor</em> e saiba quanto você ganhou.</h1>
+      <p class="lead">Radar do PNCP, boletim por e-mail, licitações estratégicas e relatórios por CNPJ. E, chegando, o robô de lances com o chat do pregoeiro. Feito por quem opera licitação desde 2009.</p>
+      <div class="ctas"><a class="btn pri" href="#beta">Entrar no beta gratuito →</a><a class="btn out" href="#video">▶ Ver em 2 minutos</a></div>
+      <div class="mini">Sem cartão de crédito · Plano mensal, sem fidelidade · Cancele quando quiser</div>
+    </div>
+    <div class="shot"><div class="bar"><i></i><i></i><i></i><span>licitahelp · radar</span></div><img src="img/radar.webp" alt="Radar do LicitaHelp mostrando editais abertos encontrados no PNCP" width="1600" height="900" fetchpriority="high"></div>
+  </div>
+  <div class="portais"><div class="w"><span><b>100% dos editais do PNCP</b></span><span>·</span><b>Compras.gov.br</b><b>Portal de Compras Públicas</b><b>BLL</b><b>Licitanet</b><b>BNC</b><b>Licitações-e</b><span>e outros</span></div></div>
+</section>
+
+<section>
+  <div class="w">
+    <div class="center"><span class="tag">O dia a dia de quem licita</span><h2 style="margin-top:8px">Licitação se perde nos detalhes.</h2>
+    <p class="sub">Não é por falta de preço competitivo. É o edital que passou despercebido, a convocação no chat que ninguém viu, o histórico que mora em cinco planilhas.</p></div>
+    <div class="dores">
+      <div class="dor"><div class="ic">🕵️</div><h3>Caçar edital em vários portais</h3><p>Todo dia, as mesmas buscas no Compras.gov.br, no Portal de Compras Públicas, na BLL, no Licitanet… E a oportunidade escondida no item 37 do termo de referência passa batida.</p></div>
+      <div class="dor"><div class="ic">⏰</div><h3>Perder prazo no chat</h3><p>O pregoeiro convoca para enviar a proposta ajustada em 2 horas, no meio da disputa de outro pregão. Uma mensagem perdida derruba o item que você já tinha ganhado.</p></div>
+      <div class="dor"><div class="ic">📉</div><h3>Não saber onde está ganhando</h3><p>Em quais órgãos você vence? Quanto ficou atrás do vencedor quando perdeu? Sem histórico centralizado, a estratégia vira achismo.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="recursos" style="padding-top:0">
+  <div class="w">
+    <div class="center"><span class="tag">Tudo num só lugar</span><h2 style="margin-top:8px">Do edital ao relatório, sem trocar de sistema.</h2></div>
+
+    <div class="rec">
+      <div class="txt"><span class="tag">Radar de licitações</span><span class="ok">DISPONÍVEL</span>
+        <h3>Busca no objeto e dentro dos itens.</h3>
+        <p class="sub" style="font-size:17px">Digite as palavras do seu ramo e veja, ao vivo no PNCP, os editais com propostas abertas em <b>todos os portais</b> publicados no PNCP, ou só nos que você usa.</p>
+        <ul><li>Entende plural e variações (papel, papéis, papelaria*)</li><li>Mostra o órgão, o valor estimado, a data da sessão e quanto tempo falta</li><li>Link direto para a sala no portal e no PNCP</li><li>Favoritar, descartar, marcar participação e exportar em CSV</li></ul></div>
+      <div class="shot"><div class="bar"><i></i><i></i><i></i><span>radar · material de expediente, papel</span></div><img src="img/radar.webp" alt="Resultados do radar com etiquetas de palavra-chave encontrada nos itens" loading="lazy" width="1600" height="900"></div>
+    </div>
+
+    <div class="rec inv">
+      <div class="txt"><span class="tag">Boletim e licitações estratégicas</span><span class="ok">DISPONÍVEL</span>
+        <h3>O LicitaHelp procura. Você só abre o e-mail.</h3>
+        <p class="sub" style="font-size:17px">Salve suas buscas e receba o boletim às 7h, 12h e 17h, só com o que é novidade.</p>
+        <ul><li>Varredura automática do PNCP, inclusive de madrugada</li><li>Prazo de impugnação calculado em cada edital</li><li>Licitações estratégicas: segunda chance, desertas e fracassadas</li><li>Vários alertas por empresa ou por segmento</li></ul></div>
+      <div class="shot"><div class="bar"><i></i><i></i><i></i><span>caixa de entrada · boletim LicitaHelp</span></div><img src="img/email.webp" alt="Boletim de licitações por e-mail" loading="lazy" width="1600" height="900"></div>
+    </div>
+
+    <div class="rec">
+      <div class="txt"><span class="tag">Robô de lances</span><span class="breve">EM BREVE · LISTA DE ESPERA</span>
+        <h3>Você define o limite. O robô disputa.</h3>
+        <p class="sub" style="font-size:17px">Informe a proposta e o lance mínimo de cada item. O robô cobre o melhor lance dentro das regras do edital e nunca passa do seu limite.</p>
+        <ul><li>Modo aberto e aberto-fechado, com intervalo mínimo em R$ ou %</li><li>Estratégias: cobrir na hora, só no fim ou garantir posição</li><li>Acompanha o empate ficto da ME/EPP (5%)</li><li>Gráfico, ranking e registro de cada lance, em tempo real</li></ul></div>
+      <div class="shot"><div class="bar"><i></i><i></i><i></i><span>robô de lances · pregão 90012/2026</span></div><img src="img/disputa.webp" alt="Painel do robô de lances durante a disputa" loading="lazy" width="1600" height="900"></div>
+    </div>
+
+    <div class="rec inv">
+      <div class="txt"><span class="tag">Chat da sala</span><span class="breve">EM BREVE · JUNTO COM O ROBÔ</span>
+        <h3>Nenhuma convocação passa batida.</h3>
+        <p class="sub" style="font-size:17px">As mensagens do pregoeiro de todas as salas, organizadas num lugar só.</p>
+        <ul><li>Alerta quando o pregoeiro cita a sua empresa ou o seu CNPJ</li><li>Identifica prazos e mostra o que vence primeiro</li><li>Respostas prontas para convocação, diligência e recurso</li><li>O envio é sempre feito por você, nunca automático</li></ul></div>
+      <div class="shot"><div class="bar"><i></i><i></i><i></i><span>chat da sala · alertas</span></div><img src="img/chat.webp" alt="Chat da sala com alerta de convocação da empresa" loading="lazy" width="1600" height="900"></div>
+    </div>
+
+    <div class="rec">
+      <div class="txt"><span class="tag">Relatórios por CNPJ</span><span class="ok">DISPONÍVEL</span>
+        <h3>Todo o seu histórico, por empresa.</h3>
+        <p class="sub" style="font-size:17px">Órgão, data, colocação, sua oferta e o valor arrematado de cada participação, centralizados por CNPJ.</p>
+        <ul><li>Taxa de êxito, valor ganho por mês e resultado por órgão</li><li>Distância média do vencedor nas disputas perdidas</li><li>Contratos públicos da empresa importados do PNCP com um clique</li><li>Relatório da sessão pronto no fim de cada disputa (com o robô)</li></ul></div>
+      <div class="shot"><div class="bar"><i></i><i></i><i></i><span>relatórios por CNPJ</span></div><img src="img/cnpj.webp" alt="Relatórios por CNPJ com indicadores e gráficos" loading="lazy" width="1600" height="900"></div>
+    </div>
+  </div>
+</section>
+
+<section id="video" class="video">
+  <div class="w center">
+    <span class="tag">Veja funcionando</span><h2 style="margin-top:8px">O LicitaHelp em menos de 2 minutos.</h2>
+    <p class="sub">Do radar ao relatório da sessão, com um pregão simulado do começo ao fim.</p>
+    <div class="vbox"><video controls preload="none" poster="img/poster.webp" playsinline><source src="demo.mp4" type="video/mp4">Seu navegador não reproduz vídeo.</video></div>
+  </div>
+</section>
+
+<section id="consultores">
+  <div class="w">
+    <div class="center"><span class="tag">Para consultores e assessorias</span><h2 style="margin-top:8px">Atende várias empresas? Foi pensado para você.</h2>
+    <p class="sub">Um painel para todos os seus clientes, com os relatórios separados por CNPJ, prontos para mostrar resultado.</p></div>
+    <div class="cons">
+      <div class="c"><h3>🏢 Vários CNPJs na mesma conta</h3><p>Cadastre cada cliente e veja participações, vitórias e valor ganho de cada um, ou de todos juntos.</p></div>
+      <div class="c"><h3>📤 Relatório para entregar ao cliente</h3><p>Exporte em CSV ou imprima o relatório da sessão em PDF no mesmo dia da disputa.</p></div>
+      <div class="c"><h3>🔔 Alertas por segmento</h3><p>Uma busca salva para cada ramo de atuação, cada uma com o seu boletim.</p></div>
+      <div class="c"><h3>🤝 Programa de parceiros</h3><p>Indique o LicitaHelp e receba comissão recorrente enquanto o cliente indicado continuar assinando. Fale com a gente no formulário.</p></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="w">
+    <div class="fund">
+      <div class="av">B</div>
+      <div><blockquote>“Desde 2009 eu vivo a rotina de licitação: o edital lido de madrugada, a convocação que chega no meio de outra disputa, a planilha de resultados que ninguém atualiza. Criei o LicitaHelp para resolver os problemas que eu mesmo enfrentei.”</blockquote>
+      <cite><b>Bruno</b> · fundador do LicitaHelp, especialista em licitações desde 2009</cite></div>
+    </div>
+  </div>
+</section>
+
+<section id="planos" style="padding-top:0">
+  <div class="w">
+    <div class="center"><span class="tag">Planos</span><h2 style="margin-top:8px">Preço no site. Mensal. Sem fidelidade.</h2>
+    <p class="sub">Comece de graça. Mude de plano ou cancele quando quiser.</p></div>
+    <div class="planos">
+      <div class="pl"><h3>Grátis</h3><div class="para">Para conhecer o radar.</div><div class="preco">R$ 0</div><div class="obs">para sempre</div>
+        <ul><li>Busca no radar (PNCP)</li><li>Todos os portais do PNCP</li><li>Exportar resultados em CSV</li><li class="nao">Boletim por e-mail</li><li class="nao">Licitações estratégicas</li><li class="nao">Relatórios por CNPJ</li><li class="nao">Robô de lances e chat</li></ul>
+        <a class="btn out dk" href="../">Usar o radar</a></div>
+      <div class="pl"><h3>Essencial</h3><div class="para">Para quem quer parar de caçar edital.</div><div class="preco">R$ 89<small>/mês</small></div><div class="obs">1 CNPJ</div>
+        <ul><li>Tudo do Grátis</li><li>Boletim por e-mail 3× ao dia</li><li>Até 10 buscas salvas</li><li>Licitações estratégicas</li><li>Relatórios por CNPJ</li><li>Contratos do PNCP com 1 clique</li><li class="nao">Robô de lances e chat</li></ul>
+        <a class="btn out dk" href="#beta" data-plano="Essencial">Quero o Essencial</a></div>
+      <div class="pl dest"><h3>Pro</h3><div class="para">Para quem disputa toda semana.</div><div class="preco">R$ 249<small>/mês</small></div><div class="obs">até 2 CNPJs</div>
+        <ul><li>Tudo do Essencial</li><li>Buscas salvas ilimitadas</li><li>Robô de lances <span class="breve">EM BREVE</span></li><li>Chat da sala com alertas <span class="breve">EM BREVE</span></li><li>Relatório automático de cada sessão</li><li>Suporte por WhatsApp</li></ul>
+        <a class="btn pri" href="#beta" data-plano="Pro">Garantir vaga no Pro</a></div>
+      <div class="pl"><h3>Consultor</h3><div class="para">Para assessorias com vários clientes.</div><div class="preco" style="font-size:30px">Sob consulta</div><div class="obs">a partir de 5 CNPJs</div>
+        <ul><li>Tudo do Pro</li><li>CNPJs adicionais com desconto</li><li>Relatórios por cliente</li><li>Programa de parceiros</li><li>Implantação assistida</li></ul>
+        <a class="btn out dk" href="#beta" data-plano="Consultor">Falar com a gente</a></div>
+    </div>
+    <div class="fundador"><span style="font-size:26px">🏅</span><div><b>Preço de fundador:</b> os 100 primeiros assinantes mantêm o valor da assinatura enquanto ela estiver ativa, mesmo quando os preços subirem.</div></div>
+
+    <div class="comp"><table>
+      <tr><th></th><th>LicitaHelp</th><th>O que é comum no mercado</th></tr>
+      <tr><td>Preço publicado no site</td><td class="s">Sim</td><td class="n">“Fale com um consultor”</td></tr>
+      <tr><td>Contrato</td><td class="s">Mensal, sem fidelidade</td><td class="n">Semestral, anual ou bienal</td></tr>
+      <tr><td>Teste antes de pagar</td><td class="s">Radar grátis para sempre + beta de 60 dias</td><td class="n">Demonstração agendada</td></tr>
+      <tr><td>Quem desenhou o sistema</td><td class="s">Especialista em licitações desde 2009</td><td class="n">—</td></tr>
+    </table></div>
+  </div>
+</section>
+
+<section id="beta" class="beta">
+  <div class="w">
+    <div>
+      <span class="tag">Beta fechado · vagas limitadas</span>
+      <h2 style="margin-top:8px">Entre no beta e use de graça por 60 dias.</h2>
+      <p class="sub" style="margin-top:14px">Estamos abrindo o LicitaHelp para um grupo pequeno de empresas e consultores. Em troca, só pedimos uso de verdade e a sua opinião sincera.</p>
+      <ol>
+        <li><b>Você se inscreve</b> aqui ao lado.</li>
+        <li><b>Nós entramos em contato</b> pelo WhatsApp para configurar as suas buscas e os seus CNPJs.</li>
+        <li><b>Você usa por 60 dias</b>, sem pagar nada, com prioridade no robô de lances.</li>
+        <li><b>No fim, decide</b> se continua, já com o preço de fundador garantido.</li>
+      </ol>
+    </div>
+    <form class="fb" name="beta" method="POST" id="fBeta">
+      <p class="hp"><label>Não preencha: <input name="empresa_site"></label></p>
+      <div class="g"><label>Seu nome<input name="nome" required autocomplete="name"></label><label>WhatsApp<input name="whatsapp" required inputmode="tel" autocomplete="tel" placeholder="(11) 90000-0000"></label></div>
+      <label>E-mail<input type="email" name="email" required autocomplete="email"></label>
+      <div class="g"><label>Empresa<input name="empresa" autocomplete="organization"></label><label>CNPJ (opcional)<input name="cnpj" inputmode="numeric" placeholder="00.000.000/0000-00"></label></div>
+      <div class="g">
+        <label>Você é<select name="perfil" required><option value="">Escolha</option><option>Empresa que vende para o governo</option><option>Consultor / assessoria de licitação</option><option>Estou começando em licitações</option></select></label>
+        <label>Plano de interesse<select name="plano" id="plano"><option>Ainda não sei</option><option>Essencial</option><option>Pro</option><option>Consultor</option></select></label>
+      </div>
+      <label>O que você vende ao governo?<input name="segmento" placeholder="Ex.: material de expediente, informática, limpeza"></label>
+      <label class="chk"><input type="checkbox" name="lista_robo" value="sim" checked> Quero entrar na lista de espera do robô de lances</label>
+      <button class="btn pri" type="submit">Quero entrar no beta →</button>
+      <p class="lgpd">Usamos seus dados só para falar com você sobre o LicitaHelp. Nada de spam.</p>
+      <div class="resp" id="resp"></div>
+    </form>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="w">
+    <div class="center"><span class="tag">Dúvidas</span><h2 style="margin-top:8px">Perguntas frequentes</h2></div>
+    <div class="faq">
+      <details><summary>De onde vêm os editais?</summary><p>Do PNCP, o Portal Nacional de Contratações Públicas, onde a Lei 14.133/2021 obriga os órgãos a publicar as contratações. O LicitaHelp lê 100% dos editais publicados lá e identifica em qual portal acontece a disputa: Compras.gov.br, Portal de Compras Públicas, BLL, Licitanet, Licitar Digital, BNC, BBMNET, Licitações-e, portais estaduais e outros.</p></details>
+      <details><summary>Preciso instalar alguma coisa?</summary><p>Não. O radar, o boletim e os relatórios funcionam no navegador, no computador ou no celular. O robô de lances vai funcionar como uma extensão do Google Chrome, porque ele age na sala de disputa onde você mesmo fez o login.</p></details>
+      <details><summary>O robô de lances vai precisar da minha senha do portal?</summary><p>Não. Você faz o login no portal normalmente, e o robô atua na sala que você abriu. O LicitaHelp nunca pede nem guarda as suas senhas dos portais.</p></details>
+      <details><summary>O robô pode dar um lance abaixo do que eu quero?</summary><p>Não. Para cada item você define o lance mínimo, e o robô nunca passa desse valor. Ele também respeita o intervalo mínimo entre lances e os tempos de cada modo de disputa. Mensagens no chat são sempre enviadas por você.</p></details>
+      <details><summary>Quando o robô de lances fica pronto?</summary><p>Ele está em fase final de testes no simulador. Quem está no beta e na lista de espera recebe acesso primeiro, começando pelo Compras.gov.br. Os próximos portais do robô serão escolhidos pela demanda de quem está no beta.</p></details>
+      <details><summary>Tem fidelidade ou multa para cancelar?</summary><p>Não. Os planos são mensais e você cancela quando quiser, sem multa.</p></details>
+      <details><summary>Funciona para mais de uma empresa?</summary><p>Sim. O plano Pro inclui até 2 CNPJs, e o plano Consultor foi feito para assessorias com vários clientes, com relatórios separados por empresa.</p></details>
+    </div>
+  </div>
+</section>
+
+<footer><div class="w"><a class="logo" href="#">🔎 Licita<b>Help</b></a><span>Dados públicos do PNCP · O LicitaHelp não é ligado ao governo nem aos portais citados.</span><span>© 2026 LicitaHelp</span></div></footer>
+
+<script>
+document.querySelectorAll("[data-plano]").forEach((a) => a.addEventListener("click", () => { document.getElementById("plano").value = a.dataset.plano; }));
+const f = document.getElementById("fBeta"), resp = document.getElementById("resp");
+f.addEventListener("submit", async (e) => {
+  e.preventDefault(); const b = f.querySelector("button"); b.disabled = true; b.textContent = "Enviando…";
+  const fim = (ok, txt) => { resp.className = "resp on " + (ok ? "okk" : "err"); resp.textContent = txt; b.disabled = false; b.textContent = "Quero entrar no beta →"; };
+  if (location.hostname.endsWith("github.io")) { f.reset(); return fim(true, "Esta é a versão de demonstração: na versão completa, a inscrição chega direto no painel do LicitaHelp."); }
+  try {
+    const dados = Object.fromEntries(new FormData(f)); dados.lista_robo = f.lista_robo.checked ? "sim" : "nao";
+    const r = await fetch("/api/inscricao", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(dados) });
+    if (!r.ok) { const j = await r.json().catch(() => ({})); throw new Error(j.erro || r.status); }
+    f.reset(); fim(true, "Pronto! Recebemos sua inscrição. Vamos falar com você pelo WhatsApp em até 2 dias úteis.");
+  } catch (err) {
+    fim(false, location.protocol.startsWith("http") && !/claude|claudeusercontent/.test(location.hostname) ? (/^\d+$/.test(err.message) ? "Não conseguimos enviar agora. Tente de novo em instantes." : err.message) : "Esta é a prévia da página: o envio do formulário funciona no site publicado.");
+  }
+});
+</script>
+</body>
+</html>

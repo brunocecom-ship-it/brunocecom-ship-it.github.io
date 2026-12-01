@@ -1,0 +1,27 @@
+/* Estilo das páginas de conta e administração */
+:root{--navy:#0b1424;--tx:#0f1b2d;--mu:#5b6b82;--bg:#f5f7fb;--card:#fff;--bd:#e3e8f0;--ac:#ffb020;--brand:#1663d6;--ok:#0b7a50;--err:#b4232f}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 Inter,system-ui,sans-serif;color:var(--tx);background:var(--bg)}
+a{color:var(--brand)}
+.top{display:flex;align-items:center;gap:20px;padding:0 24px;height:60px;background:var(--navy);color:#fff;position:sticky;top:0;z-index:5;flex-wrap:wrap}
+.logo{font-weight:800;font-size:19px;color:#fff;text-decoration:none}.logo b{color:var(--ac)}
+.top nav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}.top nav a{color:#b9c6da;text-decoration:none;padding:7px 11px;border-radius:8px;font-weight:600;font-size:14px}.top nav a.on,.top nav a:hover{background:#1b2a44;color:#fff}
+.wrap{max-width:1200px;margin:0 auto;padding:20px;display:grid;gap:16px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:18px 20px}
+h2{margin:0 0 12px;font-size:19px}h3{margin:18px 0 8px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mu)}
+.hint{font-size:13px;color:var(--mu);font-weight:400}
+.vazio{text-align:center;color:var(--mu);padding:40px}
+.kv{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}.kv small{display:block;color:var(--mu);font-size:12px}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:end}.row .f{flex:1;min-width:180px}.row.end,.end{display:flex;justify-content:flex-end;align-items:end}
+label.f{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:600;color:#33435c}
+input,select,textarea{font:inherit;font-weight:400;padding:9px 11px;border:1px solid #cfd8e4;border-radius:9px;background:#fbfcfe;color:var(--tx);min-width:0}
+input:disabled{background:#eef1f6;color:var(--mu)}
+.chk{display:flex;gap:8px;align-items:center;margin:12px 0;font-size:14px}
+button{font:inherit;cursor:pointer;border-radius:9px;border:1px solid var(--bd);background:#fff;color:var(--tx);padding:9px 14px;font-weight:600;white-space:nowrap}
+button.pri{background:var(--ac);border-color:var(--ac);color:#1c1300}button.lnk{border:0;background:none;color:var(--brand);padding:2px 6px}
+button:disabled{opacity:.5;cursor:default}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:9px 8px;border-bottom:1px solid #eef1f6;vertical-align:top}th{font-size:12px;color:var(--mu);font-weight:600}
+.st{display:inline-block;font-size:12px;font-weight:700;padding:2px 9px;border-radius:99px;background:#eef1f6;color:#33435c}
+.st.ativo{background:#e8f7f0;color:var(--ok)}.st.teste{background:#e6efff;color:var(--brand)}.st.bloqueado{background:#fdecee;color:var(--err)}.st.cancelado{background:#eef1f6;color:#7b8798}
+.msg{display:none;margin-top:12px;padding:11px 14px;border-radius:10px;background:#e8f7f0;color:var(--ok);font-weight:600;word-break:break-all}.msg.on{display:block}.msg.err{background:#fdecee;color:var(--err)}.msg.warn{background:#fff5e0;color:#8a5a00}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}.tabs button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+dialog{border:0;border-radius:14px;padding:22px;width:min(560px,94vw);box-shadow:0 30px 80px #0006}dialog::backdrop{background:#0008}

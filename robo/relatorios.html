@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LicitaHelp · Minhas empresas e participações</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0c1422;--pn:#121d30;--pn2:#17243b;--ln:#25344f;--tx:#e7edf6;--mu:#8fa0b8;--ac:#ffb020;--ok:#2ecc8f;--hot:#ff5468;--br:#4f8dff;--mono:"JetBrains Mono",ui-monospace,monospace;
+  --s1:#3987e5;--s2:#d95926;--grid:#22314a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.45 Inter,system-ui,sans-serif}
+a{color:#8cc0ff}
+.top{display:flex;align-items:center;gap:14px;padding:12px 20px;border-bottom:1px solid var(--ln);background:#0a111d;position:sticky;top:0;z-index:5;flex-wrap:wrap}
+.logo{font:700 18px "Space Grotesk",Inter;display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--tx)}.logo b{color:var(--ac)}
+.nav{display:flex;gap:6px;margin-left:auto}.nav a{padding:7px 12px;border-radius:9px;text-decoration:none;color:var(--mu);font-weight:600;font-size:13px}.nav a.on{background:var(--pn2);color:var(--tx)}
+.wrap{max-width:1400px;margin:0 auto;padding:16px 20px;display:grid;gap:14px}
+.card{background:var(--pn);border:1px solid var(--ln);border-radius:12px;padding:14px 16px}
+h2{margin:0 0 10px;font:700 16px "Space Grotesk",Inter}h3{margin:0 0 8px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mu)}
+input,select{background:var(--pn2);border:1px solid var(--ln);color:var(--tx);border-radius:8px;padding:7px 9px;font:inherit;min-width:0}
+label.f{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--mu)}
+button{font:inherit;cursor:pointer;border-radius:9px;border:1px solid var(--ln);background:var(--pn2);color:var(--tx);padding:8px 12px;font-weight:600;white-space:nowrap}
+button.pri{background:var(--ac);border-color:var(--ac);color:#1d1400}button.lnk{background:none;border:0;color:var(--mu);padding:2px 6px}button.lnk:hover{color:var(--hot)}
+button:disabled{opacity:.5;cursor:default}
+.hint{font-size:12px;color:var(--mu)}
+.emp{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.chip{display:flex;align-items:center;gap:8px;background:var(--pn2);border:1px solid var(--ln);border-radius:10px;padding:7px 10px}
+.chip b{font-weight:600}.chip code{font:12px var(--mono);color:var(--mu)}.chip .me{font-size:10.5px;font-weight:700;color:#8ff0c6;background:#123f33;border-radius:99px;padding:1px 6px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:end}
+.filtros{display:flex;gap:10px;flex-wrap:wrap;align-items:end}
+.filtros label.f{min-width:150px}
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}@media(max-width:1000px){.kpis{grid-template-columns:repeat(2,1fr)}}
+.k{padding:12px 14px}.k b{display:block;font:700 22px "Space Grotesk",Inter;font-variant-numeric:tabular-nums}.k span{font-size:12px;color:var(--mu)}.k small{display:block;font-size:11.5px;color:var(--mu);margin-top:2px}
+.graf{display:grid;grid-template-columns:1.2fr 1fr;gap:14px}@media(max-width:1000px){.graf{grid-template-columns:1fr}}
+.leg{display:flex;gap:14px;font-size:12px;color:var(--mu);margin:-4px 0 8px}.leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.chart{position:relative}.chart svg{display:block;width:100%}
+.tip{position:absolute;pointer-events:none;background:#0a111d;border:1px solid var(--ln);border-radius:8px;padding:7px 9px;font-size:12px;box-shadow:0 6px 18px #0008;display:none;z-index:3;min-width:150px}
+.tip b{display:block;margin-bottom:3px}.tip div{display:flex;justify-content:space-between;gap:12px}.tip span{color:var(--mu)}
+.tw{overflow:auto}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:8px;border-bottom:1px solid var(--ln);text-align:left;vertical-align:top}
+th{color:var(--mu);font-weight:500;font-size:12px;cursor:pointer;user-select:none;white-space:nowrap}th:hover{color:var(--tx)}
+td.n{font:500 12.5px var(--mono);text-align:right;white-space:nowrap}th.n{text-align:right}
+.tag{font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px;white-space:nowrap}.tag.v{background:#123f33;color:#8ff0c6}.tag.p{background:#3a1d24;color:#ffb3bf}.tag.d{background:#2b2f37;color:#c3cad6}
+.fonte{font-size:11px;color:var(--mu);white-space:nowrap}
+.sub{font-size:12px;color:var(--mu)}
+.vazio{padding:30px;text-align:center;color:var(--mu)}
+dialog{background:var(--pn);color:var(--tx);border:1px solid var(--ln);border-radius:14px;padding:18px;width:min(620px,94vw)}dialog::backdrop{background:#000a}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.msg{font-size:13px;padding:10px 12px;border-radius:10px;background:var(--pn2);display:none}.msg.on{display:block}.msg.err{background:#4a1820;color:#ffd0d6}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../">🔎 Licita<b>Help</b></a>
+  <nav class="nav"><a href="../">Radar</a><a href="./">🤖 Robô de lances</a><a href="relatorios.html" class="on">📊 Relatórios</a></nav>
+</header>
+
+<main class="wrap">
+  <section class="card">
+    <h2>Minhas empresas <span class="hint" id="ondeSalva" style="font-weight:400;margin-left:8px"></span></h2>
+    <div class="emp" id="empresas"></div>
+    <div class="row" style="margin-top:12px">
+      <label class="f" style="flex:2;min-width:220px">Razão social<input id="eRazao" placeholder="Ex.: Comercial Exemplo Ltda"></label>
+      <label class="f" style="min-width:190px">CNPJ<input id="eCnpj" placeholder="00.000.000/0000-00" inputmode="numeric"></label>
+      <label class="f" style="flex-direction:row;align-items:center;gap:6px;padding-bottom:8px"><input type="checkbox" id="eMe"> ME/EPP</label>
+      <button class="pri" id="eAdd">+ Cadastrar CNPJ</button>
+      <button id="eDemo" title="Cria uma empresa fictícia com 60 participações para ver os relatórios">Ver com dados de exemplo</button>
+    </div>
+    <div class="msg" id="eMsg"></div>
+  </section>
+
+  <section class="card">
+    <div class="filtros">
+      <label class="f">Empresa<select id="fEmp"></select></label>
+      <label class="f">Período<select id="fPer"><option value="30">Últimos 30 dias</option><option value="90">Últimos 90 dias</option><option value="365" selected>Últimos 12 meses</option><option value="ano">Este ano</option><option value="tudo">Tudo</option></select></label>
+      <label class="f" style="flex:1;min-width:200px">Órgão<input id="fOrg" placeholder="Filtrar por nome do órgão"></label>
+      <label class="f">Resultado<select id="fRes"><option value="">Todos</option><option value="venceu">Venceu (1º)</option><option value="perdeu">Não venceu</option><option value="desclassificado">Desclassificado/inabilitado</option></select></label>
+      <label class="f">Origem<select id="fFonte"><option value="">Todas</option><option value="robo">Robô</option><option value="pncp">PNCP</option><option value="manual">Manual / planilha</option></select></label>
+      <div class="row" style="margin-left:auto">
+        <button id="bPncp" title="Busca contratos e empenhos públicos em nome do CNPJ no PNCP">⬇ Buscar no PNCP</button>
+        <button id="bNovo">+ Participação</button>
+        <button id="bImp">Importar CSV</button><input type="file" id="fileCsv" accept=".csv,text/csv" hidden>
+        <button id="bExp">Exportar CSV</button>
+      </div>
+    </div>
+    <div class="msg" id="pMsg" style="margin-top:10px"></div>
+  </section>
+
+  <section class="kpis" id="kpis"></section>
+
+  <section class="graf">
+    <div class="card"><h3>Resultado por órgão · participações</h3><div class="leg"><span><i style="background:var(--s1)"></i>Venceu</span><span><i style="background:var(--s2)"></i>Não venceu</span></div><div class="chart" id="cOrg"></div></div>
+    <div class="card"><h3>Valor ganho por mês · R$</h3><div class="chart" id="cMes"></div></div>
+  </section>
+
+  <section class="card">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px"><h2 style="margin:0">Participações</h2><span class="sub" id="tCount"></span></div>
+    <div class="tw"><table id="tab"></table></div>
+    <p class="hint" style="margin:10px 0 0">O PNCP publica só quem venceu (contratos e empenhos). Colocação e valor de oferta das disputas que você <b>não</b> venceu vêm do histórico do robô, do lançamento manual ou da sua planilha.</p>
+  </section>
+</main>
+
+<dialog id="dlg"><form method="dialog" id="fPart">
+  <h2>Registrar participação</h2>
+  <div class="g2" style="margin-bottom:10px">
+    <label class="f">Empresa<select id="pEmp" required></select></label>
+    <label class="f">Data da sessão<input id="pData" type="date" required></label>
+  </div>
+  <label class="f" style="margin-bottom:10px">Órgão<input id="pOrg" required placeholder="Ex.: Prefeitura Municipal de ..."></label>
+  <div class="g3" style="margin-bottom:10px">
+    <label class="f">Pregão / processo<input id="pPreg" placeholder="90012/2026"></label>
+    <label class="f">UF<input id="pUf" maxlength="2" placeholder="SP"></label>
+    <label class="f">Portal<select id="pPortal"><option>Compras.gov.br</option><option>BLL Compras</option><option>Licitações-e (BB)</option><option>Outro</option></select></label>
+  </div>
+  <label class="f" style="margin-bottom:10px">Item / objeto<input id="pObj" placeholder="Ex.: Item 3 · Papel A4"></label>
+  <div class="g3" style="margin-bottom:10px">
+    <label class="f">Colocação<input id="pCol" type="number" min="1" placeholder="1"></label>
+    <label class="f">Sua oferta final (R$)<input id="pOf" inputmode="decimal" placeholder="0,00"></label>
+    <label class="f">Valor arrematado (R$)<input id="pArr" inputmode="decimal" placeholder="0,00"></label>
+  </div>
+  <label class="f" style="margin-bottom:14px">Situação<select id="pSit"><option value="">Pela colocação</option><option value="desclassificado">Desclassificado / inabilitado</option></select></label>
+  <div class="row" style="justify-content:flex-end"><button value="cancel" formnovalidate>Cancelar</button><button class="pri" value="ok">Salvar</button></div>
+</form></dialog>
+
+<script>
+const $ = (s) => document.querySelector(s);
+const KEY = "lh_relatorio_v1";
+const dig = (s) => String(s || "").replace(/\D/g, "");
+const fmtCnpj = (s) => { const d = dig(s).padStart(14, "0"); return `${d.slice(0,2)}.${d.slice(2,5)}.${d.slice(5,8)}/${d.slice(8,12)}-${d.slice(12)}`; };
+const brl = (v) => v == null || isNaN(v) ? "—" : v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+const brlK = (v) => v >= 1e6 ? "R$ " + (v / 1e6).toLocaleString("pt-BR", { maximumFractionDigits: 1 }) + " mi" : v >= 1e3 ? "R$ " + (v / 1e3).toLocaleString("pt-BR", { maximumFractionDigits: 0 }) + " mil" : brl(v);
+const num = (s) => { if (s == null || s === "") return null; if (typeof s === "number") return s; const t = String(s).replace(/[R$\s]/g, ""); const v = parseFloat(t.includes(",") ? t.replace(/\./g, "").replace(",", ".") : t); return isNaN(v) ? null : v; };
+const dataBR = (d) => d ? d.split("-").reverse().join("/") : "—";
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+function cnpjValido(c) {
+  const d = dig(c); if (d.length !== 14 || /^(\d)\1+$/.test(d)) return false;
+  const dv = (n) => { let s = 0, p = n - 7; for (let i = 0; i < n; i++) { s += +d[i] * p--; if (p < 2) p = 9; } const r = s % 11; return r < 2 ? 0 : 11 - r; };
+  return dv(12) === +d[12] && dv(13) === +d[13];
+}
+
+let DB = { empresas: [], parts: [] };
+function carregar() { try { const j = JSON.parse(localStorage.getItem(KEY) || "null"); if (j && Array.isArray(j.parts)) DB = j; } catch (e) {} }
+// Com login: tudo fica guardado na conta (servidor). Sem login: só neste navegador.
+let SERV = false;
+async function apiJ(caminho, metodo = "GET", corpo) {
+  const r = await fetch(caminho, { method: metodo, credentials: "same-origin", headers: corpo ? { "Content-Type": "application/json" } : {}, body: corpo ? JSON.stringify(corpo) : undefined });
+  const j = await r.json().catch(() => ({})); if (!r.ok) { const e = new Error(j.erro || "Erro " + r.status); e.status = r.status; throw e; } return j;
+}
+async function recarregarServidor() {
+  const [e, p] = await Promise.all([apiJ("/api/empresas"), apiJ("/api/participacoes")]);
+  DB = { empresas: e.empresas, parts: p.participacoes };
+}
+function salvar() { if (SERV) return; try { localStorage.setItem(KEY, JSON.stringify(DB)); } catch (e) { msg("#pMsg", "Não foi possível salvar neste navegador (armazenamento bloqueado).", true); } }
+function msg(sel, t, err) { const m = $(sel); m.textContent = t; m.className = "msg" + (t ? " on" : "") + (err ? " err" : ""); }
+const nomeEmp = (c) => (DB.empresas.find((e) => e.cnpj === c) || {}).razao || fmtCnpj(c);
+function resultado(p) { if (p.situacao === "desclassificado") return "desclassificado"; return p.colocacao === 1 ? "venceu" : "perdeu"; }
+
+/* ---------- empresas ---------- */
+function desenharEmpresas() {
+  $("#empresas").innerHTML = DB.empresas.length ? DB.empresas.map((e) => {
+    const n = DB.parts.filter((p) => p.cnpj === e.cnpj).length;
+    return `<div class="chip"><div><b>${esc(e.razao)}</b> ${e.me ? '<span class="me">ME/EPP</span>' : ""}<br><code>${fmtCnpj(e.cnpj)}</code> <span class="sub">· ${n} participações</span></div><button class="lnk" data-del="${e.cnpj}" title="Remover empresa">✕</button></div>`;
+  }).join("") : `<span class="hint">Nenhum CNPJ cadastrado ainda. Cadastre abaixo — os relatórios são separados por empresa.</span>`;
+  const opts = DB.empresas.map((e) => `<option value="${e.cnpj}">${esc(e.razao)}</option>`).join("");
+  const cur = $("#fEmp").value;
+  $("#fEmp").innerHTML = `<option value="">Todas as empresas</option>` + opts; $("#fEmp").value = DB.empresas.some((e) => e.cnpj === cur) ? cur : "";
+  $("#pEmp").innerHTML = opts;
+  $("#bPncp").disabled = !DB.empresas.length;
+  $("#eDemo").style.display = DB.parts.length || SERV ? "none" : "";
+}
+$("#eCnpj").addEventListener("blur", () => { if (dig($("#eCnpj").value).length === 14) $("#eCnpj").value = fmtCnpj($("#eCnpj").value); });
+$("#eAdd").onclick = async () => {
+  const razao = $("#eRazao").value.trim(), cnpj = dig($("#eCnpj").value);
+  if (!razao) return msg("#eMsg", "Informe a razão social.", true);
+  if (!cnpjValido(cnpj)) return msg("#eMsg", "CNPJ inválido — confira os dígitos verificadores.", true);
+  if (DB.empresas.some((e) => e.cnpj === cnpj)) return msg("#eMsg", "Esse CNPJ já está cadastrado.", true);
+  if (SERV) { try { await apiJ("/api/empresas", "POST", { razao, cnpj, me: $("#eMe").checked }); await recarregarServidor(); } catch (e) { return msg("#eMsg", e.message, true); } }
+  else { DB.empresas.push({ razao, cnpj, me: $("#eMe").checked }); salvar(); }
+  $("#eRazao").value = $("#eCnpj").value = ""; $("#eMe").checked = false;
+  msg("#eMsg", `${razao} cadastrada. Use “Buscar no PNCP” para trazer os contratos públicos dela.`);
+  $("#fEmp").value = cnpj; tudo();
+};
+$("#empresas").onclick = async (ev) => {
+  const c = ev.target.dataset.del; if (!c) return;
+  const n = DB.parts.filter((p) => p.cnpj === c).length;
+  if (!confirm(`Remover ${nomeEmp(c)}${n ? ` e as ${n} participações dela` : ""}?`)) return;
+  if (SERV) { try { await apiJ("/api/empresas/" + c, "DELETE"); await recarregarServidor(); } catch (e) { return msg("#eMsg", e.message, true); } }
+  else { DB.empresas = DB.empresas.filter((e) => e.cnpj !== c); DB.parts = DB.parts.filter((p) => p.cnpj !== c); salvar(); }
+  tudo();
+};
+
+/* ---------- filtros ---------- */
+function filtradas() {
+  const emp = $("#fEmp").value, per = $("#fPer").value, org = $("#fOrg").value.trim().toLowerCase(), res = $("#fRes").value, fonte = $("#fFonte").value;
+  let desde = null; const hoje = new Date();
+  if (per === "ano") desde = `${hoje.getFullYear()}-01-01`;
+  else if (per !== "tudo") desde = new Date(hoje - per * 864e5).toISOString().slice(0, 10);
+  return DB.parts.filter((p) => (!emp || p.cnpj === emp) && (!desde || p.data >= desde) && (!org || (p.orgao || "").toLowerCase().includes(org)) && (!res || resultado(p) === res) && (!fonte || p.fonte === fonte || (fonte === "manual" && p.fonte === "csv") || (fonte === "robo" && p.fonte === "simulacao")));
+}
+const refiltrar = () => { LIM = 30; desenhar(); };
+["#fEmp", "#fPer", "#fRes", "#fFonte"].forEach((s) => $(s).addEventListener("change", refiltrar));
+$("#fOrg").addEventListener("input", refiltrar);
+
+/* ---------- KPIs ---------- */
+function desenharKpis(L) {
+  const v = L.filter((p) => resultado(p) === "venceu"), comCol = L.filter((p) => p.colocacao > 0);
+  const ganho = v.reduce((s, p) => s + (p.valorArrematado ?? p.valorOferta ?? 0), 0);
+  const orgs = new Set(L.map((p) => (p.orgao || "").toUpperCase())).size;
+  const perdas = L.filter((p) => resultado(p) === "perdeu" && p.valorOferta > 0 && p.valorArrematado > 0);
+  const gap = perdas.length ? perdas.reduce((s, p) => s + (p.valorOferta / p.valorArrematado - 1), 0) / perdas.length : null;
+  const k = [
+    [L.length, "participações", `${orgs} órgãos diferentes`],
+    [v.length, "vitórias (1º lugar)", L.length ? `taxa de êxito ${(100 * v.length / L.length).toFixed(0)}%` : "—"],
+    [brlK(ganho), "valor ganho", "soma dos itens arrematados"],
+    [comCol.length ? (comCol.reduce((s, p) => s + p.colocacao, 0) / comCol.length).toLocaleString("pt-BR", { maximumFractionDigits: 1 }) + "º" : "—", "colocação média", `${comCol.length} com colocação informada`],
+    [gap == null ? "—" : `${(100 * gap).toLocaleString("pt-BR", { maximumFractionDigits: 1 })}%`, "distância média do vencedor", "nas disputas perdidas"],
+  ];
+  $("#kpis").innerHTML = k.map(([a, b, c]) => `<div class="card k"><b>${a}</b><span>${b}</span><small>${c}</small></div>`).join("");
+}
+
+/* ---------- gráficos ---------- */
+const SVGNS = "http://www.w3.org/2000/svg";
+function tipEm(box, html, x, y) { const t = box.querySelector(".tip"); t.innerHTML = html; t.style.display = "block"; const w = box.clientWidth; t.style.left = Math.min(x + 12, w - t.offsetWidth - 4) + "px"; t.style.top = Math.max(0, y - t.offsetHeight - 8) + "px"; }
+function tipOff(box) { box.querySelector(".tip").style.display = "none"; }
+function grafOrgaos(L) {
+  const box = $("#cOrg"); const m = new Map();
+  for (const p of L) { const k = (p.orgao || "—").trim(); const o = m.get(k.toUpperCase()) || { nome: k, v: 0, p: 0, ganho: 0 }; if (resultado(p) === "venceu") { o.v++; o.ganho += p.valorArrematado ?? p.valorOferta ?? 0; } else o.p++; m.set(k.toUpperCase(), o); }
+  let rows = [...m.values()].sort((a, b) => b.v + b.p - (a.v + a.p) || b.v - a.v);
+  if (rows.length > 8) { const r = rows.slice(7); rows = rows.slice(0, 7); rows.push({ nome: `Outros (${r.length} órgãos)`, v: r.reduce((s, o) => s + o.v, 0), p: r.reduce((s, o) => s + o.p, 0), ganho: r.reduce((s, o) => s + o.ganho, 0) }); }
+  if (!rows.length) { box.innerHTML = `<div class="vazio">Sem participações no filtro.</div>`; return; }
+  const W = Math.max(box.clientWidth, 320), lab = Math.min(230, W * 0.38), rh = 30, H = rows.length * rh + 22, max = Math.max(...rows.map((o) => o.v + o.p)), x = (n) => (n / max) * (W - lab - 40);
+  let s = `<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="Participações por órgão">`;
+  const passo = max <= 5 ? 1 : max <= 12 ? 2 : Math.ceil(max / 5);
+  for (let t = 0; t <= max; t += passo) s += `<line x1="${lab + x(t)}" x2="${lab + x(t)}" y1="0" y2="${H - 18}" stroke="var(--grid)"/><text x="${lab + x(t)}" y="${H - 4}" fill="var(--mu)" font-size="11" text-anchor="middle">${t}</text>`;
+  rows.forEach((o, i) => {
+    const y = i * rh + 6, h = 18, wv = x(o.v), wp = x(o.p), nm = o.nome.length > 34 ? o.nome.slice(0, 33) + "…" : o.nome;
+    s += `<text x="${lab - 8}" y="${y + 13}" fill="var(--tx)" font-size="12" text-anchor="end">${esc(nm)}</text>`;
+    if (o.v) s += `<path d="${barra(lab, y, wv, h, !o.p)}" fill="var(--s1)"/>`;
+    if (o.p) s += `<path d="${barra(lab + wv + (o.v ? 2 : 0), y, Math.max(wp - (o.v ? 2 : 0), 1), h, true, !o.v)}" fill="var(--s2)"/>`;
+    s += `<text x="${lab + wv + wp + 6}" y="${y + 13}" fill="var(--mu)" font-size="11.5">${o.v + o.p}</text>`;
+    s += `<rect data-i="${i}" x="0" y="${y - 5}" width="${W}" height="${rh}" fill="transparent"/>`;
+  });
+  box.innerHTML = s + `</svg><div class="tip"></div>`;
+  box.querySelectorAll("rect[data-i]").forEach((r) => { r.onmousemove = (ev) => { const o = rows[r.dataset.i], b = box.getBoundingClientRect(); tipEm(box, `<b>${esc(o.nome)}</b><div><span>Venceu</span>${o.v}</div><div><span>Não venceu</span>${o.p}</div><div><span>Valor ganho</span>${brl(o.ganho)}</div>`, ev.clientX - b.left, ev.clientY - b.top); }; r.onmouseleave = () => tipOff(box); });
+}
+// barra horizontal: ponta direita arredondada (4px) só no fim do dado; ancorada no eixo
+function barra(x0, y, w, h, fimRedondo, inicioRedondo) {
+  const r = Math.min(4, w / 2, h / 2), rl = inicioRedondo ? 0 : 0, rr = fimRedondo ? r : 0;
+  return `M${x0},${y}H${x0 + w - rr}${rr ? `Q${x0 + w},${y} ${x0 + w},${y + rr}` : ""}V${y + h - rr}${rr ? `Q${x0 + w},${y + h} ${x0 + w - rr},${y + h}` : ""}H${x0 + rl}Z`;
+}
+function grafMeses(L) {
+  const box = $("#cMes"); const v = L.filter((p) => resultado(p) === "venceu" && p.data);
+  if (!L.length) { box.innerHTML = `<div class="vazio">Sem participações no filtro.</div>`; return; }
+  const datas = L.map((p) => p.data).filter(Boolean).sort(); const ini = new Date(datas[0].slice(0, 7) + "-01T12:00"), fim = new Date(datas.at(-1).slice(0, 7) + "-01T12:00");
+  const meses = []; for (let d = new Date(ini); d <= fim && meses.length < 36; d.setMonth(d.getMonth() + 1)) meses.push(d.toISOString().slice(0, 7));
+  while (meses.length > 24) meses.shift();
+  const val = meses.map((m) => ({ m, v: v.filter((p) => p.data.startsWith(m)).reduce((s, p) => s + (p.valorArrematado ?? p.valorOferta ?? 0), 0), n: v.filter((p) => p.data.startsWith(m)).length, t: L.filter((p) => p.data && p.data.startsWith(m)).length }));
+  const W = Math.max(box.clientWidth, 300), H = 260, pl = 62, pb = 24, pt = 10, max = Math.max(1, ...val.map((o) => o.v));
+  const nice = (() => { const e = Math.pow(10, Math.floor(Math.log10(max))); const f = max / e; return (f <= 1 ? 1 : f <= 2 ? 2 : f <= 5 ? 5 : 10) * e; })();
+  const y = (n) => H - pb - (n / nice) * (H - pb - pt), bw = (W - pl - 8) / val.length, gap = Math.max(2, bw * 0.28);
+  const nome = (m) => ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"][+m.slice(5) - 1] + (m.endsWith("-01") || val.length < 7 ? "/" + m.slice(2, 4) : "");
+  let s = `<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="Valor ganho por mês">`;
+  for (let i = 0; i <= 4; i++) { const t = (nice / 4) * i; s += `<line x1="${pl}" x2="${W}" y1="${y(t)}" y2="${y(t)}" stroke="var(--grid)"/><text x="${pl - 6}" y="${y(t) + 4}" fill="var(--mu)" font-size="11" text-anchor="end">${t ? brlK(t).replace("R$ ", "") : "0"}</text>`; }
+  const cada = Math.ceil(val.length / 8);
+  val.forEach((o, i) => {
+    const x = pl + i * bw + gap / 2, w = bw - gap, top = y(o.v), h = H - pb - top;
+    if (o.v > 0) { const r = Math.min(4, w / 2, h); s += `<path d="M${x},${H - pb}V${top + r}Q${x},${top} ${x + r},${top}H${x + w - r}Q${x + w},${top} ${x + w},${top + r}V${H - pb}Z" fill="var(--s1)"/>`; }
+    if (i % cada === 0) s += `<text x="${x + w / 2}" y="${H - 7}" fill="var(--mu)" font-size="11" text-anchor="middle">${nome(o.m)}</text>`;
+    s += `<rect data-i="${i}" x="${pl + i * bw}" y="${pt}" width="${bw}" height="${H - pb - pt}" fill="transparent"/>`;
+  });
+  s += `<line x1="${pl}" x2="${W}" y1="${H - pb}" y2="${H - pb}" stroke="#3a4b68"/>`;
+  box.innerHTML = s + `</svg><div class="tip"></div>`;
+  box.querySelectorAll("rect[data-i]").forEach((r) => { r.onmousemove = (ev) => { const o = val[r.dataset.i], b = box.getBoundingClientRect(); tipEm(box, `<b>${o.m.slice(5)}/${o.m.slice(0, 4)}</b><div><span>Valor ganho</span>${brl(o.v)}</div><div><span>Vitórias</span>${o.n} de ${o.t}</div>`, ev.clientX - b.left, ev.clientY - b.top); }; r.onmouseleave = () => tipOff(box); });
+}
+
+/* ---------- tabela ---------- */
+let ORD = { c: "data", dir: -1 }, LIM = 30;
+const COLS = [["data", "Data"], ["empresa", "Empresa"], ["orgao", "Órgão"], ["obj", "Pregão · item"], ["colocacao", "Colocação", 1], ["valorOferta", "Oferta da empresa", 1], ["valorArrematado", "Valor arrematado", 1], ["dif", "Diferença", 1], ["fonte", "Origem"]];
+const FONTES = { robo: "🤖 Robô", pncp: "PNCP", manual: "Manual", csv: "Planilha", simulacao: "🤖 Simulação" };
+function desenharTabela(L) {
+  const val = (p, c) => c === "empresa" ? nomeEmp(p.cnpj) : c === "obj" ? `${p.pregao || ""} ${p.objeto || ""}` : c === "dif" ? (p.valorOferta && p.valorArrematado ? p.valorOferta / p.valorArrematado - 1 : null) : p[c];
+  const R = [...L].sort((a, b) => { const x = val(a, ORD.c), y = val(b, ORD.c); if (x == null) return 1; if (y == null) return -1; return (x > y ? 1 : x < y ? -1 : 0) * ORD.dir; });
+  $("#tCount").textContent = `${R.length} de ${DB.parts.length} registros`;
+  const head = `<tr>${COLS.map(([c, t, n]) => `<th class="${n ? "n" : ""}" data-c="${c}">${t}${ORD.c === c ? (ORD.dir > 0 ? " ▲" : " ▼") : ""}</th>`).join("")}<th></th></tr>`;
+  if (!R.length) { $("#tab").innerHTML = head + `<tr><td colspan="10" class="vazio">${DB.parts.length ? "Nenhum registro com esses filtros." : DB.empresas.length ? "Nenhuma participação ainda. Busque no PNCP, registre manualmente, importe uma planilha ou salve uma disputa do robô." : "Cadastre um CNPJ para começar."}</td></tr>`; return; }
+  const tag = (p) => { const r = resultado(p); return r === "venceu" ? `<span class="tag v">1º · venceu</span>` : r === "desclassificado" ? `<span class="tag d">desclassificado</span>` : p.colocacao ? `<span class="tag p">${p.colocacao}º lugar</span>` : `<span class="tag d">não informado</span>`; };
+  $("#tab").innerHTML = head + R.slice(0, LIM).map((p) => { const d = val(p, "dif");
+    return `<tr><td style="white-space:nowrap">${dataBR(p.data)}</td><td>${esc(nomeEmp(p.cnpj))}</td><td>${esc(p.orgao)}${p.uf ? ` <span class="sub">· ${esc(p.uf)}</span>` : ""}${p.portal ? `<div class="sub">${esc(p.portal)}</div>` : ""}</td>
+    <td>${p.pregao ? `<b>${esc(p.pregao)}</b> ` : ""}${p.link ? `<a href="${esc(p.link)}" target="_blank" rel="noopener">${esc(p.objeto || "ver")}</a>` : esc(p.objeto)}</td>
+    <td>${tag(p)}</td><td class="n">${brl(p.valorOferta)}</td><td class="n">${brl(p.valorArrematado)}</td><td class="n">${d == null ? "—" : d === 0 ? "—" : `+${(100 * d).toFixed(1)}%`}</td>
+    <td class="fonte">${FONTES[p.fonte] || p.fonte}</td><td><button class="lnk" data-rm="${p.id}" title="Excluir registro">✕</button></td></tr>`; }).join("") + (R.length > LIM ? `<tr><td colspan="10" style="text-align:center"><button id="mais">Mostrar mais ${Math.min(30, R.length - LIM)} de ${R.length - LIM} restantes</button></td></tr>` : "");
+}
+$("#tab").onclick = (ev) => {
+  if (ev.target.id === "mais") { LIM += 30; desenhar(); return; }
+  const c = ev.target.closest("th")?.dataset.c; if (c) { ORD = { c, dir: ORD.c === c ? -ORD.dir : (c === "data" || c.startsWith("valor") ? -1 : 1) }; desenhar(); return; }
+  const id = ev.target.dataset.rm; if (id && confirm("Excluir este registro?")) {
+    if (SERV) apiJ("/api/participacoes/" + encodeURIComponent(id), "DELETE").then(recarregarServidor).then(tudo).catch((e) => msg("#pMsg", e.message, true));
+    else { DB.parts = DB.parts.filter((p) => p.id !== id); salvar(); tudo(); }
+  }
+};
+
+/* ---------- registrar manual ---------- */
+$("#bNovo").onclick = () => {
+  if (!DB.empresas.length) return msg("#pMsg", "Cadastre um CNPJ primeiro.", true);
+  $("#fPart").reset(); $("#pEmp").value = $("#fEmp").value || DB.empresas[0].cnpj; $("#pData").value = new Date().toISOString().slice(0, 10); $("#dlg").showModal();
+};
+$("#dlg").addEventListener("close", () => {
+  if ($("#dlg").returnValue !== "ok") return;
+  const col = parseInt($("#pCol").value) || null, of = num($("#pOf").value); let arr = num($("#pArr").value);
+  if (col === 1 && arr == null) arr = of;
+  adicionar([{ cnpj: $("#pEmp").value, data: $("#pData").value, orgao: $("#pOrg").value.trim(), pregao: $("#pPreg").value.trim(), uf: $("#pUf").value.trim().toUpperCase(), portal: $("#pPortal").value, objeto: $("#pObj").value.trim(), colocacao: col, valorOferta: of, valorArrematado: arr, situacao: $("#pSit").value || null, fonte: "manual" }]);
+  msg("#pMsg", "Participação registrada.");
+});
+async function adicionar(lista) {
+  let n = 0;
+  if (SERV) {
+    for (const p of lista) p.id = p.id || (p.fonte + ":" + (p.chave || Math.random().toString(36).slice(2) + Date.now().toString(36)));
+    for (let i = 0; i < lista.length; i += 1000) { const r = await apiJ("/api/participacoes", "POST", { lista: lista.slice(i, i + 1000) }); n += r.novos; if (r.erros?.length) msg("#pMsg", r.erros[0], true); }
+    await recarregarServidor(); tudo(); return n;
+  }
+  for (const p of lista) { p.id = p.id || (p.fonte + ":" + (p.chave || Math.random().toString(36).slice(2) + Date.now().toString(36))); if (DB.parts.some((x) => x.id === p.id)) continue; DB.parts.push(p); n++; }
+  salvar(); tudo(); return n;
+}
+
+/* ---------- PNCP (contratos/empenhos públicos em nome do CNPJ) ---------- */
+$("#bPncp").onclick = async () => {
+  const alvo = $("#fEmp").value ? [$("#fEmp").value] : DB.empresas.map((e) => e.cnpj);
+  $("#bPncp").disabled = true; let novos = 0, achados = 0;
+  try {
+    for (const cnpj of alvo) {
+      for (let pag = 1; pag <= 10; pag++) {
+        msg("#pMsg", `Buscando no PNCP: ${nomeEmp(cnpj)} · página ${pag}…`);
+        const r = await fetch(`https://pncp.gov.br/api/search/?q=${cnpj}&tipos_documento=contrato&ordenacao=-data&pagina=${pag}&tam_pagina=100`);
+        if (!r.ok) throw new Error("PNCP respondeu " + r.status);
+        const j = await r.json(); const it = (j.items || []).filter((x) => dig(x.fornecedor_ni) === cnpj && !x.cancelado);
+        achados += it.length;
+        novos += await adicionar(it.map((x) => ({
+          chave: x.numero_controle_pncp || x.id, cnpj, data: (x.data_assinatura || x.data_publicacao_pncp || "").slice(0, 10),
+          orgao: x.orgao_nome, uf: x.uf, objeto: (x.description || x.title || "").slice(0, 140), pregao: [x.modalidade_licitacao_nome, x.numero_contrato_empenho].filter(Boolean).join(" "),
+          colocacao: 1, valorOferta: x.valor_global, valorArrematado: x.valor_global, fonte: "pncp", link: x.item_url ? "https://pncp.gov.br/app" + x.item_url : null,
+        })));
+        if ((j.items || []).length < 100 || pag * 100 >= (j.total || 0)) break;
+      }
+    }
+    msg("#pMsg", `PNCP: ${achados} contratos/empenhos encontrados, ${novos} novos adicionados (os já existentes não duplicam).`);
+  } catch (e) {
+    msg("#pMsg", `Não consegui consultar o PNCP agora (${e.message}). ${!/claude/.test(location.hostname) && location.protocol.startsWith("http") ? "Tente de novo em instantes." : "Nesta prévia o acesso externo é bloqueado; no site publicado a busca funciona."}`, true);
+  } finally { $("#bPncp").disabled = !DB.empresas.length; }
+};
+
+/* ---------- CSV ---------- */
+const CAB = ["cnpj", "empresa", "data", "orgao", "uf", "portal", "pregao", "objeto", "colocacao", "valor_oferta", "valor_arrematado", "situacao", "origem"];
+$("#bExp").onclick = () => {
+  const L = filtradas(); const q = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
+  const nb = (v) => v == null ? "" : String(v).replace(".", ",");
+  const linhas = [CAB.join(";"), ...L.map((p) => [fmtCnpj(p.cnpj), nomeEmp(p.cnpj), dataBR(p.data), p.orgao, p.uf, p.portal, p.pregao, p.objeto, p.colocacao, nb(p.valorOferta), nb(p.valorArrematado), resultado(p), FONTES[p.fonte] || p.fonte].map(q).join(";"))];
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(["﻿" + linhas.join("\r\n")], { type: "text/csv;charset=utf-8" }));
+  a.download = `licitahelp-participacoes-${new Date().toISOString().slice(0, 10)}.csv`; a.click();
+};
+$("#bImp").onclick = () => DB.empresas.length ? $("#fileCsv").click() : msg("#pMsg", "Cadastre um CNPJ primeiro.", true);
+$("#fileCsv").onchange = async (ev) => {
+  const f = ev.target.files[0]; ev.target.value = ""; if (!f) return;
+  const txt = (await f.text()).replace(/^﻿/, ""); const sep = (txt.split("\n")[0].match(/;/g) || []).length >= (txt.split("\n")[0].match(/,/g) || []).length ? ";" : ",";
+  const rows = parseCsv(txt, sep); if (rows.length < 2) return msg("#pMsg", "Planilha vazia.", true);
+  const h = rows[0].map((c) => c.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").trim().replace(/\s+/g, "_"));
+  const ix = (...n) => h.findIndex((c) => n.some((x) => c.includes(x)));
+  const I = { cnpj: ix("cnpj"), data: ix("data"), orgao: ix("orgao"), uf: ix("uf"), portal: ix("portal"), pregao: ix("pregao", "processo"), objeto: ix("objeto", "item"), col: ix("coloca", "posic"), of: ix("oferta", "lance", "seu_valor"), arr: ix("arremat", "vencedor"), sit: ix("situa") };
+  if (I.orgao < 0 || I.data < 0) return msg("#pMsg", "A planilha precisa ter ao menos as colunas “data” e “órgão” (exporte uma para ver o modelo).", true);
+  const padrao = $("#fEmp").value || DB.empresas[0].cnpj; let semEmp = 0;
+  const L = rows.slice(1).filter((r) => r.some((c) => c.trim())).map((r) => {
+    const g = (i) => i >= 0 ? (r[i] || "").trim() : ""; let cnpj = dig(g(I.cnpj)); if (!DB.empresas.some((e) => e.cnpj === cnpj)) { if (cnpj) semEmp++; cnpj = padrao; }
+    let d = g(I.data); const m = d.match(/^(\d{2})\/(\d{2})\/(\d{4})/); if (m) d = `${m[3]}-${m[2]}-${m[1]}`;
+    const col = parseInt(g(I.col)) || null, of = num(g(I.of)); let arr = num(g(I.arr)); if (col === 1 && arr == null) arr = of;
+    return { cnpj, data: d.slice(0, 10), orgao: g(I.orgao), uf: g(I.uf).toUpperCase(), portal: g(I.portal), pregao: g(I.pregao), objeto: g(I.objeto), colocacao: col, valorOferta: of, valorArrematado: arr, situacao: /desclass|inabil/i.test(g(I.sit)) ? "desclassificado" : null, fonte: "csv", chave: [cnpj, d, g(I.orgao), g(I.pregao), g(I.objeto)].join("|") };
+  });
+  const n = await adicionar(L);
+  msg("#pMsg", `${n} participações importadas${L.length - n ? ` (${L.length - n} já existiam)` : ""}${semEmp ? `. ${semEmp} linhas com CNPJ não cadastrado foram atribuídas a ${nomeEmp(padrao)}` : ""}.`);
+};
+function parseCsv(t, sep) { const out = []; let row = [], cur = "", q = false; for (let i = 0; i < t.length; i++) { const c = t[i]; if (q) { if (c === '"') { if (t[i + 1] === '"') { cur += '"'; i++; } else q = false; } else cur += c; } else if (c === '"') q = true; else if (c === sep) { row.push(cur); cur = ""; } else if (c === "\n") { row.push(cur.replace(/\r$/, "")); out.push(row); row = []; cur = ""; } else cur += c; } if (cur || row.length) { row.push(cur); out.push(row); } return out; }
+
+/* ---------- registros que o robô deixou (mesmo navegador) ---------- */
+async function absorverRobo() {
+  try { const pend = JSON.parse(localStorage.getItem("lh_robo_pendentes") || "[]"); if (!pend.length) return;
+    if (!SERV) for (const p of pend) if (!DB.empresas.some((e) => e.cnpj === p.cnpj)) DB.empresas.push({ razao: p.razao || fmtCnpj(p.cnpj), cnpj: p.cnpj, me: !!p.me });
+    const n = await adicionar(SERV ? pend : pend.map(({ razao, me, ...p }) => p)); localStorage.removeItem("lh_robo_pendentes");
+    if (n) msg("#pMsg", `${n} itens da última disputa do robô entraram no relatório.`);
+  } catch (e) {}
+}
+
+$("#eDemo").onclick = async () => {
+  const cnpj = "11222333000181"; if (!DB.empresas.some((e) => e.cnpj === cnpj)) DB.empresas.push({ razao: "Empresa Exemplo Comércio Ltda (demo)", cnpj, me: true });
+  const orgs = [["Prefeitura Municipal de Campinas", "SP"], ["Hospital das Clínicas", "SP"], ["Universidade Federal de Minas Gerais", "MG"], ["Prefeitura de Curitiba", "PR"], ["Tribunal Regional do Trabalho 4ª Região", "RS"], ["Secretaria de Saúde do DF", "DF"], ["Instituto Federal Goiano", "GO"], ["Comando da 5ª Região Militar", "PR"], ["Prefeitura de Londrina", "PR"], ["Câmara Municipal de Santos", "SP"]];
+  const objs = ["Papel A4 75g", "Toner compatível", "Luvas de procedimento", "Álcool 70%", "Café torrado 500g", "Cadeira giratória", "Notebook i5", "Material de limpeza", "Água mineral 20L", "Fita adesiva"];
+  const portais = ["Compras.gov.br", "BLL Compras", "Licitações-e (BB)"]; let sd = 7; const rnd = () => ((sd = (sd * 9301 + 49297) % 233280) / 233280);
+  const L = []; for (let i = 0; i < 60; i++) { const o = orgs[Math.floor(rnd() ** 1.6 * orgs.length)], d = new Date(Date.now() - rnd() * 330 * 864e5).toISOString().slice(0, 10);
+    const arr = Math.round((800 + rnd() * 48000) * 100) / 100, col = rnd() < 0.36 ? 1 : 2 + Math.floor(rnd() * 5), des = col > 1 && rnd() < 0.08;
+    L.push({ chave: "demo" + i, cnpj, data: d, orgao: o[0], uf: o[1], portal: portais[i % 3], pregao: `${90000 + Math.floor(rnd() * 900)}/2026`, objeto: `Item ${1 + Math.floor(rnd() * 12)} · ${objs[Math.floor(rnd() * objs.length)]}`, colocacao: col, valorArrematado: arr, valorOferta: col === 1 ? arr : Math.round(arr * (1 + 0.004 + rnd() * 0.09) * 100) / 100, situacao: des ? "desclassificado" : null, fonte: ["robo", "manual", "pncp"][col === 1 && rnd() < 0.4 ? 2 : Math.floor(rnd() * 2)] }); }
+  const n = await adicionar(L); $("#fEmp").value = cnpj; desenhar(); msg("#eMsg", n ? "Dados de exemplo carregados (empresa “demo”). Remova pelo ✕ quando quiser." : "Os dados de exemplo já estão carregados.");
+};
+function desenhar() { const L = filtradas(); desenharKpis(L); grafOrgaos(L); grafMeses(L); desenharTabela(L); }
+function tudo() { desenharEmpresas(); desenhar(); }
+(async () => {
+  try {
+    const r = await fetch("/api/empresas", { credentials: "same-origin" });
+    if (r.ok) { SERV = true; await recarregarServidor(); }
+    else if (r.status === 402) { const j = await r.json().catch(() => ({})); msg("#pMsg", j.erro || "Conta sem acesso.", true); }
+  } catch (e) { /* sem servidor (prévia): usa o navegador */ }
+  if (!SERV) carregar();
+  $("#ondeSalva").innerHTML = SERV ? "✓ Salvo na sua conta: aparece em qualquer computador e para toda a equipe." : "Salvo só neste navegador. <a href='/'>Entre na sua conta</a> para guardar no servidor.";
+  await absorverRobo(); tudo();
+})();
+let rz; addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(desenhar, 150); });
+</script>
+</body>
+</html>

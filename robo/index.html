@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LicitaHelp · Robô de Lances (simulador)</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0c1422;--pn:#121d30;--pn2:#17243b;--ln:#25344f;--tx:#e7edf6;--mu:#8fa0b8;--ac:#ffb020;--ok:#2ecc8f;--hot:#ff5468;--br:#4f8dff;--mono:"JetBrains Mono",ui-monospace,monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.45 Inter,system-ui,sans-serif}
+a{color:#8cc0ff}
+.top{display:flex;align-items:center;gap:14px;padding:12px 20px;border-bottom:1px solid var(--ln);background:#0a111d;position:sticky;top:0;z-index:5}
+.logo{font:700 18px "Space Grotesk",Inter;display:flex;align-items:center;gap:8px}.logo b{color:var(--ac)}
+.sim{background:#3a2a05;color:var(--ac);border:1px solid #6b4f10;border-radius:99px;padding:3px 10px;font-size:12px;font-weight:600}
+.top .r{margin-left:auto;font-size:13px;color:var(--mu)}
+.wrap{display:grid;grid-template-columns:360px 1fr;gap:16px;padding:16px 20px;max-width:1500px;margin:0 auto}
+@media(max-width:1000px){.wrap{grid-template-columns:1fr}}
+.card{background:var(--pn);border:1px solid var(--ln);border-radius:12px}
+.cfg{padding:14px 16px;position:sticky;top:64px;max-height:calc(100vh - 80px);overflow:auto}
+@media(max-width:1000px){.cfg{position:static;max-height:none}}
+h3{margin:14px 0 8px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mu)}h3:first-child{margin-top:0}
+label.f{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--mu);margin-bottom:8px}
+input,select{background:var(--pn2);border:1px solid var(--ln);color:var(--tx);border-radius:8px;padding:7px 9px;font:inherit;width:100%;min-width:0}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.g3{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:6px}
+.chk{display:flex;gap:8px;align-items:center;font-size:13px;margin:6px 0}.chk input{width:auto}
+.itens .g3 input{font-size:12.5px;padding:6px 7px}
+.hint{font-size:11.5px;color:var(--mu);margin:-2px 0 8px}
+.btns{display:flex;gap:8px;margin-top:12px;position:sticky;bottom:0;background:var(--pn);padding-top:8px}
+button{font:inherit;cursor:pointer;border-radius:9px;border:1px solid var(--ln);background:var(--pn2);color:var(--tx);padding:9px 12px;font-weight:600}
+button.pri{background:var(--ac);border-color:var(--ac);color:#1d1400;flex:1}button:disabled{opacity:.5;cursor:default}
+.seg{display:flex;border:1px solid var(--ln);border-radius:9px;overflow:hidden}.seg button{border:0;border-radius:0;flex:1;padding:7px 4px;font-weight:500;background:transparent;color:var(--mu)}.seg button.on{background:var(--br);color:#fff}
+.painel{display:grid;gap:14px;align-content:start}
+.resumo{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}@media(max-width:700px){.resumo{grid-template-columns:repeat(2,1fr)}}
+.k{padding:10px 12px}.k b{display:block;font:700 20px "Space Grotesk",Inter}.k span{font-size:12px;color:var(--mu)}
+.item{padding:14px 16px}
+.ih{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.ih h2{margin:0;font:700 16px "Space Grotesk",Inter}
+.fase{font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:99px;background:#22324d;color:#a9c3ff;text-transform:uppercase;letter-spacing:.04em}
+.fase.fechada{background:#3d2a52;color:#d5b4ff}.fase.aleatoria{background:#4a3a10;color:#ffd77a}.fase.desempate{background:#123f33;color:#8ff0c6}.fase.encerrada{background:#2b2f37;color:#aeb6c4}
+.relogio{margin-left:auto;font:500 20px var(--mono)}
+.relogio.hot{color:var(--hot)}
+.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:12px 0}@media(max-width:800px){.stats{grid-template-columns:repeat(2,1fr)}}
+.st{background:var(--pn2);border-radius:9px;padding:8px 10px}.st small{display:block;color:var(--mu);font-size:11px}.st b{font:500 15px var(--mono)}
+.pos1{color:var(--ok)}.posx{color:var(--hot)}
+.cols{display:grid;grid-template-columns:1.2fr 1fr;gap:12px}@media(max-width:900px){.cols{grid-template-columns:1fr}}
+svg{width:100%;height:150px;background:var(--pn2);border-radius:9px}
+.log{background:var(--pn2);border-radius:9px;height:150px;overflow:auto;font:12px/1.5 var(--mono);padding:6px 9px}
+.log div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.log .eu{color:var(--ac)}.log .robo{color:#9fb4d0;font-style:italic}.log .sis{color:#a9c3ff}.log .ok{color:var(--ok)}.log .bad{color:var(--hot)}
+.rank{font-size:12.5px;margin-top:8px;display:flex;gap:6px;flex-wrap:wrap}
+.rank span{background:var(--pn2);border-radius:7px;padding:3px 8px;font-family:var(--mono)}
+.rank span.eu{outline:1px solid var(--ac);color:var(--ac)}
+.vazio{padding:40px;text-align:center;color:var(--mu)}
+.res{width:100%;border-collapse:collapse;font-size:13px}.res td,.res th{padding:8px;border-bottom:1px solid var(--ln);text-align:left}.res th{color:var(--mu);font-weight:500;font-size:12px}
+.abas{display:flex;gap:6px}.abas button{padding:9px 16px;border-radius:10px}.abas button.on{background:var(--br);border-color:var(--br);color:#fff}
+.bdg{display:inline-block;min-width:20px;padding:1px 6px;margin-left:4px;border-radius:99px;background:var(--hot);color:#fff;font-size:11.5px}
+.alerta{display:none;align-items:center;gap:12px;padding:12px 16px;border-radius:12px;background:#4a1820;border:1px solid #ff5468;color:#ffd0d6;font-weight:600}
+.alerta.on{display:flex}.alerta button{margin-left:auto;background:#ff5468;border-color:#ff5468;color:#fff}
+.chatg{display:grid;grid-template-columns:1fr 340px;gap:14px}@media(max-width:1100px){.chatg{grid-template-columns:1fr}}
+.feed{padding:12px;display:flex;flex-direction:column;gap:8px;height:560px;overflow:auto}
+.filt{display:flex;gap:6px;padding:12px 12px 0}.filt button{padding:6px 10px;font-size:12.5px;font-weight:500}.filt button.on{background:#22324d;border-color:#4f8dff}
+.msg{background:var(--pn2);border:1px solid var(--ln);border-radius:10px;padding:9px 12px;font-size:13.5px}
+.msg .mh{display:flex;gap:8px;align-items:center;font-size:11.5px;color:var(--mu);margin-bottom:3px}
+.msg .mh b{color:#cfe0ff}.msg.voce{background:#2a2108;border-color:#6b4f10;margin-left:60px}.msg.voce .mh b{color:var(--ac)}
+.msg.sis{background:transparent;border-style:dashed;font-size:12.5px;color:var(--mu)}
+.msg.cita{border-color:#ff5468;box-shadow:0 0 0 1px #ff5468 inset}
+.chip{font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:99px;background:#22324d;color:#a9c3ff;text-transform:uppercase}
+.chip.cita{background:#ff5468;color:#fff}.chip.prazo{background:#4a3a10;color:#ffd77a}
+.comp{padding:14px;display:flex;flex-direction:column;gap:8px}
+.comp button.pri{flex:none}.comp textarea{background:var(--pn2);border:1px solid var(--ln);color:var(--tx);border-radius:8px;padding:9px;font:inherit;min-height:120px;resize:vertical}
+.lib{font-size:12.5px;padding:8px 10px;border-radius:8px;background:#22324d;color:#a9c3ff}.lib.on{background:#123f33;color:#8ff0c6}
+.pend{font-size:12.5px;border-top:1px solid var(--ln);padding-top:10px}.pend div{display:flex;gap:6px;padding:3px 0}.pend b{margin-left:auto;font-family:var(--mono);color:var(--ac)}
+.live{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:99px;background:#4a1820;color:#ff9aa7;font-size:10.5px;font-weight:700;letter-spacing:.04em;animation:pis 1.4s infinite}.live.ok{background:#123f33;color:#8ff0c6;animation:none}
+@keyframes pis{50%{opacity:.45}}
+.fimb{display:none;align-items:center;gap:12px;padding:12px 16px;border-radius:12px;background:#0f3a2c;border:1px solid #2ecc8f;color:#c9f7e4;font-weight:600}.fimb.on{display:flex}.fimb button{margin-left:auto;background:#2ecc8f;border-color:#2ecc8f;color:#062117}
+.relh{display:grid;grid-template-columns:repeat(4,1fr);gap:8px 16px;margin:6px 0 14px;font-size:13px}.relh small{display:block;color:var(--mu);font-size:11px}@media(max-width:800px){.relh{grid-template-columns:1fr 1fr}}
+.relk{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}@media(max-width:800px){.relk{grid-template-columns:1fr 1fr}}
+.relk div{background:var(--pn2);border-radius:10px;padding:10px 12px}.relk b{display:block;font:700 19px "Space Grotesk",Inter}.relk span{font-size:12px;color:var(--mu)}
+.res td.n,.res th.n{text-align:right;font-family:var(--mono);font-size:12.5px;white-space:nowrap}
+.clas{font-size:11.5px;color:var(--mu);line-height:1.5}.clas b{color:var(--ac);font-weight:600}
+@media print{body{background:#fff;color:#111}.top,.cfg,.abas,#abaDisputa,#abaChat,.alerta,.fimb,.noprint{display:none!important}.wrap{display:block;padding:0}#abaRel{display:block!important}.card{background:#fff;border:0}.relk div{background:#f3f4f6}.res td,.res th{border-color:#ddd;color:#111}.clas{color:#444}.clas b{color:#111}.tag.v{background:#dcfce7;color:#14532d}.tag.p{background:#fee2e2;color:#7f1d1d}.relh small,.relk span{color:#555}}
+.tag{font-size:11px;padding:2px 7px;border-radius:99px;font-weight:700}.tag.v{background:#123f33;color:#8ff0c6}.tag.p{background:#4a1820;color:#ff9aa7}
+</style>
+</head>
+<body>
+<div class="top"><div class="logo">🤖 Licita<b>Help</b> · Robô de Lances</div><span class="sim">SIMULADOR · nenhum lance real é enviado</span><div class="r"><a href="relatorios.html">📊 Relatórios por CNPJ</a> · <a href="/">← voltar ao radar</a></div></div>
+<div class="wrap">
+<aside class="card cfg">
+  <h3>Regras da disputa (do edital)</h3>
+  <label class="f">Modo de disputa<select id="modo"><option value="aberto">Aberto (prorrogação de 2 min)</option><option value="aberto-fechado">Aberto e fechado (lance final fechado)</option></select></label>
+  <div class="g2">
+    <label class="f">Intervalo mínimo<select id="ivTipo"><option value="valor">em R$</option><option value="pct">em %</option></select></label>
+    <label class="f">Valor<input id="ivValor" type="number" step="0.01" value="1"></label>
+  </div>
+  <div class="g2">
+    <label class="f">Entre seus lances (s)<input id="tProprio" type="number" value="20"></label>
+    <label class="f">Para cobrir o melhor (s)<input id="tCobrir" type="number" value="3"></label>
+  </div>
+  <div class="hint">Tempos configuráveis conforme o portal e o edital.</div>
+
+  <h3>Sua estratégia</h3>
+  <label class="f">Quando lançar<select id="estrategia">
+    <option value="imediato">Cobrir assim que possível</option>
+    <option value="final">Esperar o fim (últimos segundos)</option>
+    <option value="posicao">Aberto-fechado: ficar nos 10% e guardar para o lance fechado</option></select></label>
+  <div class="g2">
+    <label class="f">Janela final (s)<input id="janela" type="number" value="25"></label>
+    <label class="f">Cobrir por quantos intervalos<input id="passos" type="number" value="1" min="1"></label>
+  </div>
+  <div class="g2">
+    <label class="f">Lance fechado<select id="lanceFechado"><option value="abaixo">% abaixo do melhor</option><option value="minimo">no meu mínimo</option></select></label>
+    <label class="f">% abaixo<input id="abaixoPct" type="number" step="0.1" value="1.5"></label>
+  </div>
+  <div class="g2"><label class="f">Sua empresa (razão social)<input id="razao" value="Sua Empresa Comércio Ltda"></label><label class="f">CNPJ<input id="cnpj" value="12.345.678/0001-90"></label></div>
+  <label class="chk"><input type="checkbox" id="meEpp" checked> Minha empresa é ME/EPP (empate ficto de 5%)</label>
+  <label class="chk"><input type="checkbox" id="garantir" checked> Se não der para vencer, descer até o mínimo para garantir a melhor colocação</label>
+
+  <h3>Itens · proposta inicial e lance mínimo</h3>
+  <div class="itens" id="itens"></div>
+  <div class="hint">O robô nunca passa do lance mínimo do item.</div>
+
+  <h3>Simulação</h3>
+  <div class="g2">
+    <label class="f">Concorrentes por item<input id="nConc" type="number" value="4" min="1" max="8"></label>
+    <label class="f">Agressividade<select id="agress"><option value="0.5">Baixa</option><option value="1" selected>Média</option><option value="1.6">Alta</option></select></label>
+  </div>
+  <label class="f">Velocidade</label>
+  <div class="seg" id="vel"><button data-v="1">1×</button><button data-v="10">10×</button><button data-v="30" class="on">30×</button><button data-v="60">60×</button></div>
+  <div class="btns"><button class="pri" id="iniciar">▶ Iniciar disputa</button><button id="pausar" disabled>⏸</button></div>
+</aside>
+
+<section class="painel" id="painel">
+  <div class="alerta" id="alerta"><span id="alertaTxt"></span><button id="alertaVer">Ver no chat</button></div>
+  <div class="abas"><button data-aba="disputa" class="on">⚡ Disputa</button><button data-aba="chat">💬 Chat da sala <span class="bdg" id="chatBdg" style="display:none">0</span></button><button data-aba="rel">📄 Relatório da sessão <span class="live" id="relLive" style="display:none">AO VIVO</span></button></div>
+  <div class="fimb" id="fimb"><span id="fimbTxt"></span><button id="fimbVer">Ver relatório</button></div>
+  <div id="abaRel" style="display:none"><div class="card" style="padding:16px 18px" id="rel"><div class="vazio">O relatório começa a ser montado assim que a disputa iniciar e fica pronto no instante em que o último item encerrar.</div></div></div>
+  <div id="abaChat" style="display:none"><div class="chatg">
+    <div class="card"><div class="filt" id="filt"><button data-f="todos" class="on">Todas</button><button data-f="cita">Citam minha empresa</button><button data-f="prazo">Com prazo</button><button data-f="voce">Minhas mensagens</button></div><div class="feed" id="feed"><div class="vazio">As mensagens do pregoeiro aparecem aqui assim que a disputa começar.</div></div></div>
+    <div class="card comp">
+      <label class="f">Responder no pregão<select id="cPregao"></select></label>
+      <div class="lib" id="cLib">🔒 O pregoeiro ainda não liberou mensagens para a sua empresa.</div>
+      <label class="f">Resposta pronta<select id="cModelo"><option value="">— escolher —</option></select></label>
+      <textarea id="cTexto" placeholder="Escreva a mensagem para o pregoeiro…"></textarea>
+      <button class="pri" id="cEnviar" disabled>Enviar ao pregoeiro</button>
+      <div class="hint">O robô nunca envia mensagem sozinho: quem envia é você.</div>
+      <div class="pend" id="pend"></div>
+    </div></div></div>
+  <div id="abaDisputa">
+  <div class="resumo" id="resumo"></div>
+  <div id="cards"><div class="card vazio">Configure ao lado e clique em <b>Iniciar disputa</b>. Os itens disputam ao mesmo tempo, como numa sessão real.</div></div>
+  <div class="card" id="final" style="display:none;padding:14px 16px"></div>
+  </div>
+</section>
+</div>
+
+<script src="motor.js"></script>
+<script>
+"use strict";
+const { RoboLances, Regras, centavos, baixo } = window.LicitaRobo;
+const $ = (s) => document.querySelector(s);
+const brl = (v) => v == null ? "–" : v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+const rnd = (a, b) => a + Math.random() * (b - a);
+const MIN = 60000;
+const NOMES = ["Alfa Distribuidora", "Beta Suprimentos", "Gama Comércio", "Delta Office", "Épsilon Ltda", "Zeta Atacado", "Ômega Tech", "Sigma Papelaria"];
+
+let ITENS = [
+  { nome: "Toner HP 85A compatível (un)", proposta: 89.9, minimo: 61.5 },
+  { nome: "Papel A4 75g (cx 10 resmas)", proposta: 289.0, minimo: 238.0 },
+  { nome: "Cartucho Epson 664 preto (un)", proposta: 42.5, minimo: 29.9 },
+];
+function desenharItens() {
+  $("#itens").innerHTML = `<div class="g3" style="font-size:11px;color:var(--mu);margin-bottom:4px"><span>Item</span><span>Proposta</span><span>Mínimo</span></div>` +
+    ITENS.map((it, i) => `<div class="g3" style="margin-bottom:6px"><input data-i="${i}" data-k="nome" value="${it.nome}"><input data-i="${i}" data-k="proposta" type="number" step="0.01" value="${it.proposta}"><input data-i="${i}" data-k="minimo" type="number" step="0.01" value="${it.minimo}"></div>`).join("");
+}
+$("#itens").addEventListener("input", (e) => { const { i, k } = e.target.dataset; if (i == null) return; ITENS[i][k] = k === "nome" ? e.target.value : +e.target.value; });
+desenharItens();
+let VEL = 30;
+$("#vel").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; VEL = +b.dataset.v; [...$("#vel").children].forEach((x) => x.classList.toggle("on", x === b)); });
+
+/* ======================= SIMULAÇÃO ======================= */
+let S = null, timer = null, pausado = false;
+
+function lerConfig() {
+  const regras = { modo: $("#modo").value, intervalo: { tipo: $("#ivTipo").value, valor: +$("#ivValor").value || 0.01 }, tempoProprioS: +$("#tProprio").value || 0, tempoCobrirS: +$("#tCobrir").value || 0 };
+  const robo = new RoboLances({ regras, estrategia: $("#estrategia").value, janelaFinalS: +$("#janela").value || 20, lanceFechado: $("#lanceFechado").value, abaixoPct: +$("#abaixoPct").value || 1, passos: +$("#passos").value || 1, garantirColocacao: $("#garantir").checked });
+  return { regras, robo, meEpp: $("#meEpp").checked, nConc: Math.min(8, Math.max(1, +$("#nConc").value || 3)), agress: +$("#agress").value };
+}
+
+function novoItem(cfg, base, idx) {
+  const it = { ...base, id: idx, t: 0, fase: "aberta", lances: [], log: [], serie: [], fim: null, fechadoAte: null, aleatorioFim: null, desempateAte: null, encerrado: false };
+  it.minimo = Math.min(it.minimo, it.proposta);
+  const parts = [{ id: "eu", nome: "Você", eu: true, meEpp: cfg.meEpp, ultimo: it.proposta, ultimoEm: null, ativo: true, fechado: null }];
+  const nomes = [...NOMES].sort(() => Math.random() - .5);
+  for (let k = 0; k < cfg.nConc; k++) {
+    const perfil = ["agressivo", "normal", "normal", "lento", "sniper"][Math.floor(Math.random() * 5)];
+    parts.push({ id: "c" + k, nome: nomes[k], meEpp: Math.random() < .35, perfil,
+      ultimo: centavos(it.proposta * rnd(0.97, 1.12)), piso: centavos(it.proposta * rnd(0.68, 0.95) / (cfg.agress > 1 ? 1.04 : 1)),
+      reacao: perfil === "agressivo" ? [3, 12] : perfil === "lento" ? [25, 70] : perfil === "sniper" ? [2, 6] : [8, 35],
+      prox: rnd(5, 40) * 1000 / cfg.agress, ultimoEm: null, ativo: true, fechado: null });
+  }
+  it.parts = parts;
+  it.fim = 10 * MIN; // modo aberto: 10 min + prorrogações
+  if (cfg.regras.modo === "aberto-fechado") { it.fim = 15 * MIN; it.aleatorioFim = 15 * MIN + rnd(0, 10) * MIN; }
+  it.ultimoGeralEm = null;
+  it.roboAgenda = null; it.roboMotivo = "";
+  registrar(it, "sis", `Sessão aberta. ${parts.length} participantes. Melhor proposta inicial: ${brl(melhor(it).valor)}`);
+  it.serie.push([0, melhor(it).valor]);
+  return it;
+}
+function melhor(it) { let b = null; for (const p of it.parts) if (b == null || p.ultimo < b.valor || (p.ultimo === b.valor && (p.ultimoEm ?? 0) < (b.p.ultimoEm ?? 0))) b = { valor: p.ultimo, p }; return b; }
+function ranking(it, campo = "ultimo") { return [...it.parts].sort((a, b) => (a[campo] ?? a.ultimo) - (b[campo] ?? b.ultimo) || (a.ultimoEm ?? 0) - (b.ultimoEm ?? 0)); }
+const mmss = (ms) => { ms = Math.max(0, ms); const s = Math.floor(ms / 1000); return `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`; };
+function registrar(it, cls, txt) { it.log.unshift([it.t, cls, txt]); if (it.log.length > 200) it.log.pop(); }
+
+function darLance(it, p, valor, cfg) {
+  const b = melhor(it);
+  const erro = Regras.validar(valor, { meuUltimo: p.ultimo, melhor: b.valor, ultimoProprioEm: p.ultimoEm, ultimoGeralEm: it.ultimoGeralEm }, cfg.regras, it.t);
+  if (erro) { if (p.eu) registrar(it, "bad", `Lance recusado (${brl(valor)}): ${erro}`); return false; }
+  p.ultimo = valor; p.ultimoEm = it.t; it.ultimoGeralEm = it.t;
+  it.lances.push({ t: it.t, quem: p.id, valor });
+  registrar(it, p.eu ? "eu" : "", `${mmss(it.t)}  ${p.eu ? "VOCÊ" : p.nome.padEnd(18)}  ${brl(valor)}${valor < b.valor ? "  ← melhor" : ""}`);
+  // prorrogação do modo aberto: lance nos últimos 2 min estende por 2 min
+  if (cfg.regras.modo === "aberto" && it.fase === "aberta" && it.fim - it.t < 2 * MIN) it.fim = it.t + 2 * MIN;
+  it.serie.push([it.t, melhor(it).valor]);
+  return true;
+}
+
+function salaPara(it, p, cfg) {
+  const b = melhor(it);
+  let restante = null;
+  if (it.fase === "aberta") restante = it.fim - it.t;
+  if (it.fase === "fechada") restante = it.fechadoAte - it.t;
+  if (it.fase === "desempate") restante = it.desempateAte - it.t;
+  return { fase: it.fase, melhor: b.valor, souMelhor: b.p === p, meuUltimo: p.ultimo, ultimoProprioEm: p.ultimoEm, ultimoGeralEm: it.ultimoGeralEm,
+    restanteMs: it.fase === "aleatoria" ? null : restante, elegivelFechado: p.elegivel, lanceFechadoEnviado: p.fechado != null, desempateMeEpp: it.desempateDe === p.id };
+}
+
+function concorrenteAge(it, p, cfg) {
+  if (!p.ativo || it.t < p.prox) return;
+  p.prox = it.t + rnd(...p.reacao) * 1000 / cfg.agress;
+  const b = melhor(it);
+  if (it.fase === "fechada") {
+    if (p.elegivel && p.fechado == null && Math.random() < .75) {
+      p.fechado = Math.max(p.piso, baixo(b.valor * (1 - rnd(0, 0.03))));
+      if (p.fechado >= p.ultimo) p.fechado = p.ultimo;
+      registrar(it, "sis", `${mmss(it.t)}  ${p.nome} enviou lance fechado (sigiloso)`);
+    }
+    return;
+  }
+  if (it.fase === "desempate") {
+    if (it.desempateDe === p.id && !p.desempatou) {
+      p.desempatou = true; const v = baixo(b.valor - Regras.intervalo(cfg.regras, b.valor));
+      if (v >= p.piso && Math.random() < .65) { darLance(it, p, v, cfg); registrar(it, "sis", `${p.nome} (ME/EPP) cobriu no desempate`); it.desempateAte = it.t; }
+      else { registrar(it, "sis", `${p.nome} (ME/EPP) não exerceu o desempate`); it.desempateAte = it.t; }
+    }
+    return;
+  }
+  if (b.p === p) return;
+  if (p.perfil === "sniper" && it.fase === "aberta" && it.fim - it.t > rnd(15, 45) * 1000) return;
+  const iv = Regras.intervalo(cfg.regras, b.valor);
+  let v = baixo(b.valor - iv * Math.ceil(rnd(1, cfg.agress > 1.2 ? 4 : 2.5)));
+  v = Math.min(v, baixo(p.ultimo - Regras.intervalo(cfg.regras, p.ultimo)));
+  if (v < p.piso) { if (b.valor - iv >= p.piso) v = baixo(b.valor - iv); else { p.ativo = false; registrar(it, "sis", `${mmss(it.t)}  ${p.nome} parou de lançar`); return; } }
+  darLance(it, p, v, cfg);
+}
+
+function roboAge(it, p, cfg) {
+  if (it.roboAgenda && it.t >= it.roboAgenda.em) {
+    const v = it.roboAgenda.valor; it.roboAgenda = null;
+    if (it.fase === "fechada") { p.fechado = v; registrar(it, "eu", `${mmss(it.t)}  VOCÊ enviou lance FECHADO: ${brl(v)}`); return; }
+    const ok = darLance(it, p, v, cfg);
+    if (ok && it.fase === "desempate") { it.desempateAte = it.t; registrar(it, "ok", "Você cobriu no empate ficto ME/EPP"); }
+    return;
+  }
+  if (it.roboAgenda) return;
+  const d = cfg.robo.decidir(it, salaPara(it, p, cfg), it.t);
+  if (d.motivo !== it.roboMotivo) { it.roboMotivo = d.motivo; if (d.acao !== "lance") registrar(it, "robo", `${mmss(it.t)}  robô: ${d.motivo}`); }
+  if (d.acao === "lance") { it.roboAgenda = { em: it.t + rnd(...cfg.robo.atrasoMs), valor: d.valor }; registrar(it, "robo", `${mmss(it.t)}  robô: ${d.motivo} → ${brl(d.valor)}`); }
+  if (d.acao === "lance" && it.fase === "desempate" && d.valor >= melhor(it).valor) it.roboAgenda = null;
+}
+
+function avancarFase(it, cfg) {
+  const modo = cfg.regras.modo;
+  if (it.fase === "aberta" && it.t >= it.fim) {
+    if (modo === "aberto") return iniciarDesempate(it, cfg);
+    it.fase = "aleatoria"; registrar(it, "sis", `${mmss(it.t)}  Iniciado o tempo aleatório (até 10 min, encerramento sem aviso)`); return;
+  }
+  if (it.fase === "aleatoria" && it.t >= it.aleatorioFim) {
+    const b = melhor(it).valor; const r = ranking(it);
+    let eleg = r.filter((p) => p.ultimo <= b * 1.10); if (eleg.length < 3) eleg = r.slice(0, 3);
+    it.parts.forEach((p) => p.elegivel = eleg.includes(p));
+    it.fase = "fechada"; it.fechadoAte = it.t + 5 * MIN;
+    registrar(it, "sis", `${mmss(it.t)}  Etapa aberta encerrada. ${eleg.length} empresas (até 10% do melhor) enviam lance final fechado em 5 min${it.parts[0].elegivel ? " · VOCÊ está classificado" : " · você ficou de fora"}`); return;
+  }
+  if (it.fase === "fechada" && it.t >= it.fechadoAte) {
+    it.parts.forEach((p) => { if (p.fechado != null && p.fechado < p.ultimo) { p.ultimo = p.fechado; p.ultimoEm = it.t; } });
+    it.serie.push([it.t, melhor(it).valor]);
+    registrar(it, "sis", `${mmss(it.t)}  Lances fechados abertos. Melhor: ${brl(melhor(it).valor)} (${melhor(it).p.nome})`);
+    return iniciarDesempate(it, cfg);
+  }
+  if (it.fase === "desempate" && it.t >= it.desempateAte) return encerrar(it);
+}
+function iniciarDesempate(it, cfg) {
+  const b = melhor(it);
+  if (!b.p.meEpp) {
+    const cand = ranking(it).find((p) => p !== b.p && p.meEpp && p.ultimo <= b.valor * 1.05);
+    if (cand) { it.fase = "desempate"; it.desempateDe = cand.id; it.desempateAte = it.t + 5 * MIN; registrar(it, "sis", `${mmss(it.t)}  Empate ficto: ${cand.eu ? "VOCÊ" : cand.nome} (ME/EPP, até 5% do melhor) pode cobrir em 5 min`); return; }
+  }
+  encerrar(it);
+}
+function encerrar(it) {
+  it.fase = "encerrada"; it.encerrado = true; const b = melhor(it); const eu = it.parts[0];
+  registrar(it, b.p.eu ? "ok" : "bad", `${mmss(it.t)}  ENCERRADO · vencedor provisório: ${b.p.eu ? "VOCÊ" : b.p.nome} com ${brl(b.valor)}`);
+}
+
+function passo(dtReal) {
+  if (!S || pausado) return;
+  const dt = dtReal * VEL, cfg = S.cfg;
+  for (const it of S.itens) {
+    if (it.encerrado) continue;
+    // sub-passos de 250 ms simulados para respeitar tempos mínimos mesmo em alta velocidade
+    let resto = dt;
+    while (resto > 0 && !it.encerrado) {
+      const d = Math.min(250, resto); resto -= d; it.t += d;
+      roboAge(it, it.parts[0], cfg);
+      for (const p of it.parts.slice(1).sort(() => Math.random() - .5)) concorrenteAge(it, p, cfg);
+      avancarFase(it, cfg);
+    }
+  }
+  chatTick(Math.max(...S.itens.map((i) => i.t)));
+  for (const it of S.itens) if (it.encerrado && !it.chatAvisado) { it.chatAvisado = true; chatItemEncerrado(it); gravarItem(it); }
+  desenhar();
+  if (S.itens.every((i) => i.encerrado)) { clearInterval(timer); timer = null; mostrarFinal(); chatFimDisputa(); fimDaSessao(); $("#iniciar").textContent = "↺ Nova disputa"; $("#iniciar").disabled = false; $("#pausar").disabled = true; }
+}
+
+/* ======================= DESENHO ======================= */
+function grafico(it) {
+  const s = it.serie.concat([[it.t, melhor(it).valor]]); const meus = it.lances.filter((l) => l.quem === "eu");
+  const xs = Math.max(it.t, 60000), vals = s.map((x) => x[1]).concat(meus.map((m) => m.valor), [it.minimo]);
+  const lo = Math.min(...vals) * 0.98, hi = Math.max(...vals) * 1.01;
+  const X = (t) => 8 + t / xs * 584, Y = (v) => 142 - (v - lo) / (hi - lo || 1) * 132;
+  const pts = s.map(([t, v], i) => (i ? `L${X(t).toFixed(1)},${Y(s[i - 1][1]).toFixed(1)} ` : `M${X(t).toFixed(1)},${Y(v).toFixed(1)} `) + `L${X(t).toFixed(1)},${Y(v).toFixed(1)}`).join(" ");
+  return `<svg viewBox="0 0 600 150" preserveAspectRatio="none">
+    <line x1="0" x2="600" y1="${Y(it.minimo)}" y2="${Y(it.minimo)}" stroke="#ff5468" stroke-dasharray="4 4" stroke-width="1"/><text x="596" y="${Y(it.minimo) - 4}" fill="#ff5468" font-size="10" text-anchor="end">seu mínimo ${brl(it.minimo)}</text>
+    <path d="${pts}" fill="none" stroke="#4f8dff" stroke-width="2"/>
+    ${meus.map((m) => `<circle cx="${X(m.t)}" cy="${Y(m.valor)}" r="3.5" fill="#ffb020"/>`).join("")}
+    <text x="10" y="14" fill="#8fa0b8" font-size="10">— melhor lance   ● seus lances</text></svg>`;
+}
+function desenhar() {
+  const cfg = S.cfg;
+  if ($("#abaRel").style.display !== "none") desenharRel();
+  $("#cards").innerHTML = S.itens.map((it) => {
+    const b = melhor(it), eu = it.parts[0], r = ranking(it), pos = r.indexOf(eu) + 1;
+    let rel = "", hot = false;
+    if (it.fase === "aberta") { rel = mmss(it.fim - it.t); hot = it.fim - it.t < 2 * MIN; }
+    else if (it.fase === "aleatoria") rel = "aleatório…";
+    else if (it.fase === "fechada") rel = mmss(it.fechadoAte - it.t);
+    else if (it.fase === "desempate") rel = mmss(it.desempateAte - it.t);
+    else rel = "fim";
+    const faseTxt = { aberta: cfg.regras.modo === "aberto" ? "etapa aberta" : "etapa aberta", aleatoria: "tempo aleatório", fechada: "lance fechado", desempate: "empate ficto ME/EPP", encerrada: "encerrado" }[it.fase];
+    return `<div class="card item"><div class="ih"><h2>${it.nome}</h2><span class="fase ${it.fase}">${faseTxt}</span><span class="relogio ${hot ? "hot" : ""}">${rel}</span></div>
+    <div class="stats">
+      <div class="st"><small>Melhor lance</small><b>${brl(b.valor)}</b></div>
+      <div class="st"><small>Quem</small><b style="font-family:Inter;font-size:13px">${b.p.eu ? "VOCÊ" : b.p.nome}</b></div>
+      <div class="st"><small>Seu lance</small><b>${brl(eu.fechado != null && it.fase === "fechada" ? eu.fechado : eu.ultimo)}${eu.fechado != null && it.fase === "fechada" ? " 🔒" : ""}</b></div>
+      <div class="st"><small>Sua posição</small><b class="${pos === 1 ? "pos1" : "posx"}">${pos}º de ${it.parts.length}</b></div>
+      <div class="st"><small>Margem até o mínimo</small><b>${brl(centavos(eu.ultimo - it.minimo))}</b></div>
+    </div>
+    <div class="cols">${grafico(it)}<div class="log">${it.log.slice(0, 60).map(([, c, t]) => `<div class="${c}">${t}</div>`).join("")}</div></div>
+    <div class="rank">${r.map((p, i) => `<span class="${p.eu ? "eu" : ""}">${i + 1}º ${p.eu ? "Você" : p.nome.split(" ")[0]}${p.meEpp ? "·ME" : ""} ${brl(p.ultimo)}</span>`).join("")}</div></div>`;
+  }).join("");
+  const venc = S.itens.filter((i) => melhor(i).p.eu).length, lances = S.itens.reduce((s, i) => s + i.lances.filter((l) => l.quem === "eu").length, 0);
+  const recusas = S.itens.reduce((s, i) => s + i.log.filter((l) => l[1] === "bad" && /recusado/.test(l[2])).length, 0);
+  const tempo = Math.max(...S.itens.map((i) => i.t));
+  $("#resumo").innerHTML = [[`${venc}/${S.itens.length}`, "itens em 1º lugar agora"], [lances, "lances do robô"], [recusas, "lances recusados pelas regras"], [mmss(tempo), "tempo de sessão simulado"]].map(([a, b]) => `<div class="card k"><b>${a}</b><span>${b}</span></div>`).join("");
+}
+function mostrarFinal() {
+  const linhas = S.itens.map((it) => { const b = melhor(it), eu = it.parts[0], ganhou = b.p.eu;
+    return `<tr><td>${it.nome}</td><td><span class="tag ${ganhou ? "v" : "p"}">${ganhou ? "VENCEU" : "PERDEU"}</span></td><td>${brl(eu.ultimo)}</td><td>${brl(b.valor)}${ganhou ? "" : " · " + b.p.nome}</td><td>${brl(it.proposta)}</td><td>${(100 * (1 - eu.ultimo / it.proposta)).toFixed(1)}%</td><td>${brl(centavos(eu.ultimo - it.minimo))}</td><td>${it.lances.filter((l) => l.quem === "eu").length}</td></tr>`; }).join("");
+  $("#final").style.display = "block";
+  $("#final").innerHTML = `<h3 style="margin-top:0">Resultado da simulação</h3><table class="res"><tr><th>Item</th><th></th><th>Seu último</th><th>Vencedor</th><th>Sua proposta</th><th>Desconto dado</th><th>Margem que sobrou</th><th>Lances</th></tr>${linhas}</table>
+  <div class="hint" style="margin-top:8px">"Margem que sobrou" é o quanto o robô deixou de descer até o seu mínimo. Ganhar com margem alta é sinal de boa estratégia.</div>
+  <div class="hint" style="margin-top:10px;color:var(--ok)">✓ Cada item foi gravado automaticamente no relatório do CNPJ no momento em que encerrou. <a href="#" onclick="abrirAba('rel');return false">Ver relatório da sessão</a> · <a href="relatorios.html">Relatórios por CNPJ →</a></div>`;
+}
+/* ======================= RELATÓRIO AUTOMÁTICO ======================= */
+const REL_KEY = "lh_relatorio_v1";
+function linhaItem(it) {
+  const b = melhor(it), eu = it.parts[0], r = ranking(it), col = r.indexOf(eu) + 1, SS = S.sessao;
+  return { chave: SS.id + ":" + it.id, id: "robo:" + SS.id + ":" + it.id, cnpj: SS.cnpj, data: SS.data, orgao: SS.org, uf: "", portal: SS.portal, pregao: SS.preg, objeto: `Item ${it.id + 1} · ${it.nome}`,
+    colocacao: col, valorOferta: centavos(eu.ultimo), valorArrematado: centavos(b.valor), vencedor: b.p.eu ? SS.razao : b.p.nome, proposta: it.proposta, lances: it.lances.filter((l) => l.quem === "eu").length,
+    classificacao: r.slice(0, 5).map((p) => [p.eu ? SS.razao : p.nome, centavos(p.ultimo), !!p.eu]), fonte: "simulacao" };
+}
+// grava direto no banco dos relatórios por CNPJ, item a item, no instante em que encerra
+function gravarItem(it) {
+  try {
+    const SS = S.sessao, db = JSON.parse(localStorage.getItem(REL_KEY) || "null") || { empresas: [], parts: [] };
+    if (!db.empresas.some((e) => e.cnpj === SS.cnpj)) db.empresas.push({ razao: SS.razao, cnpj: SS.cnpj, me: SS.me });
+    const l = linhaItem(it); db.parts = db.parts.filter((p) => p.id !== l.id); db.parts.push(l);
+    localStorage.setItem(REL_KEY, JSON.stringify(db)); it.gravado = true;
+  } catch (e) { it.gravado = false; }
+  // logado: grava também na conta (servidor)
+  fetch("/api/participacoes", { method: "POST", credentials: "same-origin", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ lista: [{ ...linhaItem(it), razao: S.sessao.razao, me: S.sessao.me }] }) }).catch(() => {});
+}
+function desenharRel() {
+  if (!S) return; const SS = S.sessao, L = S.itens.map((it) => ({ it, l: linhaItem(it) })), fim = S.itens.every((i) => i.encerrado);
+  const enc = L.filter((x) => x.it.encerrado), venc = enc.filter((x) => x.l.colocacao === 1), lider = L.filter((x) => !x.it.encerrado && x.l.colocacao === 1);
+  const ganho = venc.reduce((s, x) => s + x.l.valorArrematado, 0), prop = venc.reduce((s, x) => s + x.l.proposta, 0);
+  const t = Math.max(...S.itens.map((i) => i.t)), FASE = { aberta: "etapa aberta", aleatoria: "tempo aleatório", fechada: "lance fechado", desempate: "empate ficto", encerrada: "encerrado" };
+  const linhas = L.map(({ it, l }) => {
+    const dif = l.valorOferta / l.valorArrematado - 1;
+    const sit = it.encerrado ? (l.colocacao === 1 ? `<span class="tag v">VENCEU</span>` : `<span class="tag p">${l.colocacao}º lugar</span>`) : `<span class="fase ${it.fase}">${FASE[it.fase]}</span> <span class="hint">você em ${l.colocacao}º</span>`;
+    return `<tr><td><b>${esc(l.objeto)}</b></td><td>${sit}</td><td class="n">${l.colocacao}º</td><td class="n">${brl(l.valorOferta)}</td><td class="n">${brl(l.valorArrematado)}</td><td class="n">${dif > 0.00001 ? "+" + (100 * dif).toFixed(1) + "%" : "—"}</td><td class="n">${(100 * (1 - l.valorOferta / l.proposta)).toFixed(1)}%</td><td class="n">${l.lances}</td>
+      <td class="clas">${l.classificacao.map(([n, v, eu], i) => `${i + 1}º ${eu ? `<b>${esc(n)}</b>` : esc(n)} ${brl(v)}`).join("<br>")}</td></tr>`; }).join("");
+  $("#rel").innerHTML = `<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><h2 style="margin:0;font:700 17px 'Space Grotesk',Inter">Relatório da sessão · Pregão ${esc(SS.preg)}</h2>
+      <span class="live ${fim ? "ok" : ""}">${fim ? "FINALIZADO" : "AO VIVO"}</span>
+      <div class="noprint" style="margin-left:auto;display:flex;gap:8px"><button onclick="window.print()">🖨 Imprimir / PDF</button><button onclick="baixarCsvSessao()">⬇ CSV</button><a href="relatorios.html"><button>📊 Relatórios por CNPJ</button></a></div></div>
+    <div class="relh"><div><small>Órgão</small>${esc(SS.org)}</div><div><small>Portal</small>${esc(SS.portal)}</div><div><small>Empresa</small>${esc(SS.razao)}<br><span class="hint">${esc($("#cnpj").value)}${SS.me ? " · ME/EPP" : ""}</span></div><div><small>Data · duração</small>${SS.data.split("-").reverse().join("/")} · ${mmss(t)}${fim ? "" : " (em andamento)"}</div></div>
+    <div class="relk"><div><b>${venc.length}/${L.length}</b><span>itens vencidos${lider.length ? ` · liderando ${lider.length} em disputa` : ""}</span></div><div><b>${brl(ganho)}</b><span>valor arrematado pela empresa</span></div>
+      <div><b>${prop ? (100 * (1 - ganho / prop)).toFixed(1) + "%" : "—"}</b><span>desconto sobre a proposta (itens ganhos)</span></div><div><b>${enc.length}/${L.length}</b><span>itens encerrados${fim ? "" : " até agora"}</span></div></div>
+    <table class="res"><tr><th>Item</th><th>Situação</th><th class="n">Colocação</th><th class="n">Sua oferta</th><th class="n">${fim ? "Arrematado" : "Melhor lance"}</th><th class="n">Diferença</th><th class="n">Desconto</th><th class="n">Lances</th><th>Classificação</th></tr>${linhas}</table>
+    <div class="hint" style="margin-top:10px">${fim ? "✓ Todos os itens já estão gravados nos Relatórios por CNPJ." : "Atualiza sozinho durante a disputa. Cada item é gravado nos Relatórios por CNPJ no momento em que encerra."} Valores provisórios até a adjudicação/homologação.</div>`;
+}
+function fimDaSessao() {
+  const venc = S.itens.filter((it) => melhor(it).p.eu).length;
+  $("#relLive").className = "live ok"; $("#relLive").textContent = "PRONTO";
+  $("#fimbTxt").textContent = `✓ Disputa encerrada · você venceu ${venc} de ${S.itens.length} itens. O relatório da sessão está pronto e já foi gravado no histórico do CNPJ.`;
+  $("#fimb").classList.add("on"); abrirAba("rel");
+}
+function baixarCsvSessao() {
+  const q = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`, nb = (v) => String(v).replace(".", ","), SS = S.sessao;
+  const rows = [["pregao", "orgao", "data", "cnpj", "empresa", "item", "colocacao", "valor_oferta", "valor_arrematado", "vencedor", "lances"].join(";"),
+    ...S.itens.map((it) => { const l = linhaItem(it); return [SS.preg, SS.org, SS.data.split("-").reverse().join("/"), $("#cnpj").value, SS.razao, l.objeto, l.colocacao, nb(l.valorOferta), nb(l.valorArrematado), l.vencedor, l.lances].map(q).join(";"); })];
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(["\ufeff" + rows.join("\r\n")], { type: "text/csv;charset=utf-8" })); a.download = `sessao-${SS.preg.replace("/", "-")}.csv`; a.click();
+}
+const esc = (x) => String(x ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+$("#iniciar").onclick = () => {
+  const cfg = lerConfig();
+  if (ITENS.some((i) => !(i.proposta > 0) || !(i.minimo > 0) || i.minimo > i.proposta)) { alertar("Confira os itens: o mínimo precisa ser maior que zero e menor ou igual à proposta."); return; }
+  S = { cfg, itens: ITENS.map((b, i) => novoItem(cfg, b, i)) };
+  { const [preg, org] = PREGOES.p1.replace("Pregão ", "").split(" · "); S.sessao = { id: Date.now().toString(36), data: new Date().toISOString().slice(0, 10), inicio: new Date(), preg, org, portal: "Compras.gov.br (simulação)", razao: $("#razao").value.trim(), cnpj: $("#cnpj").value.replace(/\D/g, ""), me: cfg.meEpp }; }
+  $("#fimb").classList.remove("on"); $("#relLive").style.display = ""; $("#relLive").className = "live"; $("#relLive").textContent = "AO VIVO";
+  chatReset(cfg);
+  $("#final").style.display = "none"; pausado = false; $("#pausar").disabled = false; $("#pausar").textContent = "⏸";
+  $("#iniciar").textContent = "Disputa em andamento…"; $("#iniciar").disabled = true;
+  if (timer) clearInterval(timer);
+  let ult = performance.now();
+  timer = setInterval(() => { const ag = performance.now(); passo(ag - ult); ult = ag; }, 100);
+  desenhar();
+};
+/* ======================= CHAT DA SALA ======================= */
+const { Chat } = window.LicitaRobo;
+const PREGOES = { p1: "Pregão 90012/2026 · Prefeitura Municipal de Exemplo", p2: "Pregão 90045/2026 · Hospital Regional de Exemplo" };
+let CH = null;
+const ROT = { convocacao: "convocação", diligencia: "diligência", negociacao: "negociação", suspensao: "suspensão", recurso: "recurso", resultado: "resultado" };
+const hora = (t) => { const d = new Date(Date.UTC(2026, 0, 1, 9, 0, 0) + t); return d.toISOString().slice(11, 16); };
+function chatReset(cfg) {
+  CH = { msgs: [], lib: {}, filtro: "todos", lidas: 0, agenda: [], emp: { razao: $("#razao").value.trim(), cnpj: $("#cnpj").value.trim() } };
+  const R = CH.emp.razao.toUpperCase(), C = CH.emp.cnpj;
+  // roteiro do pregoeiro (tempo de sessão simulado)
+  CH.agenda = [
+    [2e3, "p1", "pregoeiro", "Bom dia, senhores licitantes. Daremos início à etapa de lances. Atenção ao intervalo mínimo entre lances previsto no edital."],
+    [5e3, "p2", "sistema", "Sessão pública do Pregão 90045/2026 em andamento (etapa de julgamento)."],
+    [70e3, "p2", "pregoeiro", "Senhores, a sessão do Pregão 90045 será suspensa por 30 minutos para análise das propostas e retomada às 10h00."],
+    [190e3, "p2", "pregoeiro", `Convoco a empresa ${R}, CNPJ ${C}, a apresentar a planilha de composição de custos do item 4 no prazo de 30 (trinta) minutos, sob pena de desclassificação.`],
+    [191e3, "p2", "sistema", `Envio de mensagens liberado para ${R}.`, "liberar"],
+    [300e3, "p1", "pregoeiro", "Lembramos que lances inexequíveis poderão ser desclassificados na fase de julgamento."],
+  ];
+  $("#cPregao").innerHTML = Object.entries(PREGOES).map(([k, v]) => `<option value="${k}">${v}</option>`).join("");
+  $("#cModelo").innerHTML = '<option value="">— escolher —</option>' + Chat.modelos.map(([n], i) => `<option value="${i}">${n}</option>`).join("");
+  desenharChat(); atualizarComposer();
+}
+function postar(t, pregao, autor, texto, acao) {
+  const a = autor === "voce" ? { citaEmpresa: false, tipos: [], prazoMin: null, urgente: false } : Chat.analisar(texto, CH.emp);
+  const m = { t, pregao, autor, texto, a, prazoAte: a.prazoMin ? t + a.prazoMin * 60e3 : null };
+  CH.msgs.push(m);
+  if (acao === "liberar") CH.lib[pregao] = true;
+  if (a.urgente) alertarChat(m);
+  desenharChat(); atualizarComposer();
+}
+function chatTick(tSessao) {
+  if (!CH) return;
+  while (CH.agenda.length && CH.agenda[0][0] <= tSessao) { const [t, pg, au, tx, ac] = CH.agenda.shift(); postar(t, pg, au, tx, ac); }
+}
+function chatItemEncerrado(it) {
+  const b = melhor(it); postar(it.t, "p1", "pregoeiro", `Item ${it.id + 1} (${it.nome}) encerrado. Melhor lance: ${brl(b.valor)}, ${b.p.eu ? CH.emp.razao : b.p.nome}.`);
+}
+function chatFimDisputa() {
+  const R = CH.emp.razao.toUpperCase(), C = CH.emp.cnpj, t0 = Math.max(...S.itens.map((i) => i.t));
+  const ganhos = S.itens.filter((i) => melhor(i).p.eu);
+  let dt = 4000;
+  const depois = (ms, f) => setTimeout(f, ms);
+  if (!ganhos.length) { depois(dt, () => postar(t0 + 60e3, "p1", "pregoeiro", "Encerrada a etapa de lances. Passaremos à análise das propostas das empresas mais bem classificadas.")); return; }
+  const it = ganhos[0];
+  depois(dt, () => postar(t0 + 60e3, "p1", "pregoeiro", `Sr. fornecedor ${R}, em relação ao item ${it.id + 1}, é possível reduzir o valor ofertado de ${brl(melhor(it).valor)}? O valor está acima da média pesquisada.`));
+  depois(dt + 1500, () => postar(t0 + 61e3, "p1", "sistema", `Envio de mensagens liberado para ${R}.`, "liberar"));
+  depois(dt + 7000, () => postar(t0 + 180e3, "p1", "pregoeiro", `Convoco a empresa ${R} (CNPJ ${C}) para envio da proposta ajustada ao último lance do item ${ganhos.map((g) => g.id + 1).join(" e ")} e dos documentos de habilitação, no prazo de 2 (duas) horas, via sistema.`));
+}
+let ultimoAlerta = null;
+function alertarChat(m) {
+  ultimoAlerta = m;
+  $("#alertaTxt").textContent = `⚠ ${PREGOES[m.pregao].split(" · ")[0]}: o pregoeiro citou a sua empresa${m.prazoAte ? ` — prazo até ${hora(m.prazoAte)}` : ""}`;
+  $("#alerta").classList.add("on"); bip();
+}
+function bip() { try { const ac = bip.ac || (bip.ac = new AudioContext()); const o = ac.createOscillator(), g = ac.createGain(); o.frequency.value = 880; g.gain.value = .08; o.connect(g); g.connect(ac.destination); o.start(); o.stop(ac.currentTime + .18); } catch (e) {} }
+function desenharChat() {
+  if (!CH) return;
+  const f = CH.filtro;
+  const lista = CH.msgs.filter((m) => f === "todos" || (f === "cita" && m.a.citaEmpresa) || (f === "prazo" && m.prazoAte) || (f === "voce" && m.autor === "voce"));
+  $("#feed").innerHTML = lista.length ? lista.slice().sort((x, y) => y.t - x.t).map((m) => {
+    const cls = m.autor === "voce" ? "voce" : m.autor === "sistema" ? "sis" : m.a.citaEmpresa ? "cita" : "";
+    const chips = [m.a.citaEmpresa ? '<span class="chip cita">cita sua empresa</span>' : "", m.prazoAte ? `<span class="chip prazo">prazo até ${hora(m.prazoAte)}</span>` : "", ...m.a.tipos.map((x) => `<span class="chip">${ROT[x] || x}</span>`)].join("");
+    return `<div class="msg ${cls}"><div class="mh"><b>${m.autor === "voce" ? "VOCÊ" : m.autor === "sistema" ? "Sistema" : "Pregoeiro(a)"}</b>${hora(m.t)} · ${PREGOES[m.pregao].split(" · ")[0]} ${chips}</div>${m.texto}</div>`;
+  }).join("") : '<div class="vazio">Nada neste filtro.</div>';
+  const novas = CH.msgs.filter((m) => m.autor !== "voce").length - CH.lidas;
+  const vendo = $("#abaChat").style.display !== "none";
+  if (vendo) CH.lidas = CH.msgs.filter((m) => m.autor !== "voce").length;
+  $("#chatBdg").style.display = !vendo && novas > 0 ? "inline-block" : "none"; $("#chatBdg").textContent = novas;
+  const pend = CH.msgs.filter((m) => m.prazoAte && m.a.citaEmpresa);
+  $("#pend").innerHTML = pend.length ? "<b style='margin:0;color:var(--mu);font-family:Inter'>Prazos da sua empresa</b>" + pend.map((m) => `<div>📌 ${PREGOES[m.pregao].split(" · ")[0]} — ${ROT[m.a.tipos[0]] || "prazo"}<b>até ${hora(m.prazoAte)}</b></div>`).join("") : "";
+}
+function atualizarComposer() {
+  if (!CH) return; const pg = $("#cPregao").value; const lib = !!CH.lib[pg];
+  $("#cLib").className = "lib" + (lib ? " on" : ""); $("#cLib").textContent = lib ? "🔓 Chat liberado para a sua empresa neste pregão." : "🔒 O pregoeiro ainda não liberou mensagens para a sua empresa neste pregão.";
+  $("#cEnviar").disabled = !lib || !$("#cTexto").value.trim();
+}
+$("#cPregao").addEventListener("change", atualizarComposer); $("#cTexto").addEventListener("input", atualizarComposer);
+$("#cModelo").addEventListener("change", () => { const i = $("#cModelo").value; if (i === "" || !CH) return;
+  const ganho = S && S.itens.find((x) => melhor(x).p.eu) || (S && S.itens[0]);
+  $("#cTexto").value = Chat.preencher(Chat.modelos[i][1], { empresa: CH.emp.razao, item: $("#cPregao").value === "p2" ? 4 : (ganho ? ganho.id + 1 : 1), valor: ganho ? brl(melhor(ganho).valor) : "R$ —", horas: 2 }); atualizarComposer(); });
+$("#cEnviar").onclick = () => { const pg = $("#cPregao").value, tx = $("#cTexto").value.trim(); if (!tx) return;
+  const t = Math.max(0, ...CH.msgs.map((m) => m.t)) + 30e3;
+  postar(t, pg, "voce", tx); $("#cTexto").value = ""; $("#cModelo").value = ""; atualizarComposer();
+  setTimeout(() => postar(t + 90e3, pg, "pregoeiro", "Mensagem recebida. Aguardaremos o envio dentro do prazo."), 3000); };
+$("#filt").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b || !CH) return; CH.filtro = b.dataset.f; [...$("#filt").children].forEach((x) => x.classList.toggle("on", x === b)); desenharChat(); });
+function abrirAba(a) { $("#abaChat").style.display = a === "chat" ? "block" : "none"; $("#abaRel").style.display = a === "rel" ? "block" : "none"; $("#abaDisputa").style.display = a === "disputa" ? "block" : "none"; if (a === "rel") desenharRel(); document.querySelectorAll(".abas button").forEach((b) => b.classList.toggle("on", b.dataset.aba === a)); if (a === "chat") { $("#alerta").classList.remove("on"); desenharChat(); } }
+document.querySelector(".abas").addEventListener("click", (e) => { const b = e.target.closest("button[data-aba]"); if (b) abrirAba(b.dataset.aba); });
+$("#fimbVer").onclick = () => abrirAba("rel");
+$("#alertaVer").onclick = () => { abrirAba("chat"); if (ultimoAlerta) { $("#cPregao").value = ultimoAlerta.pregao; atualizarComposer(); } };
+
+$("#pausar").onclick = () => { pausado = !pausado; $("#pausar").textContent = pausado ? "▶" : "⏸"; };
+function alertar(t) { $("#cards").innerHTML = `<div class="card vazio" style="color:var(--hot)">${t}</div>`; }
+</script>
+</body>
+</html>

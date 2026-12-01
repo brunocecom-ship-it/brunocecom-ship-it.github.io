@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LicitaHelp · Licitações abertas em todo o Brasil, direto do PNCP</title>
+<meta name="description" content="LicitaHelp: encontre licitações abertas em todos os portais publicados no PNCP (Compras.gov.br, Portal de Compras Públicas, BLL, Licitanet, BNC e outros), com busca dentro dos itens.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f6fa;--surface:#fff;--ink:#0f1b2d;--ink2:#4a5a72;--mut:#8593a8;--line:#e3e8f0;--line2:#d3dbe7;
+  --brand:#0b5fff;--brand-d:#0846c2;--brand-soft:#e8f0ff;--acc:#ffb020;
+  --cg:#1663d6;--cg-s:#e6efff;--bll:#7a3ff2;--bll-s:#f1eaff;--le:#b88600;--le-s:#fff5d6;
+  --ok:#11845b;--ok-s:#e3f6ee;--warn:#c25e00;--warn-s:#fff0e0;--hot:#d42a3c;--hot-s:#ffe8eb;
+  --r:12px;--sh:0 1px 2px rgba(15,27,45,.06),0 4px 16px rgba(15,27,45,.05);
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font:14px/1.5 Inter,system-ui,"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--ink)}
+a{color:var(--brand);text-decoration:none}a:hover{text-decoration:underline}
+button{font:inherit;cursor:pointer}
+input,select{font:inherit;color:inherit}
+
+/* topo */
+.top{background:var(--ink);color:#fff;position:sticky;top:0;z-index:20}
+.top .in{max-width:1400px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;font:700 19px "Space Grotesk",Inter,sans-serif;letter-spacing:-.2px}
+.logo .dot{width:30px;height:30px;border-radius:9px;background:conic-gradient(from 200deg,var(--acc),#ff6a3d,var(--brand),var(--acc));display:grid;place-items:center}
+.logo .dot i{width:12px;height:12px;border-radius:50%;background:var(--ink);box-shadow:0 0 0 3px rgba(255,255,255,.85)}
+.logo b{color:var(--acc)}
+.top .fonte{margin-left:auto;font-size:12px;color:#a9b6c9}
+.top .fonte b{color:#fff;font-weight:600}
+
+.wrap{max-width:1400px;margin:0 auto;padding:20px;display:grid;grid-template-columns:340px 1fr;gap:20px;align-items:start}
+@media(max-width:980px){.wrap{grid-template-columns:1fr}}
+
+/* painel de filtros */
+.side{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);position:sticky;top:76px;max-height:calc(100vh - 92px);overflow:auto}
+@media(max-width:980px){.side{position:static;max-height:none}}
+.side h3{margin:0;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);font-weight:600}
+.blk{padding:16px 18px;border-bottom:1px solid var(--line)}
+.blk:last-child{border-bottom:0}
+.blk .hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.blk .hd a{font-size:12px}
+.chips-in{display:flex;flex-wrap:wrap;gap:6px;padding:8px;border:1px solid var(--line2);border-radius:10px;background:#fbfcfe;min-height:44px;cursor:text}
+.chips-in:focus-within{border-color:var(--brand);box-shadow:0 0 0 3px var(--brand-soft)}
+.chips-in input{border:0;outline:0;background:none;flex:1;min-width:120px;padding:4px}
+.chip{display:inline-flex;align-items:center;gap:6px;background:var(--brand-soft);color:var(--brand-d);border-radius:99px;padding:3px 6px 3px 10px;font-size:13px;font-weight:500}
+.chip.ex{background:var(--hot-s);color:var(--hot)}
+.chip button{border:0;background:rgba(0,0,0,.08);color:inherit;width:18px;height:18px;border-radius:50%;line-height:18px;padding:0;font-size:12px}
+.hint{font-size:12px;color:var(--mut);margin-top:6px}
+.portais{display:grid;gap:8px}
+.pt{display:flex;align-items:center;gap:10px;padding:9px 11px;border:1px solid var(--line2);border-radius:10px;cursor:pointer;user-select:none}
+.pt input{accent-color:var(--brand);width:16px;height:16px}
+.pt .sw{width:10px;height:10px;border-radius:3px}
+.pt small{margin-left:auto;color:var(--mut)}
+.pt.on{border-color:var(--brand);background:var(--brand-soft)}
+.ptd summary{cursor:pointer;font-size:12.5px;color:var(--brand);font-weight:600;padding:4px 2px}.ptd .ptg{margin-top:6px}
+.ptg{display:grid;grid-template-columns:1fr 1fr;gap:6px}.pt.mini{padding:6px 8px;font-size:12.5px;gap:7px;line-height:1.2}.pt.mini input{width:14px;height:14px}
+.ufs{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.ufs button{border:1px solid var(--line2);background:#fff;border-radius:7px;padding:5px 0;font-size:12px;font-weight:600;color:var(--ink2)}
+.ufs button.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.mods{display:grid;gap:6px}
+.mods label{display:flex;gap:8px;align-items:center;font-size:13px;cursor:pointer}
+.mods input{accent-color:var(--brand)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.fld{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--ink2)}
+.fld input,.fld select{border:1px solid var(--line2);border-radius:8px;padding:8px 10px;background:#fff;min-width:0;width:100%}
+.fld{min-width:0}.side{overflow-x:hidden}
+.tog{display:flex;align-items:center;gap:10px;font-size:13px;cursor:pointer;margin-top:4px}
+.tog input{accent-color:var(--brand);width:16px;height:16px}
+.go{position:sticky;bottom:0;background:var(--surface);padding:14px 18px;border-top:1px solid var(--line);display:grid;gap:8px}
+.btn{border:0;border-radius:10px;padding:11px 14px;font-weight:600}
+.btn.pri{background:var(--brand);color:#fff}.btn.pri:hover{background:var(--brand-d)}
+.btn.pri:disabled{opacity:.6;cursor:wait}
+.btn.sec{background:#fff;border:1px solid var(--line2);color:var(--ink)}
+.btn.sec:hover{border-color:var(--brand)}
+.btn.sm{padding:6px 10px;font-size:12.5px;border-radius:8px}
+.salvas{display:grid;gap:6px}
+.salva{display:flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid var(--line);border-radius:9px;font-size:13px}
+.salva b{flex:1;font-weight:600;cursor:pointer;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.salva b:hover{color:var(--brand)}
+.salva button{border:0;background:none;color:var(--mut);padding:2px 4px}
+.salva button:hover{color:var(--hot)}
+
+/* resultados */
+.main{min-width:0}
+.hero{background:linear-gradient(120deg,#0f1b2d 0%,#16305a 60%,#1b4fa8 100%);color:#fff;border-radius:var(--r);padding:22px 24px;margin-bottom:16px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-60px;top:-60px;width:240px;height:240px;border-radius:50%;border:2px solid rgba(255,255,255,.08);box-shadow:0 0 0 30px rgba(255,255,255,.03),0 0 0 60px rgba(255,255,255,.02)}
+.hero h1{margin:0 0 4px;font:700 22px "Space Grotesk",Inter,sans-serif}
+.hero p{margin:0;color:#c3cfe2;max-width:720px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:14px}
+@media(max-width:700px){.kpis{grid-template-columns:repeat(2,1fr)}}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;box-shadow:var(--sh)}
+.kpi b{display:block;font:700 22px "Space Grotesk",Inter,sans-serif}
+.kpi span{font-size:12px;color:var(--mut)}
+.kpi .bar{display:flex;height:6px;border-radius:9px;overflow:hidden;margin-top:6px;background:var(--line)}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.tools .q{flex:1;min-width:200px;border:1px solid var(--line2);border-radius:10px;padding:9px 12px;background:#fff}
+.tools select{border:1px solid var(--line2);border-radius:10px;padding:9px 10px;background:#fff}
+.seg{display:inline-flex;background:#fff;border:1px solid var(--line2);border-radius:10px;overflow:hidden}
+.seg button{border:0;background:none;padding:8px 11px;font-size:13px;color:var(--ink2)}
+.seg button.on{background:var(--ink);color:#fff}
+.prog{height:3px;background:var(--line);border-radius:9px;overflow:hidden;margin-bottom:12px;display:none}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--brand),var(--acc));transition:width .3s}
+.status{font-size:13px;color:var(--ink2);margin-bottom:10px;min-height:20px}
+.status.err{color:var(--hot)}
+
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);margin-bottom:12px;overflow:hidden;position:relative}
+.card:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--pc,var(--line2))}
+.card.comprasgov:before{background:var(--cg)}.card.bll:before{background:var(--bll)}.card.licitacoes-e:before{background:var(--le)}
+.card.desc{opacity:.5}
+.cb{padding:14px 18px 14px 20px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.tag{font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:99px;background:#eef1f6;color:var(--ink2);white-space:nowrap}
+.tag.p-comprasgov{background:var(--cg-s);color:var(--cg)}.tag.p-bll{background:var(--bll-s);color:var(--bll)}.tag.p-licitacoes-e{background:var(--le-s);color:var(--le)}
+.tag.prov{background:none;border:1px dashed var(--mut);color:var(--mut)}
+.tag.novo{background:var(--ok-s);color:var(--ok)}
+.tag.kw{background:#fff6dd;color:#8a5a00}
+.tag.kw.it{background:#fff;border:1px dashed #e0b44a}
+.acts{margin-left:auto;display:flex;gap:4px}
+.acts button{border:1px solid var(--line);background:#fff;border-radius:8px;width:32px;height:30px;font-size:14px;filter:grayscale(1);opacity:.7}
+.acts button:hover{opacity:1;filter:none}
+.acts button.on{filter:none;opacity:1;border-color:var(--acc);background:#fff8e6}
+.org{margin:8px 0 2px;font-weight:700;font-size:15px}
+.org small{font-weight:500;color:var(--mut);font-size:13px}
+.obj{color:var(--ink2)}
+mark{background:#ffe9a8;color:inherit;border-radius:3px;padding:0 1px}
+.meta{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:10px;font-size:13px;color:var(--ink2);align-items:center}
+.meta b{color:var(--ink)}
+.cd{font-weight:700;padding:2px 8px;border-radius:7px;background:#eef1f6}
+.cd.hot{background:var(--hot-s);color:var(--hot)}.cd.warn{background:var(--warn-s);color:var(--warn)}
+.links{margin-left:auto;display:flex;gap:8px}
+.links a{font-weight:600;font-size:12.5px;border:1px solid var(--line2);border-radius:8px;padding:5px 10px;color:var(--ink)}
+.links a:hover{border-color:var(--brand);color:var(--brand);text-decoration:none}
+.links a.pri{background:var(--ink);color:#fff;border-color:var(--ink)}
+.det{border-top:1px solid var(--line);background:#fafbfd}
+.det summary{list-style:none;cursor:pointer;padding:9px 20px;font-size:13px;font-weight:600;color:var(--ink2)}
+.det summary::-webkit-details-marker{display:none}
+.det summary:before{content:"▸ ";color:var(--mut)}
+.det[open] summary:before{content:"▾ "}
+.det .body{padding:0 20px 14px;overflow:auto}
+table{width:100%;border-collapse:collapse;font-size:12.5px;background:#fff;border:1px solid var(--line);border-radius:8px}
+th,td{text-align:left;padding:7px 9px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut);font-weight:600;background:#f7f9fc}
+td.n{text-align:right;white-space:nowrap}
+tr.hit td{background:#fffbea}
+.arqs{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 2px}
+.arqs a{font-size:12.5px;border:1px solid var(--line2);background:#fff;border-radius:8px;padding:5px 10px}
+.vazio{text-align:center;padding:60px 20px;color:var(--mut);background:var(--surface);border:1px dashed var(--line2);border-radius:var(--r)}
+.vazio b{display:block;color:var(--ink);font-size:16px;margin-bottom:6px}
+.mais{display:flex;justify-content:center;margin:16px 0}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(80px);opacity:0;pointer-events:none;background:var(--ink);color:#fff;padding:10px 16px;border-radius:10px;font-size:13px;transition:transform .25s;z-index:50}
+.toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+.modal{position:fixed;inset:0;background:rgba(15,27,45,.45);display:none;align-items:center;justify-content:center;z-index:40;padding:20px}
+.modal.show{display:flex}
+.modal .box{background:#fff;border-radius:14px;padding:20px;width:100%;max-width:380px;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+.modal h4{margin:0 0 10px}
+.modal input{width:100%;border:1px solid var(--line2);border-radius:8px;padding:9px 11px;margin-bottom:12px}
+.modal .r{display:flex;gap:8px;justify-content:flex-end}
+.conta{display:flex;align-items:center;gap:8px;margin-left:14px}
+.conta .btn{padding:7px 12px;font-size:13px}
+.conta .eu{font-size:12.5px;color:#cfd8e6;max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.btn.ghost{background:transparent;border:1px solid rgba(255,255,255,.25);color:#fff}.btn.ghost:hover{border-color:var(--acc)}
+.btn.acc{background:var(--acc);color:#1b1300}
+.alerta{display:flex;align-items:center;gap:8px;padding:9px 10px;border:1px solid var(--line);border-radius:9px;font-size:13px;margin-bottom:6px}
+.alerta.off{opacity:.55}
+.alerta .info{flex:1;min-width:0}
+.alerta .info b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;cursor:pointer}
+.alerta .info b:hover{color:var(--brand)}
+.alerta .info small{color:var(--mut);font-size:11.5px}
+.alerta button{border:0;background:none;color:var(--mut);padding:3px 4px;font-size:13px}
+.alerta button:hover{color:var(--ink)}
+.sw2{position:relative;width:34px;height:20px;flex:none}.sw2 input{opacity:0;width:0;height:0}
+.sw2 span{position:absolute;inset:0;background:#cdd5e1;border-radius:20px;transition:.2s;cursor:pointer}
+.sw2 span:before{content:"";position:absolute;width:14px;height:14px;left:3px;top:3px;background:#fff;border-radius:50%;transition:.2s}
+.sw2 input:checked+span{background:var(--ok)}.sw2 input:checked+span:before{transform:translateX(14px)}
+.auth .tabs{display:flex;gap:4px;margin-bottom:14px;background:#eef1f6;padding:4px;border-radius:10px}
+.auth .tabs button{flex:1;border:0;background:none;padding:8px;border-radius:8px;font-weight:600;color:var(--ink2)}
+.auth .tabs button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.auth label{display:block;font-size:12.5px;color:var(--ink2);margin-bottom:4px}
+.auth .msg{font-size:13px;margin:-4px 0 12px;min-height:18px}.auth .msg.err{color:var(--hot)}.auth .msg.ok{color:var(--ok)}
+.auth .link{font-size:12.5px;display:inline-block;margin-top:10px}
+.pro{font-size:12.5px;color:var(--ink2);background:var(--brand-soft);border-radius:10px;padding:10px 12px;margin-top:4px}
+.pro b{color:var(--brand-d)}
+.modo{display:flex;gap:6px;margin-bottom:14px}
+.modo button{border:1px solid var(--line2);background:#fff;border-radius:10px;padding:9px 14px;font-weight:600;color:var(--ink2)}
+.modo button.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.modo button small{font-weight:500;opacity:.75}
+.sec-h{display:flex;align-items:baseline;gap:10px;margin:18px 0 8px}
+.sec-h h2{margin:0;font:700 17px "Space Grotesk",Inter,sans-serif}
+.sec-h span{color:var(--mut);font-size:13px}
+.sec-d{color:var(--ink2);font-size:13px;margin:-2px 0 10px;max-width:900px}
+.tag.chance{background:#ffe8eb;color:#b4232f}
+.tag.disp{background:#e3f6ee;color:#11845b}
+.itens-d{margin-top:8px;font-size:12.5px}
+.itens-d div{padding:3px 0;border-top:1px dashed var(--line)}
+.itens-d b{color:var(--hot)}
+table.precos td,table.precos th{font-size:12px}
+footer{max-width:1400px;margin:0 auto;padding:0 20px 30px;color:var(--mut);font-size:12px}
+</style>
+</head>
+<body>
+<div class="top"><div class="in">
+  <div class="logo"><span class="dot"><i></i></span>Licita<b>Help</b></div>
+  <div class="fonte">Dados ao vivo do <b>PNCP</b> · todos os portais</div>
+  <a href="/vendas/" style="color:#c9d4e4;font-size:13px;font-weight:600;margin-left:14px;white-space:nowrap">Planos</a><a href="/robo/" style="color:#ffd27a;font-size:13px;font-weight:600;margin-left:14px;white-space:nowrap">🤖 Robô de lances</a>
+  <div class="conta" id="conta"><button class="btn acc" id="btnEntrar">Entrar</button></div>
+</div></div>
+
+<div class="wrap">
+<!-- ============ FILTROS ============ -->
+<aside class="side" id="side">
+  <div class="blk" id="blkAlertas" style="display:none">
+    <div class="hd"><h3>🔔 Meus alertas por e-mail</h3><a href="#" id="recarregarAlertas">atualizar</a></div>
+    <div id="alertas"></div>
+    <button class="btn sec sm" id="btnTeste" style="width:100%;margin-top:6px">✉️ Enviar boletim de teste agora</button>
+    <div class="hint" id="alertasHint">Boletins às 7h, 12h e 17h (seg a sáb), só com o que for novo.</div>
+  </div>
+  <div class="blk" id="blkPromo">
+    <div class="pro">🔔 <b>Receba as novidades por e-mail.</b> <a href="#" id="promoEntrar">Crie sua conta grátis</a>, salve suas buscas e o LicitaHelp avisa às 7h, 12h e 17h.</div>
+  </div>
+  <div class="blk">
+    <div class="hd"><h3>Palavras-chave</h3><a href="#" id="limparKw">limpar</a></div>
+    <div class="chips-in" id="kwBox"><input id="kwIn" placeholder="ex.: toner, papel a4…"></div>
+    <div class="hint">Enter ou vírgula para adicionar. Busca no objeto <b>e nos itens</b>. Use * para prefixo (impressora*).</div>
+  </div>
+  <div class="blk">
+    <div class="hd"><h3>Excluir se contiver</h3></div>
+    <div class="chips-in" id="exBox"><input id="exIn" placeholder="ex.: locação, outsourcing"></div>
+  </div>
+  <div class="blk">
+    <div class="hd"><h3>Portais</h3></div>
+    <div class="portais" id="portais"></div>
+    <label class="tog" style="margin-top:10px"><input type="checkbox" id="provavel" checked> Incluir "provável" (ERP publicou, disputa no portal)</label>
+  </div>
+  <div class="blk">
+    <div class="hd"><h3>Estados</h3><a href="#" id="ufTodas">todos</a></div>
+    <div class="ufs" id="ufs"></div>
+    <div class="hint" id="ufHint">Nenhum marcado = Brasil inteiro</div>
+  </div>
+  <div class="blk">
+    <div class="hd"><h3>Modalidades</h3></div>
+    <div class="mods" id="mods"></div>
+  </div>
+  <div class="blk">
+    <div class="hd"><h3>Valor e prazo</h3></div>
+    <div class="row2">
+      <label class="fld">Valor mín. (R$)<input id="vmin" inputmode="numeric" placeholder="0"></label>
+      <label class="fld">Valor máx. (R$)<input id="vmax" inputmode="numeric" placeholder="sem limite"></label>
+    </div>
+    <label class="tog"><input type="checkbox" id="sigiloso" checked> Manter valor sigiloso / não informado</label>
+    <div class="row2" style="margin-top:10px">
+      <label class="fld">Encerra em pelo menos<select id="dmin"><option value="0">qualquer</option><option value="1" selected>1 dia</option><option value="3">3 dias</option><option value="5">5 dias</option></select></label>
+      <label class="fld">Encerra em no máximo<select id="dmax"><option value="0">qualquer</option><option value="7">7 dias</option><option value="15">15 dias</option><option value="30">30 dias</option></select></label>
+    </div>
+  </div>
+  <div class="blk">
+    <div class="hd"><h3>Buscas salvas neste navegador</h3></div>
+    <div class="salvas" id="salvas"><div class="hint">Salve uma busca para repetir com 1 clique e ver só o que é novo.</div></div>
+  </div>
+  <div class="go">
+    <button class="btn pri" id="buscar">🔎 Buscar licitações</button>
+    <div class="row2"><button class="btn sec sm" id="salvar">💾 Salvar busca</button><button class="btn sec sm" id="link">🔗 Copiar link</button></div>
+  </div>
+</aside>
+
+<!-- ============ RESULTADOS ============ -->
+<section class="main">
+  <div class="hero">
+    <h1>Encontre a licitação certa antes da concorrência.</h1>
+    <p>Pesquise editais com propostas abertas em todos os portais publicados no PNCP (Compras.gov.br, Portal de Compras Públicas, BLL, Licitanet, BNC, Licitações-e e outros), inclusive dentro da lista de itens, onde a oportunidade costuma se esconder.</p>
+  </div>
+  <div class="modo" id="modo"><button data-m="abertas" class="on">📋 Abertas</button><button data-m="estrategicas">🎯 Estratégicas <small>segunda chance · desertas · preços</small></button></div>
+  <div id="vEstr" style="display:none"></div>
+  <div id="vAbertas">
+  <div class="kpis" id="kpis"></div>
+  <div class="prog" id="prog"><i></i></div>
+  <div class="status" id="status"></div>
+  <div class="tools" id="tools" style="display:none">
+    <input class="q" id="refinar" placeholder="Refinar nos resultados: órgão, cidade, item…">
+    <div class="seg" id="seg">
+      <button data-v="todos" class="on">Todos</button><button data-v="novos">Novos</button><button data-v="fav">⭐</button><button data-v="part">✅</button><button data-v="desc">🗑</button>
+    </div>
+    <select id="ord"><option value="enc">Encerra primeiro</option><option value="pub">Publicados recentemente</option><option value="val">Maior valor</option></select>
+    <button class="btn sec sm" id="csv">⬇ CSV</button>
+  </div>
+  <div id="lista"><div class="vazio"><b>Comece pelos filtros ao lado</b>Digite as palavras do seu ramo (ex.: <i>toner</i>, <i>material de limpeza</i>, <i>pneu*</i>) e clique em Buscar.</div></div>
+  <div class="mais" id="mais"></div>
+  </div>
+</section>
+</div>
+<footer>Fonte: Portal Nacional de Contratações Públicas (pncp.gov.br), consulta pública em tempo real. Confira sempre o edital oficial antes de participar. Marcações e buscas salvas ficam guardadas neste navegador.</footer>
+
+<div class="modal" id="modal"><div class="box"><h4>Nome da busca</h4><input id="mNome" placeholder="ex.: Toner – Sul">
+<label class="tog" id="mAlertaBox" style="display:none;margin:-4px 0 14px"><input type="checkbox" id="mAlerta" checked> 🔔 Receber novidades por e-mail (7h, 12h e 17h)</label><div class="r"><button class="btn sec sm" id="mCanc">Cancelar</button><button class="btn pri sm" id="mOk">Salvar</button></div></div></div>
+<div class="toast" id="toast"></div>
+<div class="modal" id="mAuth"><div class="box auth">
+  <div class="tabs" id="authTabs"><button data-t="entrar" class="on">Entrar</button><button data-t="criar">Criar conta</button></div>
+  <form id="fAuth">
+    <div id="campoNome" style="display:none"><label>Seu nome</label><input id="aNome" autocomplete="name"></div>
+    <div id="campoEmail"><label>E-mail</label><input id="aEmail" type="email" autocomplete="email" required></div>
+    <div id="campoSenha"><label id="lblSenha">Senha</label><input id="aSenha" type="password" autocomplete="current-password" minlength="8"></div>
+    <div class="msg" id="aMsg"></div>
+    <div class="r" style="display:flex;gap:8px;justify-content:flex-end"><button type="button" class="btn sec sm" id="aCanc">Cancelar</button><button class="btn pri sm" id="aOk">Entrar</button></div>
+    <a href="#" class="link" id="aEsqueci">Esqueci minha senha</a>
+  </form>
+</div></div>
+
+<script>
+"use strict";
+/* ===================== CONFIGURAÇÃO ===================== */
+const API = "https://pncp.gov.br/api";
+const PORTAIS = {
+  comprasgov: { nome: "Compras.gov.br", cor: "#1663d6", ids: ["3"], nomes: [/^compras\.gov\.br$/], dom: ["cnetmobile.estaleiro.serpro.gov.br", "compras.gov.br", "comprasnet.gov.br", "comprasgovernamentais.gov.br"], txt: [/compras\.gov\.br/,/comprasnet(?!\.ba)/,/cnetmobile/,/\buasg\b/] },
+  pcp: { nome: "Portal de Compras Públicas", cor: "#0e7490", ids: ["5"], nomes: [/ecustomize/,/portal de compras publicas/], dom: ["portaldecompraspublicas.com.br"], txt: [/portaldecompraspublicas/,/portal de compras publicas/] },
+  bll: { nome: "BLL Compras", cor: "#7a3ff2", ids: ["6"], nomes: [/\bbll\b/], dom: ["bllcompras.com", "bll.org.br"], txt: [/bllcompras/,/bll\.org\.br/,/\bbll\b/,/bolsa de licitacoes e leiloes/] },
+  licitanet: { nome: "Licitanet", cor: "#c2410c", ids: ["18"], nomes: [/licitanet/], dom: ["licitanet.com.br"], txt: [/licitanet/] },
+  licitardigital: { nome: "Licitar Digital", cor: "#be185d", ids: ["13"], nomes: [/licitar digital/], dom: ["licitardigital.com.br", "licitardigital2.com.br", "ammlicita.org.br"], txt: [/licitardigital/,/licitar digital/] },
+  bnc: { nome: "BNC Compras", cor: "#15803d", ids: ["12"], nomes: [/bolsa nacional de compras/,/\bbnc\b/], dom: ["bnccompras.com", "bnc.org.br"], txt: [/bnccompras/,/bolsa nacional de compras/] },
+  bbmnet: { nome: "BBMNET", cor: "#b91c1c", ids: ["90"], nomes: [/bbmnet/], dom: ["bbmnet.com.br", "novobbmnet.com.br"], txt: [/bbmnet/] },
+  comprasbr: { nome: "ComprasBR", cor: "#4d7c0f", ids: ["9"], nomes: [/az informatica/], dom: ["comprasbr.com.br"], txt: [/comprasbr/] },
+  "licitacoes-e": { nome: "Licitações-e (BB)", cor: "#b88600", ids: ["40"], nomes: [/licitacoes-e/], dom: ["licitacoes-e2.bb.com.br", "licitacoes-e.com.br"], txt: [/licitacoes-e\.com\.br/,/licitacoes-e2/,/\blicitacoes-e\b/] },
+  ba: { nome: "Compras Bahia", cor: "#a16207", ids: ["154"], nomes: [/bahia secretaria da administracao/], dom: ["comprasnet.ba.gov.br", "compras.ba.gov.br"], txt: [/comprasnet\.ba/] },
+  mg: { nome: "Compras MG", cor: "#9333ea", ids: ["10"], nomes: [/portal de compras do estado de minas/], dom: ["compras.mg.gov.br"], txt: [/compras\.mg\.gov\.br/] },
+  rs: { nome: "Compras RS / Banrisul", cor: "#1d4ed8", ids: ["131"], nomes: [/procergs/], dom: ["compras.rs.gov.br", "pregaobanrisul.com.br"], txt: [/pregaobanrisul/,/compras\.rs\.gov\.br/] },
+  pe: { nome: "PE Integrado", cor: "#0f766e", ids: ["58"], nomes: [/administracao do estado de pernambuco/], dom: ["peintegrado.pe.gov.br"], txt: [/peintegrado/] },
+  sc: { nome: "Compras SC", cor: "#475569", ids: ["141"], nomes: [/administracao de santa catarina/], dom: [], txt: [] },
+  outros: { nome: "Outros sistemas", cor: "#64748b", ids: [], nomes: [], dom: [], txt: [] },
+};
+const ANTIGOS=["comprasgov","bll","licitacoes-e"];
+const portaisDe=(L)=>{L=L||[];return !L.length||(L.length===3&&ANTIGOS.every(k=>L.includes(k)))?Object.keys(PORTAIS):L};
+const nomePortal=(e)=>e.portal==="outros"?(e.unome?"Outro · "+e.unome.replace(/\s+(ltda|s\.?a\.?|eireli|me|epp)\.?$/i,"").slice(0,34):"Outros sistemas"):(PORTAIS[e.portal]?.nome||"");
+const tagPortal=(e)=>e.portal?`<span class="tag" style="background:color-mix(in srgb,${PORTAIS[e.portal].cor} 13%,#fff);color:${PORTAIS[e.portal].cor}">${esc(nomePortal(e))}</span>`:"";
+const UFS="AC AL AM AP BA CE DF ES GO MA MG MS MT PA PB PE PI PR RJ RN RO RR RS SC SE SP TO".split(" ");
+const MODS=[[6,"Pregão eletrônico",1],[8,"Dispensa",1],[4,"Concorrência eletrônica",1],[1,"Leilão eletrônico",0],[12,"Credenciamento",0],[7,"Pregão presencial",0],[5,"Concorrência presencial",0],[9,"Inexigibilidade",0]];
+const PAUSA=700, JANELA=10000, TAM=500;
+
+/* ===================== UTILITÁRIOS ===================== */
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const norm=s=>(s||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/\s+/g," ");
+const esc=s=>(s??"").toString().replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const brl=v=>v?v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"}):"sigiloso / n.i.";
+const brlc=v=>v?v.toLocaleString("pt-BR",{style:"currency",currency:"BRL",notation:"compact",maximumFractionDigits:1}):"–";
+const dt=s=>{if(!s)return"–";const[d,h]=s.split("T");const[a,m,dd]=d.split("-");return`${dd}/${m}/${a}${h?" "+h.slice(0,5):""}`};
+const dias=s=>s?(new Date(s)-Date.now())/864e5:null;
+const faltam=d=>{if(d<=0)return"encerrado";const h=Math.floor(d*24);if(h<24)return`faltam ${h}h`;const dd=Math.floor(h/24),hh=h%24;return dd<7?`faltam ${dd}d ${hh}h`:`faltam ${dd} dias`};
+const plur=(n,s,p)=>`${n.toLocaleString("pt-BR")} ${n===1?s:p}`;
+/* prazo de impugnação/esclarecimento: até 3 dias úteis antes da abertura da sessão (art. 164, Lei 14.133) — feriados não considerados */
+function prazoImpug(iso){if(!iso)return null;const d=new Date(iso);let n=0;while(n<3){d.setDate(d.getDate()-1);const w=d.getDay();if(w!==0&&w!==6)n++}return d}
+function uasg(link){const m=(link||"").match(/compra=(\d{6})(\d{2})(\d{5})(\d{4})/);return m?{uasg:m[1],num:m[3]+"/"+m[4]}:null}
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("show");clearTimeout(toast._t);toast._t=setTimeout(()=>e.classList.remove("show"),2600)}
+function num(s){const v=parseFloat(String(s||"").replace(/\./g,"").replace(",","."));return isNaN(v)?0:v}
+
+/* singular <-> plural em português (o PNCP não junta "pneu" e "pneus") */
+const INVAR=new Set("onibus virus lapis gas pires atlas tenis bonus campus corpus status mais simples cais oasis torax xerox gratis vires".split(" "));
+function flexoes(w){
+  const out=new Set([w]); if(w.length<3||/\d/.test(w)||INVAR.has(w))return [...out];
+  const add=x=>{if(x&&x.length>=2)out.add(x)};
+  if(/oes$|aes$/.test(w))add(w.slice(0,-3)+"ao");
+  else if(/ais$/.test(w))add(w.slice(0,-3)+"al");
+  else if(/eis$/.test(w))add(w.slice(0,-3)+"el");
+  else if(/ois$/.test(w))add(w.slice(0,-3)+"ol");
+  else if(/ns$/.test(w))add(w.slice(0,-2)+"m");
+  else if(/(r|z|s)es$/.test(w))add(w.slice(0,-2));
+  else if(/s$/.test(w)&&!/ss$/.test(w)&&w.length>3&&!INVAR.has(w))add(w.slice(0,-1));
+  if(/ao$/.test(w)){add(w.slice(0,-2)+"oes");add(w+"s");add(w.slice(0,-2)+"aes")}
+  else if(/al$/.test(w))add(w.slice(0,-2)+"ais");
+  else if(/el$/.test(w))add(w.slice(0,-2)+"eis");
+  else if(/ol$/.test(w))add(w.slice(0,-2)+"ois");
+  else if(/m$/.test(w))add(w.slice(0,-1)+"ns");
+  else if(/[rz]$/.test(w)){add(w+"es");if(/r$/.test(w))add(w+"s")}
+  else if(/[aeiou]$/.test(w))add(w+"s");
+  return [...out];
+}
+const PREPS=new Set(["de","da","do","das","dos","e","para","com","em","a","o"]);
+function variantes(t){
+  const n=norm(t).replace(/\*+$/,"").trim(); if(!n)return [];
+  const ws=n.split(" "); if(ws.length===1)return flexoes(ws[0]);
+  const f=flexoes(ws[0]), l=PREPS.has(ws[ws.length-1])?[ws[ws.length-1]]:flexoes(ws[ws.length-1]);
+  const vs=new Set(); f.forEach(a=>l.forEach(b=>vs.add([a,...ws.slice(1,-1),b].join(" ")))); return [...vs].slice(0,6);
+}
+function consultaPncp(t){return variantes(t).map(v=>/\s/.test(v)?`"${v}"`:v).join(" OR ")}
+const _rxCache={};
+function termoRegex(t){
+  if(_rxCache[t])return _rxCache[t];
+  const pref=norm(t).trim().endsWith("*"); const vs=variantes(t); if(!vs.length)return null;
+  const alt=vs.map(v=>v.split(" ").map(p=>p.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")).join("\\s+")).join("|");
+  return _rxCache[t]=new RegExp("(?<![a-z0-9])(?:"+alt+")"+(pref?"[a-z0-9]*":"(?![a-z0-9])"));
+}
+function hl(txt,termos){
+  let h=esc(txt||""); if(!termos.length)return h;
+  const n=norm(txt||""); const marks=[];
+  termos.forEach(t=>{const r=termoRegex(t);if(!r)return;const g=new RegExp(r.source,"g");let m;while((m=g.exec(n))){marks.push([m.index,m.index+m[0].length]);if(!m[0].length)g.lastIndex++}});
+  if(!marks.length)return h;
+  // reconstrói sobre o texto original (mesmo comprimento após normalização simples na maioria dos casos)
+  const orig=(txt||"").normalize("NFC"); if(norm(orig).length!==orig.length)return h;
+  marks.sort((a,b)=>a[0]-b[0]); let out="",pos=0;
+  for(const[a,b]of marks){if(a<pos)continue;out+=esc(orig.slice(pos,a))+"<mark>"+esc(orig.slice(a,b))+"</mark>";pos=b}
+  return out+esc(orig.slice(pos));
+}
+
+/* ===================== ESTADO ===================== */
+const S={kw:[],ex:[],portais:new Set(Object.keys(PORTAIS)),ufs:new Set(),mods:new Set(MODS.filter(m=>m[2]).map(m=>m[0])),
+  res:[],mostrar:50,seg:"todos",buscando:false,abortar:false,buscaAtual:null,vistosAntes:null};
+let marcas=store.get("radar_marcas",{});
+
+/* ===================== PNCP ===================== */
+let ultimaChamada=0;
+async function pncp(path,params){
+  const url=API+path+(params?"?"+new URLSearchParams(params).toString().replace(/%7C/g,"|"):"");
+  let espera=6000;
+  for(let t=0;t<6;t++){
+    const falta=PAUSA-(Date.now()-ultimaChamada); if(falta>0)await sleep(falta);
+    ultimaChamada=Date.now();
+    try{
+      const r=await fetch(url,{headers:{Accept:"application/json"}});
+      if(r.status===204||r.status===404)return null;
+      if(r.ok)return await r.json();
+      if(r.status===400){const tx=await r.text();throw new Error("PNCP recusou a consulta: "+tx.slice(0,120))}
+      setStatus(`PNCP ocupado (${r.status}). Tentando de novo em ${Math.round(espera/1000)}s…`);
+    }catch(e){ if(String(e.message).startsWith("PNCP recusou"))throw e; setStatus(`Falha de conexão. Tentando de novo em ${Math.round(espera/1000)}s…`);}
+    await sleep(espera); espera=Math.min(espera*2,60000);
+  }
+  throw new Error("O PNCP não respondeu. Tente novamente em alguns minutos.");
+}
+
+function normalizar(i){
+  const cnpj=i.orgao_cnpj,ano=i.ano,seq=i.numero_sequencial;
+  return {id:i.numero_controle_pncp,cnpj,ano,seq,orgao:i.orgao_nome,unidade:i.unidade_nome,uf:i.uf,municipio:i.municipio_nome,
+    esfera:i.esfera_nome,modId:+i.modalidade_licitacao_id,modalidade:i.modalidade_licitacao_nome,disputa:i.modo_disputa_nome,
+    numero:i.title,objeto:(i.description||"").trim(),info:(i.informacao_complementar||"").trim(),srp:!!i.srp,
+    valor:+i.valor_total_estimado||0,abertura:i.data_inicio_vigencia||null,encerramento:i.data_fim_vigencia||null,
+    publicacao:(i.data_publicacao_pncp||"").slice(0,19),uid:String(i.usuario_id||""),unome:i.usuario_nome||"",
+    linkOrigem:(i.link_sistema_origem||"").trim()||null,linkPncp:cnpj?`https://pncp.gov.br/app/editais/${cnpj}/${ano}/${seq}`:null,
+    cancelado:!!i.cancelado,kwObj:new Set(),kwPncp:new Set()};
+}
+function portalDe(e){
+  let dom="";try{dom=e.linkOrigem?new URL(e.linkOrigem.includes("://")?e.linkOrigem:"https://"+e.linkOrigem).hostname.toLowerCase():""}catch(x){}
+  const nm=norm(e.unome), P=Object.entries(PORTAIS).filter(([k])=>k!=="outros");
+  for(const[k,p]of P)if(dom&&p.dom.some(d=>dom===d||dom.endsWith("."+d)))return[k,"confirmado"];
+  for(const[k,p]of P){if(p.ids.includes(e.uid))return[k,"confirmado"];if(nm&&p.nomes.some(r=>r.test(nm)))return[k,"confirmado"]}
+  const t=norm(e.objeto+" "+e.info+" "+(e.linkOrigem||""));
+  for(const[k,p]of P)if(p.txt.some(r=>r.test(t)))return[k,"provavel"];
+  return["outros","confirmado"];
+}
+
+/* Lê uma consulta inteira respeitando a janela de 10.000 do PNCP; fatia por UF quando necessário */
+async function* varrer(filtros,q,rotulo,fatiado){
+  const base={tipos_documento:"edital",ordenacao:"-data",status:"recebendo_proposta",...filtros};
+  if(q)base.q=q;
+  const first=await pncp("/search/",{...base,tam_pagina:TAM,pagina:1});
+  const total=first?.total||0;
+  if(total>JANELA&&!fatiado){
+    const lista=filtros.ufs?filtros.ufs.split("|"):UFS;
+    for(const uf of lista){ if(S.abortar)return; yield* varrer({...filtros,ufs:uf},q,(rotulo||"")+" · "+uf,true) }
+    return;
+  }
+  let itens=first?.items||[],pag=1,lidos=0;
+  while(itens.length){
+    lidos+=itens.length; yield {itens,total,lidos,rotulo};
+    if(lidos>=Math.min(total,JANELA)||itens.length<TAM||S.abortar)break;
+    pag++; const j=await pncp("/search/",{...base,tam_pagina:TAM,pagina:pag}); itens=j?.items||[];
+  }
+}
+
+/* ===================== BUSCA ===================== */
+function filtrosAtuais(){
+  return {kw:[...S.kw],ex:[...S.ex],portais:[...S.portais],provavel:$("#provavel").checked,ufs:[...S.ufs],mods:[...S.mods],
+    vmin:num($("#vmin").value),vmax:num($("#vmax").value),sig:$("#sigiloso").checked,dmin:+$("#dmin").value,dmax:+$("#dmax").value};
+}
+function chaveBusca(f){const j=JSON.stringify([[...f.kw].sort(),[...f.ex].sort(),[...f.portais].sort(),[...f.ufs].sort(),[...f.mods].sort(),f.provavel,f.vmin,f.vmax,f.sig,f.dmin,f.dmax]);let h=2166136261;for(let i=0;i<j.length;i++){h^=j.charCodeAt(i);h=Math.imul(h,16777619)}return "v2_"+(h>>>0).toString(36)+"_"+j.length}
+
+async function buscar(){
+  if(S.buscando){S.abortar=true;return}
+  const f=filtrosAtuais();
+  if(!f.portais.length){toast("Marque pelo menos um portal");return}
+  if(!f.kw.length&&!f.ufs.length&&!confirm2()){return}
+  S.buscando=true;S.abortar=false;S.res=[];S.mostrar=50;S.buscaAtual=f;
+  const chave=chaveBusca(f); S.vistosAntes=new Set(store.get(chave,null)||[]); S.primeiraVez=!store.get(chave,null);
+  $("#buscar").textContent="⏹ Parar busca"; $("#prog").style.display="block"; $("#tools").style.display="flex";
+  const exRx=f.ex.map(termoRegex).filter(Boolean), kwRx=f.kw.map(t=>[t,termoRegex(t)]).filter(x=>x[1]);
+  const mapa=new Map(); let lidosTot=0;
+  const filtrosApi={}; if(f.ufs.length)filtrosApi.ufs=f.ufs.join("|"); if(f.mods.length)filtrosApi.modalidades=f.mods.join("|");
+  const consultas=f.kw.length?f.kw.map(t=>[t,consultaPncp(t)]):[[null,null]];
+  try{
+    for(let ci=0;ci<consultas.length&&!S.abortar;ci++){
+      const[termo,q]=consultas[ci];
+      for await(const lote of varrer(filtrosApi,q,termo||"todos")){
+        lidosTot+=lote.itens.length;
+        for(const raw of lote.itens){
+          let e=mapa.get(raw.numero_controle_pncp);
+          if(!e){
+            e=normalizar(raw); if(!e.id||e.cancelado)continue;
+            const[p,c]=portalDe(e); e.portal=p;e.conf=c;
+            if(!p||!f.portais.includes(p))continue; if(c==="provavel"&&!f.provavel)continue;
+            const txt=norm(e.objeto+" "+e.info);
+            if(exRx.some(r=>r.test(txt)))continue;
+            if(e.valor>0){if(f.vmin&&e.valor<f.vmin)continue;if(f.vmax&&e.valor>f.vmax)continue}
+            else if(!f.sig&&(f.vmin||f.vmax))continue;
+            const d=dias(e.encerramento); if(d!==null&&f.dmin&&d<f.dmin)continue; if(f.dmax&&(d===null||d>f.dmax))continue;
+            e.txt=txt; mapa.set(e.id,e);
+          }
+          if(termo){ const r=termoRegex(termo); if(r&&r.test(e.txt))e.kwObj.add(termo); else e.kwPncp.add(termo); }
+        }
+        S.res=[...mapa.values()];
+        const pct=consultas.length>1?((ci+Math.min(1,lote.lidos/Math.max(1,Math.min(lote.total,JANELA))))/consultas.length):Math.min(1,lote.lidos/Math.max(1,Math.min(lote.total,JANELA)));
+        $("#prog i").style.width=(pct*100).toFixed(0)+"%";
+        setStatus(`Buscando “${esc(lote.rotulo)}”… ${lidosTot.toLocaleString("pt-BR")} editais analisados, ${S.res.length} oportunidades nos portais escolhidos.`);
+        render();
+      }
+    }
+    const novos=S.res.filter(e=>!S.vistosAntes.has(e.id)).length;
+    setStatus(S.abortar?`Busca interrompida. ${plur(S.res.length,"oportunidade","oportunidades")} até aqui.`:
+      `✔ ${plur(S.res.length,"oportunidade aberta encontrada","oportunidades abertas encontradas")}`+(S.primeiraVez?"":` · <b>${plur(novos,"nova","novas")}</b> desde a última vez que você fez esta busca`)+`.`);
+    store.set(chave,S.res.map(e=>e.id).slice(0,5000));
+  }catch(err){setStatus("⚠ "+esc(err.message),true)}
+  S.buscando=false;$("#buscar").textContent="🔎 Buscar licitações";$("#prog").style.display="none";$("#prog i").style.width="0";
+  render();
+}
+function confirm2(){toast("Sem palavras-chave e sem estado a busca traz milhares de editais. Escolha ao menos um dos dois.");return false}
+function setStatus(h,err){const s=$("#status");s.innerHTML=h;s.classList.toggle("err",!!err)}
+
+/* ===================== RENDER ===================== */
+function visiveis(){
+  const q=norm($("#refinar").value).split(" ").filter(Boolean);
+  let r=S.res.filter(e=>{const m=marcas[e.id];
+    if(S.seg==="todos"&&m==="desc")return false;
+    if(S.seg==="novos"&&(S.primeiraVez||S.vistosAntes.has(e.id)))return false;
+    if(["fav","part","desc"].includes(S.seg)&&m!==S.seg)return false;
+    if(q.length){const t=e.txt+" "+norm(e.orgao+" "+e.municipio+" "+e.uf+" "+(e.itensTxt||""));if(!q.every(w=>t.includes(w)))return false}
+    return true});
+  const o=$("#ord").value;
+  r.sort((a,b)=>o==="val"?(b.valor-a.valor):o==="pub"?b.publicacao.localeCompare(a.publicacao):(a.encerramento||"9").localeCompare(b.encerramento||"9"));
+  return r;
+}
+function kpis(){
+  const r=S.res.filter(e=>marcas[e.id]!=="desc"); const tot=r.reduce((s,e)=>s+e.valor,0);
+  const porP={}; r.forEach(e=>porP[e.portal]=(porP[e.portal]||0)+1);
+  const urg=r.filter(e=>{const d=dias(e.encerramento);return d!==null&&d<=3}).length;
+  const bar=Object.keys(PORTAIS).map(k=>`<i style="width:${r.length?(porP[k]||0)/r.length*100:0}%;background:${PORTAIS[k].cor}" title="${PORTAIS[k].nome}: ${porP[k]||0}"></i>`).join("");
+  const novos=S.primeiraVez?"–":r.filter(e=>!S.vistosAntes.has(e.id)).length;
+  $("#kpis").innerHTML=`
+   <div class="kpi"><b>${r.length.toLocaleString("pt-BR")}</b><span>oportunidades abertas</span><div class="bar">${bar}</div></div>
+   <div class="kpi"><b>${novos}</b><span>novas desde a última busca</span></div>
+   <div class="kpi"><b style="color:var(--hot)">${urg}</b><span>encerram em até 3 dias</span></div>
+   <div class="kpi"><b>${brlc(tot)}</b><span>valor estimado somado</span></div>`;
+}
+function card(e){
+  const d=dias(e.encerramento), m=marcas[e.id]||"";
+  const cd=d===null?"":`<span class="cd ${d<3?"hot":d<7?"warn":""}">${faltam(d)}</span>`;
+  const novo=!S.primeiraVez&&!S.vistosAntes.has(e.id);
+  const termos=[...e.kwObj,...e.kwPncp];
+  return `<article class="card ${e.portal} ${m==="desc"?"desc":""}" style="--pc:${PORTAIS[e.portal]?.cor||"#cbd5e1"}" data-id="${esc(e.id)}"><div class="cb">
+   <div class="tags">
+    ${tagPortal(e)}
+    ${e.conf==="provavel"?'<span class="tag prov" title="Publicado no PNCP por um sistema de gestão; o texto indica disputa neste portal">provável</span>':""}
+    ${novo?'<span class="tag novo">NOVO</span>':""}
+    <span class="tag">${esc(e.modalidade)}</span>${e.srp?'<span class="tag">SRP</span>':""}${e.disputa?`<span class="tag">${esc(e.disputa)}</span>`:""}
+    ${[...e.kwObj].map(t=>`<span class="tag kw">🔎 ${esc(t.replace(/\*+$/,""))}</span>`).join("")}
+    ${[...e.kwPncp].map(t=>`<span class="tag kw it" title="O PNCP encontrou este termo nos itens ou nos dados do edital">🔎 ${esc(t.replace(/\*+$/,""))} · nos itens</span>`).join("")}
+    <div class="acts">
+     <button data-m="fav" class="${m==="fav"?"on":""}" title="Interesse">⭐</button>
+     <button data-m="part" class="${m==="part"?"on":""}" title="Vou participar">✅</button>
+     <button data-m="desc" class="${m==="desc"?"on":""}" title="Descartar">🗑</button>
+    </div>
+   </div>
+   <div class="org">${esc(e.orgao)} <small>· ${esc(e.municipio)}/${esc(e.uf)} · ${esc(e.numero)}${(u=>u?` · <span title="Código da UASG e nº da compra no Compras.gov.br">UASG ${u.uasg} · Compra ${u.num}</span>`:"")(e.portal==="comprasgov"?uasg(e.linkOrigem):null)}</small></div>
+   <div class="obj">${hl(e.objeto,termos)}</div>
+   <div class="meta">
+    <span>💰 <b>${brl(e.valor)}</b></span>
+    <span>📬 Propostas desde <b>${dt(e.abertura)}</b></span>
+    <span title="Fim do recebimento de propostas / abertura da sessão pública">⏰ Sessão <b>${dt(e.encerramento)}</b> ${cd}</span>
+    ${(()=>{if(![6,4,7,5,1,13].includes(e.modId))return"";const p=prazoImpug(e.encerramento);if(!p)return"";const venc=p<new Date();return`<span title="Até 3 dias úteis antes da sessão (art. 164 da Lei 14.133). Feriados não considerados; confira no edital.">⚖️ Impugnação até <b style="${venc?"color:var(--mut);text-decoration:line-through":""}">${p.toLocaleDateString("pt-BR")}</b></span>`})()}
+    <span style="color:var(--mut)">Publicado ${dt(e.publicacao).slice(0,10)}</span>
+    <span class="links">${e.linkOrigem?`<a class="pri" href="${esc(e.linkOrigem)}" target="_blank" rel="noopener">Abrir no portal ↗</a>`:""}<a href="${esc(e.linkPncp)}" target="_blank" rel="noopener">PNCP ↗</a></span>
+   </div></div>
+   <details class="det"><summary>Itens, edital e anexos</summary><div class="body">Carregando…</div></details>
+  </article>`;
+}
+function render(){
+  kpis();
+  const r=visiveis();
+  if(!S.res.length){ if(!S.buscando&&S.buscaAtual)$("#lista").innerHTML='<div class="vazio"><b>Nenhuma oportunidade aberta com esses filtros</b>Tente outras palavras, inclua mais estados ou use * (ex.: <i>pneu*</i>).</div>'; $("#mais").innerHTML="";return}
+  if(!r.length){$("#lista").innerHTML='<div class="vazio"><b>Nada nesta visão</b>Ajuste o refinamento ou a aba selecionada.</div>';$("#mais").innerHTML="";return}
+  $("#lista").innerHTML=r.slice(0,S.mostrar).map(card).join("");
+  $("#mais").innerHTML=r.length>S.mostrar?`<button class="btn sec" id="verMais">Ver mais (${(r.length-S.mostrar).toLocaleString("pt-BR")} restantes)</button>`:"";
+}
+
+/* itens e anexos sob demanda */
+const cacheItens={};
+async function carregarDetalhe(el){
+  const e=S.res.find(x=>x.id===el.dataset.id); const body=el.querySelector(".det .body"); if(!e)return;
+  if(!cacheItens[e.id]){
+    try{
+      const base=`/pncp/v1/orgaos/${e.cnpj}/compras/${e.ano}/${e.seq}`;
+      const itens=(await pncp(base+"/itens",{pagina:1,tamanhoPagina:500}))||[];
+      const arqs=((await pncp(base+"/arquivos"))||[]).filter(a=>a.statusAtivo!==false);
+      cacheItens[e.id]={itens,arqs};
+    }catch(err){body.innerHTML=`<span style="color:var(--hot)">${esc(err.message)}</span>`;return}
+  }
+  const{itens,arqs}=cacheItens[e.id]; e.itensTxt=norm(itens.map(i=>i.descricao).join(" "));
+  const termos=[...e.kwObj,...e.kwPncp]; const rx=termos.map(termoRegex).filter(Boolean);
+  const linhas=itens.map(i=>{const hit=rx.some(r=>r.test(norm(i.descricao)));return{i,hit}}).sort((a,b)=>b.hit-a.hit);
+  const nh=linhas.filter(x=>x.hit).length;
+  const somaHit=linhas.filter(x=>x.hit).reduce((s,x)=>s+(+x.i.valorTotal||0),0);
+  const meepp=itens.filter(i=>/exclusiva/i.test(i.tipoBeneficioNome||"")).length, cota=itens.filter(i=>/cota/i.test(i.tipoBeneficioNome||"")).length;
+  if(meepp&&!el.querySelector(".tag.me")){el.querySelector(".tags .acts").insertAdjacentHTML("beforebegin",`<span class="tag me" style="background:#e9f7ef;color:#11845b">${meepp===itens.length?"Exclusivo ME/EPP":meepp+" itens exclusivos ME/EPP"}</span>`)}
+  body.innerHTML=`
+   ${arqs.length?`<div class="arqs">${arqs.map(a=>`<a href="${esc(a.url)}" target="_blank" rel="noopener">📄 ${esc(a.titulo||a.tipoDocumentoNome||"Arquivo")}</a>`).join("")}</div>`:""}
+   ${itens.length?`<p style="margin:8px 0;font-size:12.5px;color:var(--ink2)">${itens.length} ${itens.length===1?"item":"itens"}${termos.length?` · <b>${nh}</b> com suas palavras-chave (no topo)${somaHit?`, somando <b>${brl(somaHit)}</b> estimados`:""}`:""}${meepp?` · <b>${meepp}</b> exclusivos ME/EPP`:""}${cota?` · <b>${cota}</b> com cota reservada ME/EPP`:""}</p>
+   <table><tr><th>#</th><th>Descrição</th><th>Qtd</th><th>Un.</th><th>Unit. estimado</th><th>Total</th><th>Benefício</th></tr>
+   ${linhas.map(({i,hit})=>`<tr class="${hit?"hit":""}"><td>${i.numeroItem??""}</td><td>${hl(i.descricao,termos)}</td><td class="n">${(i.quantidade??"").toLocaleString?.("pt-BR")??""}</td><td>${esc(i.unidadeMedida)}</td><td class="n">${i.valorUnitarioEstimado?brl(i.valorUnitarioEstimado):"–"}</td><td class="n">${i.valorTotal?brl(i.valorTotal):"–"}</td><td>${esc(i.tipoBeneficioNome==="Não se aplica"?"":i.tipoBeneficioNome)}</td></tr>`).join("")}</table>`:'<p style="color:var(--mut)">O órgão não publicou itens no PNCP.</p>'}`;
+}
+
+/* ===================== FILTROS (UI) ===================== */
+function chips(boxId,inId,arr,cls){
+  const box=$(boxId),inp=$(inId);
+  const draw=()=>{box.querySelectorAll(".chip").forEach(c=>c.remove());arr.forEach((t,i)=>{const c=document.createElement("span");c.className="chip "+cls;c.innerHTML=`${esc(t)}<button title="remover">×</button>`;c.querySelector("button").onclick=()=>{arr.splice(i,1);draw()};box.insertBefore(c,inp)})};
+  const add=()=>{inp.value.split(/[,;\n]/).map(s=>s.trim()).filter(Boolean).forEach(t=>{if(!arr.some(x=>norm(x)===norm(t)))arr.push(t)});inp.value="";draw()};
+  inp.addEventListener("keydown",ev=>{if(ev.key==="Enter"||ev.key===","){ev.preventDefault();add();if(ev.key==="Enter"&&!inp.value&&boxId==="#kwBox"&&ev.ctrlKey)buscar()}else if(ev.key==="Backspace"&&!inp.value&&arr.length){arr.pop();draw()}});
+  inp.addEventListener("blur",add); box.addEventListener("click",()=>inp.focus());
+  return draw;
+}
+const drawKw=chips("#kwBox","#kwIn",S.kw,""), drawEx=chips("#exBox","#exIn",S.ex,"ex");
+$("#limparKw").onclick=ev=>{ev.preventDefault();S.kw.length=0;drawKw()};
+
+function drawPortais(){const ks=Object.keys(PORTAIS),todos=ks.every(k=>S.portais.has(k));
+  $("#portais").innerHTML=`<label class="pt ${todos?"on":""}" style="font-weight:700"><input type="checkbox" data-p="__todos" ${todos?"checked":""}>Todos os portais <small>100% do PNCP</small></label>
+  <details class="ptd" ${todos?"":"open"}><summary>${todos?"Escolher portais específicos":`${ks.filter(k=>S.portais.has(k)).length} de ${ks.length} portais marcados`}</summary><div class="ptg">${Object.entries(PORTAIS).map(([k,p])=>`<label class="pt mini ${S.portais.has(k)?"on":""}"><input type="checkbox" data-p="${k}" ${S.portais.has(k)?"checked":""}><span class="sw" style="background:${p.cor}"></span>${p.nome}</label>`).join("")}</div></details>`}
+$("#portais").addEventListener("change",ev=>{const k=ev.target.dataset.p;if(k==="__todos"){S.portais=new Set(ev.target.checked?Object.keys(PORTAIS):["comprasgov"])}else{ev.target.checked?S.portais.add(k):S.portais.delete(k)}drawPortais()});
+function drawUfs(){$("#ufs").innerHTML=UFS.map(u=>`<button data-u="${u}" class="${S.ufs.has(u)?"on":""}">${u}</button>`).join("");$("#ufHint").textContent=S.ufs.size?`${S.ufs.size} selecionado(s)`:"Nenhum marcado = Brasil inteiro"}
+$("#ufs").addEventListener("click",ev=>{const u=ev.target.dataset.u;if(!u)return;S.ufs.has(u)?S.ufs.delete(u):S.ufs.add(u);drawUfs()});
+$("#ufTodas").onclick=ev=>{ev.preventDefault();S.ufs.clear();drawUfs()};
+function drawMods(){$("#mods").innerHTML=MODS.map(([id,n])=>`<label><input type="checkbox" data-m="${id}" ${S.mods.has(id)?"checked":""}> ${n}</label>`).join("")}
+$("#mods").addEventListener("change",ev=>{const id=+ev.target.dataset.m;ev.target.checked?S.mods.add(id):S.mods.delete(id)});
+
+function aplicar(f){
+  S.kw.splice(0,S.kw.length,...(f.kw||[]));S.ex.splice(0,S.ex.length,...(f.ex||[]));
+  S.portais=new Set(portaisDe(f.portais));S.ufs=new Set(f.ufs||[]);S.mods=new Set(f.mods||[]);
+  $("#provavel").checked=f.provavel!==false;$("#vmin").value=f.vmin||"";$("#vmax").value=f.vmax||"";$("#sigiloso").checked=f.sig!==false;
+  $("#dmin").value=String(f.dmin??1);$("#dmax").value=String(f.dmax??0);
+  drawKw();drawEx();drawPortais();drawUfs();drawMods();
+}
+
+/* buscas salvas */
+let salvas=store.get("radar_buscas",[]);
+function drawSalvas(){
+  $("#salvas").innerHTML=salvas.length?salvas.map((s,i)=>`<div class="salva"><b data-i="${i}" title="Rodar esta busca">▶ ${esc(s.nome)}</b><button data-del="${i}" title="Apagar">✕</button></div>`).join(""):'<div class="hint">Salve uma busca para repetir com 1 clique e ver só o que é novo.</div>';
+}
+$("#salvas").addEventListener("click",ev=>{const i=ev.target.dataset.i,d=ev.target.dataset.del;
+  if(i!==undefined){aplicar(salvas[+i].f);buscar()} if(d!==undefined){salvas.splice(+d,1);store.set("radar_buscas",salvas);drawSalvas()}});
+$("#salvar").onclick=()=>{if(!S.kw.length&&!S.ufs.size){toast("Adicione palavras-chave ou estados antes de salvar");return}$("#mNome").value=S.kw.slice(0,3).join(", ")+(S.ufs.size?" – "+[...S.ufs].join("/"):"");$("#modal").classList.add("show");$("#mNome").focus()};
+$("#mCanc").onclick=()=>$("#modal").classList.remove("show");
+$("#mOk").onclick=()=>{const n=$("#mNome").value.trim()||"Minha busca";salvas.unshift({nome:n,f:filtrosAtuais()});store.set("radar_buscas",salvas);drawSalvas();$("#modal").classList.remove("show");toast("Busca salva")};
+$("#mNome").addEventListener("keydown",ev=>{if(ev.key==="Enter")$("#mOk").click()});
+
+/* link compartilhável: #b=<base64> */
+$("#link").onclick=async()=>{const h="b-"+btoa(unescape(encodeURIComponent(JSON.stringify(filtrosAtuais())))).replace(/=+$/,"").replace(/\+/g,"-").replace(/\//g,"_");
+  const url=location.href.split("#")[0]+"#"+h; try{await navigator.clipboard.writeText(url);toast("Link da busca copiado")}catch(e){prompt2(url)}};
+function prompt2(u){toast("Copie o endereço da barra do navegador");location.hash=u.split("#")[1]}
+function lerHash(){const h=location.hash.slice(1);if(!h.startsWith("b-"))return false;
+  try{const s=h.slice(2).replace(/-/g,"+").replace(/_/g,"/");aplicar(JSON.parse(decodeURIComponent(escape(atob(s+"===".slice((s.length+3)%4))))));return true}catch(e){return false}}
+
+/* resultados: ações */
+$("#lista").addEventListener("click",ev=>{const b=ev.target.closest(".acts button");if(!b)return;const id=b.closest(".card").dataset.id,m=b.dataset.m;
+  marcas[id]===m?delete marcas[id]:marcas[id]=m;store.set("radar_marcas",marcas);render()});
+$("#lista").addEventListener("toggle",ev=>{if(ev.target.open&&ev.target.classList.contains("det"))carregarDetalhe(ev.target.closest(".card"))},true);
+$("#mais").addEventListener("click",ev=>{if(ev.target.id==="verMais"){S.mostrar+=50;render()}});
+$("#seg").addEventListener("click",ev=>{const v=ev.target.dataset.v;if(!v)return;S.seg=v;$$("#seg button").forEach(b=>b.classList.toggle("on",b.dataset.v===v));S.mostrar=50;render()});
+$("#refinar").addEventListener("input",()=>{S.mostrar=50;render()});$("#ord").addEventListener("change",render);
+$("#buscar").onclick=buscar;
+$("#csv").onclick=()=>{const cols=[["Portal",e=>nomePortal(e)],["UF",e=>e.uf],["Município",e=>e.municipio],["Órgão",e=>e.orgao],["Modalidade",e=>e.modalidade],["Número",e=>e.numero],["Objeto",e=>e.objeto],["Valor estimado",e=>e.valor?e.valor.toFixed(2).replace(".",","):""],["Abertura",e=>dt(e.abertura)],["Encerramento",e=>dt(e.encerramento)],["Palavras",e=>[...e.kwObj,...e.kwPncp].join(", ")],["Marcação",e=>({fav:"Interesse",part:"Vou participar",desc:"Descartado"})[marcas[e.id]]||""],["Link portal",e=>e.linkOrigem||""],["Link PNCP",e=>e.linkPncp]];
+  const lin=[cols.map(c=>c[0]).join(";")].concat(visiveis().map(e=>cols.map(c=>'"'+String(c[1](e)??"").replace(/"/g,'""').replace(/\s+/g," ")+'"').join(";")));
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["﻿"+lin.join("\r\n")],{type:"text/csv;charset=utf-8"}));a.download="licitahelp.csv";document.body.appendChild(a);a.click();a.remove()};
+
+/* início */
+drawPortais();drawUfs();drawMods();drawSalvas();kpis();
+if(lerHash())buscar();
+window.addEventListener("hashchange",()=>{if(lerHash())buscar()});
+</script>
+<script>
+/* ===================== CONTA E ALERTAS (servidor) ===================== */
+const A={user:null,conta:null,modo:"entrar",token:null};
+async function api(path,opt={},tentou){
+  const r=await fetch(path,{credentials:"same-origin",...opt,headers:{"Content-Type":"application/json",...(opt.headers||{})}});
+  if(r.status===401&&!tentou&&window.LHAuth){try{if(await LHAuth.refreshSession())return api(path,opt,true)}catch(e){}}
+  const j=await r.json().catch(()=>({})); if(!r.ok){const e=new Error(j.erro||("Erro "+r.status));e.status=r.status;throw e} return j;
+}
+function desenharConta(){
+  const c=$("#conta");
+  if(A.user){c.innerHTML=`${A.user.superAdm?'<a class="btn ghost" href="/admin/">Admin</a>':""}<a class="btn ghost" href="/conta/" title="Minha conta, equipe e senha">${esc(A.user.name||A.user.email)}</a><button class="btn ghost" id="btnSair">Sair</button>`;$("#btnSair").onclick=sair}
+  else{c.innerHTML='<button class="btn acc" id="btnEntrar">Entrar</button>';$("#btnEntrar").onclick=()=>abrirAuth("entrar")}
+  $("#blkAlertas").style.display=A.user?"block":"none"; $("#blkPromo").style.display=A.user?"none":"block";
+  $("#mAlertaBox").style.display=A.user?"flex":"none";
+}
+function desenharAlertas(){
+  const bs=A.conta?.buscas||[];
+  $("#alertas").innerHTML=bs.length?bs.map(b=>`<div class="alerta ${b.ativo===false?"off":""}" data-id="${b.id}">
+    <label class="sw2" title="Ligar/desligar e-mail"><input type="checkbox" data-acao="ativo" ${b.ativo!==false?"checked":""}><span></span></label>
+    <div class="info"><b data-acao="rodar" title="Rodar esta busca agora">${esc(b.nome)}</b><small>${b.ultimoErro?"⚠ "+esc(b.ultimoErro):(b.ultimaExecucao?`${b.ultimoTotal??0} abertas · verificado ${new Date(b.ultimaExecucao).toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})}`:"aguardando 1ª verificação")}</small></div>
+    <button data-acao="apagar" title="Apagar alerta">✕</button></div>`).join(""):'<div class="hint">Faça uma busca e clique em <b>💾 Salvar busca</b> para criar seu primeiro alerta.</div>';
+  $("#btnTeste").style.display=bs.length?"block":"none";
+  const c=A.conta?.conta, avisoConta=c&&!c.liberada?`<div class="hint" style="color:#b4232f;font-weight:600">⛔ ${esc(c.motivo)}</div>`:c?.aviso?`<div class="hint" style="color:#a15c00;font-weight:600">⚠ ${esc(c.aviso)}</div>`:c?.status==="teste"&&c.testeAte?`<div class="hint">Período de teste até ${new Date(c.testeAte).toLocaleDateString("pt-BR")}.</div>`:"";
+  $("#alertasHint").innerHTML=avisoConta+(A.conta?.emailServidor===false?"⚠ O envio de e-mails ainda está sendo configurado.":`Boletins às 7h, 12h e 17h (seg a sáb) para <b>${esc(A.conta?.email||"")}</b>, só com o que for novo.`);
+}
+async function carregarConta(){
+  if(!A.user){A.conta=null;desenharConta();return}
+  try{A.conta=await api("/api/eu");desenharAlertas()}catch(e){if(e.status===401){A.user=null}else toast("Não consegui carregar seus alertas: "+e.message)}
+  desenharConta();
+}
+async function sair(){try{await LHAuth.logout()}catch(e){} A.user=null;A.conta=null;desenharConta();toast("Você saiu da conta")}
+
+/* login / cadastro / senha */
+function abrirAuth(modo){A.modo=modo;$$("#authTabs button").forEach(b=>b.classList.toggle("on",b.dataset.t===modo));
+  $("#authTabs").style.display=(modo==="entrar"||modo==="criar")?"flex":"none";
+  $("#campoNome").style.display=modo==="criar"?"block":"none"; $("#campoEmail").style.display=modo==="novaSenha"?"none":"block";$("#aEmail").required=modo!=="novaSenha";
+  $("#campoSenha").style.display=modo==="esqueci"?"none":"block"; $("#lblSenha").textContent=modo==="novaSenha"?"Nova senha":"Senha";
+  $("#aSenha").autocomplete=modo==="entrar"?"current-password":"new-password";
+  $("#aOk").textContent={entrar:"Entrar",criar:"Criar conta",esqueci:"Enviar link",novaSenha:"Salvar nova senha"}[modo];
+  $("#aEsqueci").style.display=modo==="entrar"?"inline-block":"none"; msgAuth("");$("#mAuth").classList.add("show");setTimeout(()=>(modo==="novaSenha"?$("#aSenha"):$("#aEmail")).focus(),50)}
+function msgAuth(t,tipo){const m=$("#aMsg");m.textContent=t;m.className="msg "+(tipo||"")}
+$("#authTabs").addEventListener("click",ev=>{const t=ev.target.dataset.t;if(t)abrirAuth(t)});
+$("#aCanc").onclick=()=>$("#mAuth").classList.remove("show");
+$("#aEsqueci").onclick=ev=>{ev.preventDefault();abrirAuth("esqueci")};
+$("#promoEntrar").onclick=ev=>{ev.preventDefault();abrirAuth("criar")};
+const traduz=m=>{m=String(m||"");if(/invalid|credentials|password/i.test(m))return"E-mail ou senha incorretos.";if(/confirm/i.test(m))return"Confirme seu e-mail antes de entrar (veja sua caixa de entrada).";if(/already|registered|exists/i.test(m))return"Este e-mail já tem conta. Use Entrar.";if(/signup.*disabled/i.test(m))return"Cadastros fechados no momento.";if(/identity|404|fetch/i.test(m))return"O login ainda está sendo ativado. Tente em instantes.";return m};
+$("#fAuth").addEventListener("submit",async ev=>{ev.preventDefault();if(!window.LHAuth){msgAuth("Carregando… tente de novo em 1 segundo.","err");return}
+  const email=$("#aEmail").value.trim(),senha=$("#aSenha").value; $("#aOk").disabled=true;
+  try{
+    if(A.modo==="entrar"){A.user=await LHAuth.login(email,senha);$("#mAuth").classList.remove("show");toast("Bem-vindo!");await carregarConta()}
+    else if(A.modo==="criar"){if(senha.length<8)throw new Error("Use uma senha com pelo menos 8 caracteres, com letras e números.");
+      const u=await LHAuth.signup(email,senha,{full_name:$("#aNome").value.trim()});
+      if(u&&u.confirmedAt||u?.emailVerified){A.user=await LHAuth.login(email,senha);$("#mAuth").classList.remove("show");await carregarConta();toast("Conta criada!")}
+      else msgAuth("Conta criada! Enviamos um link de confirmação para "+email+". Clique nele e depois entre aqui.","ok")}
+    else if(A.modo==="esqueci"){await LHAuth.requestPasswordRecovery(email);msgAuth("Se o e-mail tiver conta, enviamos um link para criar nova senha.","ok")}
+    else if(A.modo==="convite"){if(senha.length<8)throw new Error("Use pelo menos 8 caracteres, com letras e números.");A.user=await LHAuth.acceptInvite(A.token,senha);$("#mAuth").classList.remove("show");await carregarConta();toast("Conta criada!")}
+    else if(A.modo==="novaSenha"){if(senha.length<8)throw new Error("Use pelo menos 8 caracteres, com letras e números.");A.user=A.token?await LHAuth.recoverPassword(A.token,senha):await LHAuth.updateUser({password:senha});A.token=null;$("#mAuth").classList.remove("show");await carregarConta();toast("Senha alterada e você já está dentro.")}
+  }catch(e){msgAuth(traduz(e.message),"err")} $("#aOk").disabled=false});
+
+/* alertas: ações */
+$("#alertas").addEventListener("click",async ev=>{const el=ev.target.closest("[data-acao]");if(!el)return;const id=el.closest(".alerta").dataset.id;const b=A.conta.buscas.find(x=>x.id===id);const ac=el.dataset.acao;
+  if(ac==="rodar"){aplicar(b.f);buscar();return}
+  if(ac==="apagar"){if(!el.dataset.conf){el.dataset.conf=1;el.textContent="apagar?";el.style.color="var(--hot)";setTimeout(()=>{delete el.dataset.conf;el.textContent="✕";el.style.color=""},3000);return}
+    try{A.conta=await api("/api/buscas/"+id,{method:"DELETE"});desenharAlertas();toast("Alerta apagado")}catch(e){toast(e.message)}}});
+$("#alertas").addEventListener("change",async ev=>{if(ev.target.dataset.acao!=="ativo")return;const id=ev.target.closest(".alerta").dataset.id;
+  try{A.conta=await api("/api/buscas/"+id,{method:"PATCH",body:JSON.stringify({ativo:ev.target.checked})});desenharAlertas();toast(ev.target.checked?"Alerta ligado":"Alerta desligado")}catch(e){toast(e.message)}});
+$("#recarregarAlertas").onclick=ev=>{ev.preventDefault();carregarConta()};
+$("#btnTeste").onclick=async()=>{const b=$("#btnTeste");b.disabled=true;b.textContent="⏳ Pedindo o boletim…";
+  try{const r=await api("/api/boletim/teste",{method:"POST"});toast(`Pronto! O boletim de teste chega em ${r.para} em alguns minutos.`)}
+  catch(e){toast(e.message)} b.disabled=false;b.textContent="✉️ Enviar boletim de teste agora"};
+
+/* salvar busca: no servidor (com alerta) quando logado */
+$("#salvar").onclick=()=>{if(!S.kw.length&&!S.ufs.size){toast("Adicione palavras-chave ou estados antes de salvar");return}
+  $("#mNome").value=S.kw.slice(0,3).join(", ")+(S.ufs.size?" – "+[...S.ufs].join("/"):"");$("#mAlerta").checked=true;desenharConta();$("#modal").classList.add("show");$("#mNome").focus()};
+$("#mOk").onclick=async()=>{const n=$("#mNome").value.trim()||"Minha busca";const f=filtrosAtuais();
+  if(A.user&&$("#mAlerta").checked){const b=$("#mOk");b.disabled=true;b.textContent="Buscando o que já está aberto…";
+    try{ if(!S.buscaAtual||JSON.stringify(S.buscaAtual)!==JSON.stringify(f)||S.buscando){ if(S.buscando){S.abortar=true;await new Promise(r=>setTimeout(r,800))} await _buscarOrig(); }
+      b.textContent="Salvando…";
+      const r=await api("/api/buscas",{method:"POST",body:JSON.stringify({nome:n,f,vistos:S.res.map(e=>e.id)})});A.conta=r.conta;desenharAlertas();$("#modal").classList.remove("show");
+      toast(`🔔 Alerta criado! ${r.busca.ultimoTotal??0} abertas agora; você receberá só as novas.`)}catch(e){toast(e.message)} b.disabled=false;b.textContent="Salvar";return}
+  salvas.unshift({nome:n,f});store.set("radar_buscas",salvas);drawSalvas();$("#modal").classList.remove("show");toast(A.user?"Busca salva neste navegador":"Busca salva. Entre na sua conta para receber por e-mail.")};
+
+/* início da autenticação */
+async function iniciarAuth(){
+  try{
+    const r=await LHAuth.handleAuthCallback();
+    if(r){ if(r.type==="recovery"){A.user=r.user||null;A.token=A.user?null:(r.token||null);abrirAuth("novaSenha")}
+      else if(r.type==="invite"&&r.token){A.token=r.token;abrirAuth("novaSenha");A.modo="convite";$("#aOk").textContent="Criar minha senha"}
+      else if(r.user){A.user=r.user;toast(r.type==="signup"||r.type==="confirmation"?"E-mail confirmado. Bem-vindo ao LicitaHelp!":"Pronto!")}
+      history.replaceState(null,"",location.pathname+location.search) }
+  }catch(e){ if(/token/i.test(e.message))toast("Link expirado ou já usado. Peça um novo.") }
+  // o cookie de acesso dura 1h: renova pela sessão guardada antes de checar o usuário
+  try{await LHAuth.refreshSession()}catch(e){}
+  try{A.user=A.user||await LHAuth.getUser()}catch(e){A.user=null}
+  setInterval(()=>{if(A.user)LHAuth.refreshSession().catch(()=>{})},10*60*1000);
+  await carregarConta();
+}
+if(window.LHAuth)iniciarAuth();else window.addEventListener("lhauth-pronto",iniciarAuth);
+desenharConta();
+</script>
+<script>
+/* ===================== ESTRATÉGICAS ===================== */
+const SINAL=/(desert[ao]s?|fracassad[ao]s?|republica(cao|da|do)|repeticao|remanescente|nova (publicacao|abertura|licitacao))/;
+const E={modo:"abertas",rodando:false,res:null,cache:{}};
+const ssGet=k=>{try{return JSON.parse(sessionStorage.getItem(k))}catch(e){return null}},ssSet=(k,v)=>{try{sessionStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+function addAno(iso){const[y,m,d]=iso.slice(0,10).split("-");return `${d}/${m}/${+y+1}`}
+$("#modo").addEventListener("click",ev=>{const b=ev.target.closest("button[data-m]");if(!b)return;E.modo=b.dataset.m;$$("#modo button").forEach(x=>x.classList.toggle("on",x===b));
+  $("#vAbertas").style.display=E.modo==="abertas"?"block":"none";$("#vEstr").style.display=E.modo==="abertas"?"none":"block";
+  if(E.modo==="estrategicas"&&!E.res)desenharEstr()});
+function desenharEstr(){
+  const v=$("#vEstr");
+  if(!E.res){v.innerHTML=`<div class="vazio"><b>Oportunidades que a concorrência costuma deixar passar</b>Usa as palavras-chave, estados e portais dos filtros ao lado.<br><br><button class="btn pri" id="rodarEstr">🎯 Analisar meu ramo</button></div>`;$("#rodarEstr").onclick=rodarEstr;return}
+  const{chance,desertas,precos,status}=E.res;
+  v.innerHTML=`<div class="status">${status}</div>
+  <div class="sec-h"><h2>🔁 Segunda chance</h2><span>${plur(chance.length,"aberta agora","abertas agora")}</span></div>
+  <div class="sec-d">Editais abertos que são republicação, repetição ou itens remanescentes de licitações desertas ou fracassadas. Costumam ter <b>pouca concorrência</b> e órgão com pressa de comprar.</div>
+  ${chance.length?chance.map(card).join(""):'<div class="vazio" style="padding:24px">Nenhuma republicação aberta no seu ramo agora.</div>'}
+  <div class="sec-h"><h2>🏜️ Desertas e fracassadas recentes</h2><span>${plur(desertas.length,"licitação","licitações")} · últimos 45 dias</span></div>
+  <div class="sec-d">Licitações já encerradas em que <b>itens do seu ramo ficaram sem vencedor</b>. O órgão ainda precisa comprar: deve republicar em breve, e o art. 75, III da Lei 14.133 permite <b>contratação direta (dispensa)</b> em até 1 ano, mantidas as condições do edital. Vale procurar o setor de compras.</div>
+  ${desertas.length?desertas.map(cardDeserta).join(""):'<div class="vazio" style="padding:24px">Nenhum item deserto ou fracassado no seu ramo nos últimos 45 dias.</div>'}
+  <div class="sec-h"><h2>💲 Preços praticados</h2><span>${plur(precos.length,"item homologado","itens homologados")}</span></div>
+  <div class="sec-d">Quanto os órgãos pagaram recentemente por itens do seu ramo, e quem venceu. Use como referência para o seu lance mínimo.</div>
+  ${precos.length?`<div class="card"><div class="cb" style="overflow:auto"><table class="precos"><tr><th>Item</th><th>Órgão</th><th>UF</th><th>Data</th><th>Qtd</th><th>Unit. homologado</th><th>Unit. estimado</th><th>Vencedor</th></tr>${precos.map(x=>`<tr><td>${hl(x.desc,x.termos)}</td><td>${esc(x.orgao)}</td><td>${esc(x.uf)}</td><td>${dt(x.data).slice(0,10)}</td><td class="n">${x.qtd??""}</td><td class="n"><b>${brl(x.unit)}</b></td><td class="n">${x.est?brl(x.est):"–"}</td><td>${esc(x.forn)}${x.porte?` <small style="color:var(--mut)">(${esc(x.porte)})</small>`:""}</td></tr>`).join("")}</table></div></div>`:'<div class="vazio" style="padding:24px">Sem resultados homologados recentes para comparar.</div>'}`;
+}
+function cardDeserta(d){
+  return `<article class="card ${d.portal||""}" style="--pc:${PORTAIS[d.portal]?.cor||"#cbd5e1"}"><div class="cb"><div class="tags">${tagPortal(d)}<span class="tag">${esc(d.modalidade)}</span>
+   <span class="tag chance">${d.itens.length} ${d.itens.length===1?"item":"itens"} sem vencedor</span><span class="tag disp" title="Art. 75, III da Lei 14.133: contratação direta quando a licitação deserta ou fracassada ocorreu há menos de 1 ano, mantidas as condições do edital">Dispensa possível até ${addAno(d.encerramento||d.atualizacao)}</span></div>
+   <div class="org">${esc(d.orgao)} <small>· ${esc(d.municipio)}/${esc(d.uf)} · ${esc(d.numero)}</small></div>
+   <div class="obj">${hl(d.objeto,d.termos)}</div>
+   <div class="itens-d">${d.itens.slice(0,8).map(i=>`<div>Item ${i.numeroItem}: ${hl(i.descricao,d.termos)} · qtd ${i.quantidade??"–"} · ${i.valorUnitarioEstimado?brl(i.valorUnitarioEstimado)+" (est.)":"valor sigiloso"} · <b>${esc(i.situacaoCompraItemNome)}</b></div>`).join("")}${d.itens.length>8?`<div>+ ${d.itens.length-8} itens</div>`:""}</div>
+   <div class="meta"><span>Sessão foi em <b>${dt(d.encerramento)}</b></span><span class="links"><a href="${esc(d.linkPncp)}" target="_blank" rel="noopener">PNCP ↗</a></span></div></div></article>`;
+}
+async function rodarEstr(){
+  if(E.rodando)return; const f=filtrosAtuais();
+  if(!f.kw.length){toast("As estratégicas precisam de palavras-chave (ex.: toner, pneu*).");return}
+  E.rodando=true;$("#vEstr").innerHTML='<div class="prog" style="display:block"><i id="pE" style="width:5%"></i></div><div class="status" id="stE">Analisando…</div>';
+  const st=t=>{const el=$("#stE");if(el)el.innerHTML=t}, pg=x=>{const el=$("#pE");if(el)el.style.width=Math.round(x*100)+"%"};
+  const kwRx=f.kw.map(termoRegex).filter(Boolean), exRx=f.ex.map(termoRegex).filter(Boolean);
+  const casa=t=>kwRx.some(r=>r.test(norm(t))), excl=t=>exRx.some(r=>r.test(norm(t)));
+  const filtrosApi={}; if(f.ufs.length)filtrosApi.ufs=f.ufs.join("|"); if(f.mods.length)filtrosApi.modalidades=f.mods.join("|");
+  const q=f.kw.map(consultaPncp).join(" OR ");
+  try{
+    // 1) segunda chance: abertas com sinal de republicação
+    st("1/3 · Procurando republicações abertas…");
+    const chance=new Map();
+    for await(const lote of varrer(filtrosApi,q,"estrategicas")){for(const raw of lote.itens){const e=normalizar(raw);if(!e.id||e.cancelado||chance.has(e.id))continue;
+      const[p,c]=portalDe(e);if(!p||!f.portais.includes(p)||(c==="provavel"&&!f.provavel))continue;
+      const t=norm(e.objeto+" "+e.info);if(!SINAL.test(t)||excl(t))continue;
+      e.portal=p;e.conf=c;e.txt=t;e.kwObj=new Set(f.kw.filter(k=>termoRegex(k)?.test(t)));e.kwPncp=new Set(f.kw.filter(k=>!e.kwObj.has(k)));chance.set(e.id,e)}}
+    pg(.15);
+    // 2) encerradas recentes do ramo
+    st("2/3 · Lendo licitações encerradas nos últimos 45 dias…");
+    const lim=new Date(Date.now()-45*864e5).toISOString().slice(0,19); const enc=[];
+    for(let pag=1;pag<=4;pag++){const j=await pncp("/search/",{tipos_documento:"edital",status:"encerradas",ordenacao:"-data",tam_pagina:500,pagina:pag,q,...filtrosApi});const its=j?.items||[];
+      for(const raw of its){if((raw.data_atualizacao_pncp||"")<lim)continue;const e=normalizar(raw);const[p]=portalDe(e);if(!p||!f.portais.includes(p))continue;if(excl(e.objeto+" "+e.info))continue;e.portal=p;e.atualizacao=raw.data_atualizacao_pncp;enc.push(e)}
+      if(its.length<500||(its.at(-1)?.data_atualizacao_pncp||"")<lim)break}
+    const alvo=enc.slice(0,70); const desertas=[],homolog=[];
+    for(let i=0;i<alvo.length;i++){const e=alvo[i];pg(.15+.6*(i/alvo.length));st(`2/3 · Conferindo itens: ${i+1} de ${alvo.length} licitações encerradas…`);
+      let itens=ssGet("it_"+e.id); if(!itens){itens=(await pncp(`/pncp/v1/orgaos/${e.cnpj}/compras/${e.ano}/${e.seq}/itens`,{pagina:1,tamanhoPagina:500}))||[];ssSet("it_"+e.id,itens.map(x=>({numeroItem:x.numeroItem,descricao:x.descricao,quantidade:x.quantidade,valorUnitarioEstimado:x.valorUnitarioEstimado,situacaoCompraItemNome:x.situacaoCompraItemNome,temResultado:x.temResultado})))}
+      const objCasa=casa(e.objeto);
+      let rel=itens.filter(x=>casa(x.descricao)); if(!rel.length&&objCasa&&itens.length<=3)rel=itens;
+      const sem=rel.filter(x=>/desert|fracass/i.test(x.situacaoCompraItemNome||""));
+      if(sem.length)desertas.push({...e,itens:sem,termos:f.kw});
+      rel.filter(x=>x.temResultado&&/homolog/i.test(x.situacaoCompraItemNome||"")).forEach(x=>homolog.push({e,x}));}
+    // 3) preços homologados
+    const precos=[];const amostra=homolog.slice(0,30);
+    for(let i=0;i<amostra.length;i++){const{e,x}=amostra[i];pg(.75+.25*(i/Math.max(1,amostra.length)));st(`3/3 · Buscando preços homologados: ${i+1} de ${amostra.length}…`);
+      const r=await pncp(`/pncp/v1/orgaos/${e.cnpj}/compras/${e.ano}/${e.seq}/itens/${x.numeroItem}/resultados`);const v=(r||[])[0];
+      if(v&&v.valorUnitarioHomologado)precos.push({desc:x.descricao,orgao:e.orgao,uf:e.uf,data:v.dataResultado||e.atualizacao,qtd:v.quantidadeHomologada,unit:v.valorUnitarioHomologado,est:x.valorUnitarioEstimado,forn:v.nomeRazaoSocialFornecedor,porte:v.porteFornecedorNome,termos:f.kw})}
+    precos.sort((a,b)=>(b.data||"").localeCompare(a.data||""));
+    E.res={chance:[...chance.values()].sort((a,b)=>(a.encerramento||"9").localeCompare(b.encerramento||"9")),desertas,precos,
+      status:`✔ Análise de ${f.kw.map(esc).join(", ")}${f.ufs.length?" em "+f.ufs.join("/"):""}: ${chance.size} em segunda chance, ${desertas.length} desertas/fracassadas recentes (${alvo.length} encerradas conferidas${enc.length>alvo.length?" das "+enc.length+" mais recentes":""}), ${precos.length} preços. <a href="#" id="refazerEstr">refazer</a>`};
+  }catch(err){E.res={chance:[],desertas:[],precos:[],status:`<span style="color:var(--hot)">⚠ ${esc(err.message)}</span> <a href="#" id="refazerEstr">tentar de novo</a>`}}
+  E.rodando=false;desenharEstr();const r=$("#refazerEstr");if(r)r.onclick=ev=>{ev.preventDefault();E.res=null;rodarEstr()};
+}
+/* nos cards normais: sinaliza segunda chance */
+const _cardOrig=card; card=function(e){let h=_cardOrig(e); if(SINAL.test(e.txt||norm(e.objeto+" "+e.info)))h=h.replace('<div class="tags">','<div class="tags"><span class="tag chance" title="Republicação, repetição ou itens remanescentes de licitação deserta/fracassada">🔁 Segunda chance</span>');return h};
+/* ao buscar de novo, invalida a análise estratégica */
+const _buscarOrig=buscar; buscar=async function(){E.res=null;if(E.modo==="estrategicas"){desenharEstr();return rodarEstr()}return _buscarOrig()};
+$("#buscar").onclick=()=>buscar();
+</script>
+<script src="auth.js" defer></script>
+</body>
+</html>
